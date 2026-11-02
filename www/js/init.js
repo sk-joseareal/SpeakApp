@@ -1356,6 +1356,20 @@ function hasMeaningfulBadges(badges) {
   );
 }
 
+function hasLocalSpeakTrainingProgress() {
+  const stores = window.r34lp0w3r || {};
+  const trainingOnly = (entries) => Object.fromEntries(
+    Object.entries(entries || {}).filter(([key]) => !key.startsWith('reference-'))
+  );
+  // Learn medals share these stores, but do not prove Training was restored.
+  return (
+    hasMeaningfulWordScores(stores.speakWordScores) ||
+    hasMeaningfulPhraseScores(stores.speakPhraseScores) ||
+    hasMeaningfulRewards(trainingOnly(stores.speakSessionRewards)) ||
+    hasMeaningfulBadges(trainingOnly(stores.speakBadges))
+  );
+}
+
 function isSpeakSnapshotMeaningful(snapshot) {
   if (!snapshot || typeof snapshot !== 'object') return false;
   const words = snapshot.word_scores || {};
@@ -1498,18 +1512,25 @@ const resolveSpeakSyncConflictIfNeeded = async (owner, opts = {}) => {
 
 const maybeRestoreSpeakProgressOnLogin = async (userId) => {
   if (!isValidSpeakUserId(userId)) return false;
-  if (!isSpeakSnapshotEmpty()) return false;
+  if (hasLocalSpeakTrainingProgress()) return false;
   const userOwner = `user:${userId}`;
+  // Preserve ownership/conflict handling and never resurrect a pending clear.
+  if (!isSpeakSnapshotEmpty() && resolveSpeakLocalOwnerHint() !== userOwner) return false;
+  const canApply = () => getSpeakSyncOwner() === userOwner &&
+    !hasLocalSpeakTrainingProgress() && !readSpeakArray(SPEAK_EVENTS_KEY).length;
+  if (!canApply()) return false;
   const userSnapshot = await fetchSpeakSnapshotForOwner(userOwner);
   if (userSnapshot) {
-    applySpeakSnapshot(userSnapshot, { replace: true });
+    if (!canApply()) return false;
+    applySpeakSnapshot(userSnapshot, { replace: false });
     return true;
   }
   const deviceOwner = getSpeakDeviceOwner();
   if (!deviceOwner) return false;
   const deviceSnapshot = await fetchSpeakSnapshotForOwner(deviceOwner);
   if (deviceSnapshot) {
-    applySpeakSnapshot(deviceSnapshot, { replace: true });
+    if (!canApply()) return false;
+    applySpeakSnapshot(deviceSnapshot, { replace: false });
     return true;
   }
   return false;
@@ -1712,6 +1733,11 @@ window.syncSpeakProgress = async (opts = {}) => {
       return { ok: false, status: res.status };
     }
     const data = await res.json();
+    if (getSpeakSyncOwner() !== owner) {
+      speakSyncInFlight = false;
+      speakSyncInFlightSince = 0;
+      return { ok: false, skipped: 'owner-changed' };
+    }
     if (data && data.error && /\(002\)/.test(data.error)) {
       speakSyncInFlight = false;
       speakSyncInFlightSince = 0;
@@ -1726,10 +1752,15 @@ window.syncSpeakProgress = async (opts = {}) => {
       }
       return { ok: false, forced_logout: true };
     }
-    const acked = Array.isArray(data.acked_ids) ? new Set(data.acked_ids) : null;
+    const sentIds = new Set(batch.map((event) => event.id));
+    const acked = Array.isArray(data.acked_ids)
+      ? new Set(data.acked_ids.filter((id) => sentIds.has(id)))
+      : null;
     if (acked && acked.size) {
-      const remaining = events.filter((evt) => !acked.has(evt.id));
+      // Events may have been queued while fetch was in flight.
+      const remaining = readSpeakArray(SPEAK_EVENTS_KEY).filter((evt) => !acked.has(evt.id));
       writeSpeakArray(SPEAK_EVENTS_KEY, remaining);
+      if (remaining.length) scheduleSpeakSync();
     }
     if (data.snapshot) {
       const applySnapshot =
@@ -1773,7 +1804,7 @@ window.addEventListener('app:user-change', (event) => {
     window.resetSpeakProgress();
     return;
   }
-  if (isLogin) {
+  if (isLogin || (isValidSpeakUserId(nextId) && !hasLocalSpeakTrainingProgress())) {
     (async () => {
       const localHasData = !isSpeakSnapshotEmpty();
       const expectedOwner = `user:${nextId}`;

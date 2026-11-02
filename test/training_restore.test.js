@@ -24,6 +24,9 @@ const setup = () => {
     readSpeakArray: () => pending, getSpeakDeviceOwner: () => '',
     fetchSpeakSnapshotForOwner: async () => { fetches++; return fetchRemote(); },
     readUserIdFromDetail: detail => detail?.id ?? null,
+    resolveSpeakUserId: () => owner ? owner.slice(5) : null,
+    ensurePlatform() {}, ensureUUID() {}, initVoicesIfBrowser() {}, syncStartupDeviceSeen() {}, pingSessionValidity() {},
+    document: { readyState: 'complete', addEventListener() {} },
     speakLastUserId: 100008, writeSpeakSyncConflict() {}, clearSpeakSyncConflict() {}
   });
   vm.runInContext(part('function hasMeaningfulWordScores(', 'const fetchSpeakSnapshotForOwner ='), context);
@@ -31,6 +34,7 @@ const setup = () => {
   vm.runInContext(part('const maybeRestoreSpeakProgressOnLogin =', 'const getSpeakSyncOwner ='), context);
   vm.runInContext(part("window.addEventListener('app:user-change'", "const SPEAK_DEBUG_KEY ="), context);
   return { window, events, syncs, get fetches() { return fetches; },
+    boot: () => vm.runInContext(source.slice(source.indexOf('const onReady =')), context),
     restore: () => vm.runInContext('maybeRestoreSpeakProgressOnLogin(100008)', context),
     setOwner: value => { owner = value; }, setLocalOwner: value => { localOwner = value; },
     setPending: value => { pending = value; }, setFetch: value => { fetchRemote = value; } };
@@ -71,4 +75,21 @@ test('same-user session refresh retries missing Training instead of skipping it 
   assert.equal(h.fetches, 1);
   assert.equal(h.window.r34lp0w3r.speakWordScores['session-1'].OPEN.percent, 100);
   assert.equal(h.syncs.length, 1);
+});
+
+test('startup restores a stored authenticated session even when its login event preceded init.js', async () => {
+  const h = setup();
+  // No app:user-change event: the preceding script already loaded window.user.
+  h.boot();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(h.fetches, 1);
+  assert.equal(h.window.r34lp0w3r.speakWordScores['session-1'].OPEN.percent, 100);
+  assert.equal(h.syncs.length, 0); // Startup restoration reads; it does not submit a snapshot.
+});
+
+test('startup does not restore a signed-out user', async () => {
+  const h = setup(); h.setOwner('');
+  h.boot();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(h.fetches, 0);
 });

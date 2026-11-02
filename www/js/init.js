@@ -1763,12 +1763,15 @@ window.syncSpeakProgress = async (opts = {}) => {
       if (remaining.length) scheduleSpeakSync();
     }
     if (data.snapshot) {
+      const recoverMissingTraining = opts.applySnapshot !== false &&
+        !hasLocalSpeakTrainingProgress() && resolveSpeakLocalOwnerHint() === owner &&
+        !readSpeakArray(SPEAK_EVENTS_KEY).length;
       const applySnapshot =
         opts.applySnapshot === true ||
         (opts.applySnapshotIfEmpty && isSpeakSnapshotEmpty()) ||
-        (opts.applySnapshotOnOwnerChange && ownerChanged);
+        (opts.applySnapshotOnOwnerChange && ownerChanged) || recoverMissingTraining;
       if (applySnapshot) {
-        applySpeakSnapshot(data.snapshot, { replace: opts.replaceSnapshot === true });
+        applySpeakSnapshot(data.snapshot, { replace: !recoverMissingTraining && opts.replaceSnapshot === true });
       }
     }
     localStorage.setItem(SPEAK_SYNC_OWNER_KEY, owner);
@@ -2020,6 +2023,14 @@ const onReady = () => {
   initVoicesIfBrowser();
   syncStartupDeviceSeen();
   pingSessionValidity();
+  // loadUser() runs before this script attaches app:user-change. A saved session
+  // therefore needs its own read-only restore, not just the login event handler.
+  const userId = resolveSpeakUserId();
+  if (isValidSpeakUserId(userId)) {
+    maybeRestoreSpeakProgressOnLogin(userId).catch(() => {
+      console.warn('[speak] startup Training restoration failed');
+    });
+  }
 };
 
 // Compatibilidad con deviceready (cordova/capacitor bridge) y fallback a DOMContentLoaded

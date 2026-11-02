@@ -9,9 +9,10 @@ const start = source.indexOf('let speakSyncTimer = null;');
 const end = source.indexOf("window.addEventListener('online'", start);
 assert.ok(start >= 0 && end > start, 'training sync implementation must be present');
 
-const setup = () => {
+const setup = ({ missingTraining = false } = {}) => {
   const storage = new Map();
   const timers = new Map();
+  const snapshots = [];
   let timerId = 0;
   let owner = 'user:2750473';
   let respond;
@@ -37,9 +38,14 @@ const setup = () => {
     resolveSpeakStateEndpoints: () => ({ syncEndpoint: '/sync' }),
     resolveSpeakSyncConflictIfNeeded: async () => null,
     isSpeakSnapshotEmpty: () => false,
+    hasLocalSpeakTrainingProgress: () => !missingTraining,
+    resolveSpeakLocalOwnerHint: () => owner,
     buildSpeakSnapshot: () => ({}),
     buildSpeakStateHeaders: () => ({}),
-    applySpeakSnapshot: () => { throw new Error('unexpected snapshot application'); },
+    applySpeakSnapshot: (snapshot, opts) => {
+      if (!missingTraining) throw new Error('unexpected snapshot application');
+      snapshots.push({ snapshot, replace: opts.replace });
+    },
     createSpeakEventId: () => 'generated-id',
     setTimeout: callback => { timers.set(++timerId, callback); return timerId; },
     clearTimeout: id => timers.delete(id),
@@ -50,7 +56,7 @@ const setup = () => {
   };
   vm.runInNewContext(source.slice(start, end), context);
   return {
-    window, storage, timers, requestStarted,
+    window, storage, timers, requestStarted, snapshots,
     respond: data => respond(data),
     setOwner: value => { owner = value; },
     queue: () => JSON.parse(storage.get('events') || '[]')
@@ -68,6 +74,29 @@ test('acknowledging a batch preserves OPEN queued while the request is in flight
   h.respond({ acked_ids: ['paper', 'pencil'] });
   await sync;
   assert.deepEqual(h.queue().map(event => event.id), ['open']);
+});
+
+test('a Learn reward sync hydrates missing Training from its response without replacing local rewards', async () => {
+  const h = setup({ missingTraining: true });
+  h.window.queueSpeakEvent({ id: 'learn', type: 'session_reward', session_id: 'reference-unit:10:10026' });
+  const sync = h.window.syncSpeakProgress();
+  await h.requestStarted;
+  h.respond({ acked_ids: ['learn'], snapshot: { word_scores: { s1: { OPEN: { percent: 100 } } } } });
+  await sync;
+  assert.equal(h.snapshots.length, 1);
+  assert.equal(h.snapshots[0].replace, false);
+});
+
+test('automatic recovery cannot resurrect a word clear queued during the sync', async () => {
+  const h = setup({ missingTraining: true });
+  h.window.queueSpeakEvent({ id: 'learn' });
+  const sync = h.window.syncSpeakProgress();
+  await h.requestStarted;
+  h.window.queueSpeakEvent({ id: 'clear', type: 'word_score_cleared' });
+  h.respond({ acked_ids: ['learn'], snapshot: { word_scores: { s1: { OPEN: { percent: 100 } } } } });
+  await sync;
+  assert.equal(h.snapshots.length, 0);
+  assert.deepEqual(h.queue().map(event => event.id), ['clear']);
 });
 
 test('pending events are rescheduled if their debounce fired during the request', async () => {

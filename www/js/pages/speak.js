@@ -227,6 +227,7 @@ class PageSpeak extends HTMLElement {
     let currentSessionId = '';
     let currentSessionData = null;
     let showSummary = false;
+    let summaryContinuePending = false;
     let summaryState = null;
     let reviewInitialSessionPercent = null;
     let lastSummaryAudioCue = '';
@@ -5432,11 +5433,20 @@ class PageSpeak extends HTMLElement {
       resetSwipeState();
     };
 
-    const nextStep = () => {
+    const nextStep = async () => {
       stopPlayback();
       stopAvatarPlayback();
       stopRecording();
       if (showSummary) {
+        if (summaryContinuePending) return;
+        summaryContinuePending = true;
+        try {
+          await window.maybeShowInterstitialAtBreak?.('training-summary-continue');
+        } catch (error) {
+          console.warn('[AdMob] No se pudo continuar tras el anuncio', error);
+        } finally {
+          summaryContinuePending = false;
+        }
         const summaryBadgeId = pickFirstText(
           summaryState && summaryState.awardedBadge && summaryState.awardedBadge.id
         );

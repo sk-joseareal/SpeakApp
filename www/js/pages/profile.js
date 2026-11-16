@@ -1088,6 +1088,12 @@ class PageProfile extends HTMLElement {
       this.reviewTone = storedTone === 'okay' ? 'okay' : 'bad';
     }
     this.render();
+    this._adPrivacyOptionsHandler = () => {
+      const required = window.getInterstitialAdDiagnostics?.()?.privacyOptionsRequirementStatus === 'REQUIRED';
+      this.querySelectorAll('[data-ad-privacy-options]').forEach((button) => { button.hidden = !required; });
+    };
+    window.addEventListener('app:interstitial-state-change', this._adPrivacyOptionsHandler);
+    this._adPrivacyOptionsHandler();
     this.notifyChromeState();
     this._localeButtonClickHandler = (event) => {
       const target = event.target instanceof Element ? event.target : null;
@@ -1416,6 +1422,10 @@ class PageProfile extends HTMLElement {
   }
 
   disconnectedCallback() {
+    if (this._adPrivacyOptionsHandler) {
+      window.removeEventListener('app:interstitial-state-change', this._adPrivacyOptionsHandler);
+      this._adPrivacyOptionsHandler = null;
+    }
     if (this._localeButtonClickHandler) {
       this.removeEventListener('click', this._localeButtonClickHandler);
     }
@@ -2530,6 +2540,8 @@ class PageProfile extends HTMLElement {
     );
     const localeLabel = String(rawLocaleSetting || '').trim().toUpperCase() || 'EN';
     const authLocale = String(rawLocaleSetting || '').trim().toLowerCase().startsWith('es') ? 'es' : 'en';
+    const adPrivacyLabel = authLocale === 'es' ? 'Opciones de privacidad de anuncios' : 'Ad privacy options';
+    const adPrivacyOptionsRequired = window.getInterstitialAdDiagnostics?.()?.privacyOptionsRequirementStatus === 'REQUIRED';
     const termsUrl =
       authLocale === 'es'
         ? 'https://www.curso-ingles.com/var/datos-legales'
@@ -2602,6 +2614,7 @@ class PageProfile extends HTMLElement {
                 </div>
                 <page-login embedded flat></page-login>
               <div class="profile-auth-footer">
+                  <button class="profile-link-btn" type="button" data-ad-privacy-options ${adPrivacyOptionsRequired ? '' : 'hidden'}>${escapeHtml(adPrivacyLabel)}</button>
                   <div class="profile-app-meta profile-app-meta--auth">${escapeHtml(appMetaLabel)}</div>
                 </div>
               </div>
@@ -2970,6 +2983,7 @@ class PageProfile extends HTMLElement {
                 )}</button>
                 <button class="profile-link-btn" type="button" data-action="terms" data-url="${escapeHtml(termsUrl)}">${escapeHtml(termsLabel)}</button>
                 <button class="profile-link-btn" type="button" data-action="privacy" data-url="${escapeHtml(privacyUrl)}">${escapeHtml(privacyLabel)}</button>
+                <button class="profile-link-btn" type="button" data-ad-privacy-options ${adPrivacyOptionsRequired ? '' : 'hidden'}>${escapeHtml(adPrivacyLabel)}</button>
               </div>
               <div class="profile-app-meta" id="profile-app-meta">${escapeHtml(appMetaLabel)}</div>
             </div>
@@ -3007,6 +3021,26 @@ class PageProfile extends HTMLElement {
     this._lastRenderedLoggedIn = loggedIn;
 
     const linksFooter = this.querySelector('#profile-links-footer');
+    this.querySelectorAll('[data-ad-privacy-options]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        try {
+          if (typeof window.showAdPrivacyOptions !== 'function') {
+            throw new Error('Ad privacy options are not initialized');
+          }
+          const shown = await window.showAdPrivacyOptions();
+          if (!shown) {
+            window.presentAppToast?.(authLocale === 'es'
+              ? 'Google no requiere mostrar opciones de privacidad en este momento.'
+              : 'Google does not require privacy options to be shown right now.');
+          }
+        } catch (error) {
+          window.presentAppToast?.(authLocale === 'es'
+            ? 'No se pudieron abrir las opciones de privacidad.'
+            : 'Could not open privacy options.');
+          console.warn('[AdMob] Privacy options:', error);
+        }
+      });
+    });
     const appMetaEl = this.querySelector('#profile-app-meta');
     const avatarInput = this.querySelector('#profile-avatar-input');
     const avatarUploadBtn = this.querySelector('#profile-avatar-upload');
@@ -3682,6 +3716,9 @@ class PageProfile extends HTMLElement {
 
     const linkButtons = Array.from(this.querySelectorAll('.profile-link-btn'));
     linkButtons.forEach((button) => {
+      // Ad privacy options has its own async click handler above; the generic
+      // profile-link handler would otherwise disable it because it has no data-action.
+      if (button.hasAttribute('data-ad-privacy-options')) return;
       const action = button.dataset.action;
       const fnName =
         action === 'contact'

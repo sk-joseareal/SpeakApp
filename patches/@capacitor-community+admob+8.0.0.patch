@@ -645,3 +645,25 @@ index 1056a18..13d21f7 100644
          }
      }
      lintOptions {
+diff --git a/node_modules/@capacitor-community/admob/ios/Sources/AdMobPlugin/Consent/ConsentExecutor.swift b/node_modules/@capacitor-community/admob/ios/Sources/AdMobPlugin/Consent/ConsentExecutor.swift
+--- a/node_modules/@capacitor-community/admob/ios/Sources/AdMobPlugin/Consent/ConsentExecutor.swift
++++ b/node_modules/@capacitor-community/admob/ios/Sources/AdMobPlugin/Consent/ConsentExecutor.swift
+@@ -20,8 +20,8 @@ class ConsentExecutor: NSObject {
+         ConsentInformation.shared.requestConsentInfoUpdate(
+             with: parameters,
+             completionHandler: { error in
+-                if error != nil {
+-                    call.reject("Request consent info failed")
++                if let error = error {
++                    call.reject("Request consent info failed: \(error.localizedDescription)", String((error as NSError).code), error)
+                 } else {
+                     call.resolve([
+                         "status": self.getConsentStatusString(ConsentInformation.shared.consentStatus),
+@@ -65,6 +65,6 @@ class ConsentExecutor: NSObject {
+                         ])
+                     } catch {
+-                        call.reject("Request consent info failed")
++                        call.reject("Show consent form failed: \(error.localizedDescription)", String((error as NSError).code), error)
+                     }
+                 }
+             } else {

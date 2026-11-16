@@ -4302,6 +4302,22 @@ class PageReference extends HTMLElement {
   async switchReferenceLessonTab(nextTab, uiLocale) {
     const currentTab = this.getActiveReferenceLessonTab();
     if (nextTab === currentTab) return;
+    if (this._referenceTestAdTransitionPending) return;
+    const currentTestState = this.isTestTab(currentTab) ? this.peekReferenceTestState(currentTab) : null;
+    const checkedAt = Number(currentTestState?.lastCheckedAt) || 0;
+    this._referenceAdConsumedChecks = this._referenceAdConsumedChecks || new Map();
+    if (currentTestState?.checked && checkedAt &&
+        this._referenceAdConsumedChecks.get(currentTab) !== checkedAt) {
+      this._referenceAdConsumedChecks.set(currentTab, checkedAt);
+      this._referenceTestAdTransitionPending = true;
+      try {
+        await window.maybeShowInterstitialAtBreak?.('learn-test-reviewed');
+      } catch (error) {
+        console.warn('[AdMob] Cambio de test:', error);
+      } finally {
+        this._referenceTestAdTransitionPending = false;
+      }
+    }
     this.stopReferenceLessonAudio();
     const scrollState = this.getReferenceLessonTabScrollState();
     scrollState[currentTab] = await this.getReferenceLessonScrollTop();

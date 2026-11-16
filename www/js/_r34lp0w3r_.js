@@ -810,15 +810,19 @@ async function AdMobShowContentForm() {
     consentInfo = {};
   }
   console.log(">#C03#> AdMobShowContentForm. consentInfo:", consentInfo)
-  // Verifica si el formulario de consentimiento está disponible y es requerido
-  if (consentInfo.isConsentFormAvailable && consentInfo.status === AdmobConsentStatus.REQUIRED) {
+  // UMP no permite volver a mostrar el formulario inicial si ya hay una elección.
+  if (consentInfo.isConsentFormAvailable && consentInfo.status === 'REQUIRED') {
     console.log(">#C03#> AdMobShowContentForm: showConsentForm().")
-    // Muestra el formulario de consentimiento
-    await AdMob.showConsentForm();
+    const result = await AdMob.showConsentForm();
+    window.presentAppToast?.(`Formulario procesado por Google (estado: ${result?.status || 'desconocido'}).`);
   }
   else
   {
-    console.log(">#C03#> AdMobShowContentForm: No se muestra el Consent Form.")
+    const reason = !consentInfo.isConsentFormAvailable
+      ? 'Google no tiene un formulario disponible para esta app.'
+      : `Google no requiere el formulario inicial (estado: ${consentInfo.status || 'desconocido'}).`;
+    console.log(">#C03#> AdMobShowContentForm: No se muestra el Consent Form.", reason);
+    window.presentAppToast?.(reason);
   }
 }
 
@@ -1760,7 +1764,7 @@ const requestIosTransactionVerification = (transaction, source) => {
 // OJO: se lanza también para recibos antiguos al refrescar la store: Será un 'recibo general', y esos se tienen que ignorar.
 IAPPurchaseVerify = async function(body, callback) {
 
-  console.log(">#V05# IAPPurchaseVerify: body:",JSON.stringify(body));
+  console.log(">#V05# IAPPurchaseVerify: receipt callback received");
 
   const receipt = body && body.transaction && body.transaction.appStoreReceipt;
   const incomingTransactionId =
@@ -1774,10 +1778,9 @@ IAPPurchaseVerify = async function(body, callback) {
   const expectedProductId = incomingTransactionId
     ? window.__iosIapExpectedProductByTransactionId.get(incomingTransactionId)
     : undefined;
-  let productId = expectedProductId || bodyProductId;
-  if (body && Array.isArray(body.products) && body.products[0]) {
-    productId = expectedProductId || body.products[0].id;
-  }
+  const transactionProductId = body && body.transaction && Array.isArray(body.transaction.products) && body.transaction.products[0]
+    ? body.transaction.products[0].id : undefined;
+  let productId = expectedProductId || transactionProductId || bodyProductId;
   if (expectedProductId && bodyProductId && expectedProductId !== bodyProductId) {
     console.warn('>#V05# IAPPurchaseVerify: Corrigiendo productId iOS usando transactionId.', {
       transactionId: incomingTransactionId,
@@ -1789,19 +1792,22 @@ IAPPurchaseVerify = async function(body, callback) {
   const source =
     (verifyKey && window.__iosIapVerifySourceByKey.get(verifyKey)) ||
     (isRestoreWindowOpen() ? 'restore' : 'approved');
+  const normalizedIncomingId = normalizeIosIapTransactionId(incomingTransactionId);
+  const verificationMode = source === 'restore' ? 'restore' : normalizedIncomingId ? 'purchase' : 'status';
+  if (verificationMode === 'status' || (verificationMode === 'restore' && !normalizedIncomingId)) productId = undefined;
   const transactionType = body && body.transaction && body.transaction.type ? String(body.transaction.type) : '';
   const productType =
     body && Array.isArray(body.products) && body.products[0] && body.products[0].type
       ? String(body.products[0].type)
       : '';
 
-  if (!receipt || !productId) {
+  if (!receipt || (verificationMode === 'purchase' && !productId)) {
     console.log(">#V05# IAPPurchaseVerify: No hay receipt o productId. Se devuelve error.");
     callback({ ok: false, error: "Missing receipt or productId" });
     return;
   }
 
-  if (!IOS_IAP_PRODUCT_IDS.has(productId)) {
+  if (verificationMode === 'purchase' && !IOS_IAP_PRODUCT_IDS.has(productId)) {
     console.log(
       ">#V05# IAPPurchaseVerify: Ignorando recibo iOS no-IAP.",
       JSON.stringify({ productId, transactionType, productType })
@@ -1829,7 +1835,6 @@ IAPPurchaseVerify = async function(body, callback) {
   }
 
   console.log(">#V05# IAPPurchaseVerify: productID: " + productId + " Envío al backend.");
-  logLongString('>#V05# IAPPurchaseVerify: receipt:', receipt);
 
   try {
     const url = ( window.env === 'PRO' ? window.apiPRO : window.apiDEV ) + '/iap/verify-ios';
@@ -1844,9 +1849,11 @@ IAPPurchaseVerify = async function(body, callback) {
         : [{ id: productId }];
     const payload = {
       ...body,
-      products: payloadProducts,
+      verificationMode,
+      products: productId ? payloadProducts : [],
       transaction: {
         ...(body && body.transaction ? body.transaction : {}),
+        products: productId ? [{ id: productId }] : [],
         productId: productId,
         product_id: productId
       },
@@ -1860,6 +1867,16 @@ IAPPurchaseVerify = async function(body, callback) {
       body: JSON.stringify(payload)
     });
     const response = await res.json();
+    if (verificationMode === 'status') {
+      // A valid application receipt is not a purchase or an entitlement grant.
+      if (verifyKey) {
+        window.__iosIapVerifySourceByKey.delete(verifyKey);
+        window.__iosIapVerifyInFlightAt.delete(verifyKey);
+      }
+      if (incomingTransactionId) window.__iosIapExpectedProductByTransactionId.delete(incomingTransactionId);
+      callback(response);
+      return;
+    }
     const transaction = response && response.data && response.data.transaction ? response.data.transaction : {};
     const responseProductId = transaction && transaction.productId ? String(transaction.productId) : '';
     const resolvedProductId = responseProductId || productId || '';
@@ -4542,6 +4559,12 @@ async function syncDeviceSeen(source = 'startup', userInfo = null, eventMetadata
     });
     const text = await response.text();
     const payload = text ? JSON.parse(text) : {};
+    if (response.ok && payload && payload.appConfig &&
+        payload.appConfig.interstitialAds && typeof payload.appConfig.interstitialAds === 'object') {
+      window.interstitialAdsBackendConfig = payload.appConfig.interstitialAds;
+      window.interstitialAdsBackendAt = Date.now();
+      window.dispatchEvent(new CustomEvent('app:interstitial-config-change'));
+    }
     const result = { ok: response.ok && !(payload && payload.error), status: response.status, data: payload };
     if (!result.ok || (payload && payload.device_error)) {
       console.warn('[device] syncDeviceSeen response:', result);

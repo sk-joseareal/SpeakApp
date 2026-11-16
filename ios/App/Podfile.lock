@@ -1,5 +1,5 @@
 PODS:
-  - Capacitor (7.4.2):
+  - Capacitor (7.5.0):
     - CapacitorCordova
   - CapacitorApp (7.1.2):
     - Capacitor
@@ -13,7 +13,7 @@ PODS:
     - Capacitor
   - CapacitorCommunityTextToSpeech (6.0.0):
     - Capacitor
-  - CapacitorCordova (7.4.2)
+  - CapacitorCordova (7.5.0)
   - CapacitorFilesystem (7.1.8):
     - Capacitor
     - IONFilesystemLib (~> 1.1.1)
@@ -155,13 +155,13 @@ EXTERNAL SOURCES:
     :path: "../../plugins/p4w4"
 
 SPEC CHECKSUMS:
-  Capacitor: 9d9e481b79ffaeacaf7a85d6a11adec32bd33b59
+  Capacitor: 0a78ec6b54580fa055c11744a4e83cd7942d98ca
   CapacitorApp: f01a913211780e0718dae9750442c3e23f96e106
   CapacitorBrowser: affdd32ab6a1822942eb55095b3c5ecf3f656a9d
   CapacitorCommunityAdmob: 9c36b466f46da413e5c105f7484e7603178c6223
   CapacitorCommunitySpeechRecognition: 3e03566c44c2bb3b52391a33d4518b1adbdeb38f
   CapacitorCommunityTextToSpeech: 4e82235c0e184d2edbd1b2d81ef22af531bda13e
-  CapacitorCordova: 5e58d04631bc5094894ac106e2bf1da18a9e6151
+  CapacitorCordova: ae35646a9b46cfd00d637f195509c86594026aad
   CapacitorFilesystem: c63fc54df41e5a6761785a7f3c49dc696c22e296
   CapacitorKeyboard: 5660c760113bfa48962817a785879373cf5339c3
   CapacitorPushNotifications: 2d8af7b97c3cf64cb3dc591ce28bc37ef00c1c0a

@@ -4,15 +4,16 @@ import { getUnreadCount, markAllNotificationsRead } from './notifications-store.
 import { ensureLegacySpeakCopyGlobals, getTabsCopy, normalizeLocale as normalizeCopyLocale } from './content/copy.js';
 import { isAppTitlebarEnabled } from './components/app-header.js';
 import { refreshTranslationCapabilities } from './translation-capabilities.js';
+import { setupInterstitialAds } from './interstitial-ads.js';
 import './pages/onboarding.js';
 import './pages/home.js';
-import './pages/reference.js?v=15';
-import './pages/speak.js';
+import './pages/reference.js?v=16';
+import './pages/speak.js?v=2';
 import './pages/profile.js';
 import './pages/chat.js';
 import './pages/free-ride.js';
-import './pages/tabs.js';
-import './pages/diagnostics.js';
+import './pages/tabs.js?v=2';
+import './pages/diagnostics.js?v=2';
 import './pages/login.js';
 import './pages/notifications.js';
 
@@ -34,6 +35,8 @@ const PURCHASE_EXPIRES_HUMAN_STORAGE_KEY = '_purchase_expires_human';
 const PURCHASE_USER_ID_STORAGE_KEY = '_purchase_user_id';
 const LAST_IAP_RESULT_STORAGE_KEY = 'appv5:last-got-premium-result';
 const IAP_SUCCESS_MODAL_INITIATED_WINDOW_MS = 120000;
+
+setupInterstitialAds();
 
 let currentTabsActiveTab = '';
 let lastNativeStatusBarInfo = { height: 0, platform: '', osVersion: '' };

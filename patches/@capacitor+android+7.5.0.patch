@@ -1,0 +1,11 @@
+diff --git a/node_modules/@capacitor/android/capacitor/src/main/java/com/getcapacitor/WebViewLocalServer.java b/node_modules/@capacitor/android/capacitor/src/main/java/com/getcapacitor/WebViewLocalServer.java
+--- a/node_modules/@capacitor/android/capacitor/src/main/java/com/getcapacitor/WebViewLocalServer.java
++++ b/node_modules/@capacitor/android/capacitor/src/main/java/com/getcapacitor/WebViewLocalServer.java
+@@ -330,5 +330,5 @@ public class WebViewLocalServer {
+             InputStream responseStream = new LollipopLazyInputStream(handler, request);
+             String mimeType = getMimeType(path, responseStream);
+-            Map<String, String> tempResponseHeaders = handler.getResponseHeaders();
++            Map<String, String> tempResponseHeaders = new HashMap<>(handler.getResponseHeaders());
+             int statusCode = 206;
+             try {
+                 int totalRange = responseStream.available();

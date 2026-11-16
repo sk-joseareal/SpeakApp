@@ -183,6 +183,7 @@ class TabsPage extends HTMLElement {
     };
 
     let forcingTab = false;
+    let pendingTabNavigation = false;
     let wasLoggedIn = false;
 
     const getCurrentUserId = () => {
@@ -375,6 +376,11 @@ class TabsPage extends HTMLElement {
       const target = event.target instanceof Element ? event.target : null;
       const tabButton = target ? target.closest('ion-tab-button[tab]') : null;
       if (!tabButton) return;
+      if (pendingTabNavigation) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
       const tab = normalizeTab(tabButton.getAttribute('tab'));
       if (!tab) return;
       if (isPremiumLockedTab(tab)) {
@@ -393,11 +399,30 @@ class TabsPage extends HTMLElement {
         return;
       }
 
-      window.dispatchEvent(
-        new CustomEvent('app:tab-user-click', {
-          detail: { tab }
-        })
+      const notifyTabClick = () => window.dispatchEvent(
+        new CustomEvent('app:tab-user-click', { detail: { tab } })
       );
+      const currentTab = getCurrentSelectedTab();
+      if (tab !== currentTab && typeof window.maybeShowInterstitialAtBreak === 'function') {
+        event.preventDefault();
+        event.stopPropagation();
+        pendingTabNavigation = true;
+        const practiceState = currentTab === 'freeride'
+          ? this.querySelector('page-free-ride')?.state : null;
+        const busyPractice = practiceState?.isRecording || practiceState?.isTranscribing;
+        Promise.resolve(busyPractice
+          ? false
+          : window.maybeShowInterstitialAtBreak('tab-change'))
+          .catch((error) => { console.warn('[AdMob] Cambio de pestaña:', error); })
+          .finally(() => {
+            pendingTabNavigation = false;
+            notifyTabClick();
+            writeStoredTab(tab);
+            forceTab(tab);
+          });
+      } else {
+        notifyTabClick();
+      }
     };
     tabBarEl?.addEventListener('click', this._tabBarClickHandler, true);
 

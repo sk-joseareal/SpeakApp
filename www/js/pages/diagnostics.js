@@ -532,6 +532,8 @@ class PageDiagnostics extends HTMLElement {
           chatText: 'Practica Inglés con otros compañeros.',
           newTitle: 'Nuevos contenidos Premium',
           newText: 'Más ejercicios y herramientas para mejorar cada día.',
+          adFreeTitle: 'Sin anuncios',
+          adFreeText: 'Disfruta de la app sin anuncios intersticiales.',
           selectPlan: 'Selecciona un plan',
           month: 'Mensual',
           monthPeriod: 'al mes',
@@ -566,6 +568,8 @@ class PageDiagnostics extends HTMLElement {
           chatText: 'Practice English with other learners.',
           newTitle: 'New Premium content',
           newText: 'More exercises and tools to improve every day.',
+          adFreeTitle: 'No ads',
+          adFreeText: 'Enjoy the app without interstitial ads.',
           selectPlan: 'Select a plan',
           month: 'Monthly',
           monthPeriod: 'per month',
@@ -1001,6 +1005,29 @@ class PageDiagnostics extends HTMLElement {
               <ion-button size="small" fill="outline" id="admob-interstitial-prepare">Preparar intersticial</ion-button>
               <ion-button size="small" fill="outline" id="admob-interstitial-show">Mostrar intersticial</ion-button>
             </div>
+            <div class="diag-speak-block">
+              <div class="pill">Intersticial automático · backendV4</div>
+              <pre class="diag-json" id="diag-admob-backend"></pre>
+              <div class="diag-debug-sub" style="margin-top:8px;">Los cambios manuales solo afectan a esta ejecución de la app.</div>
+              <div class="diag-admob-policy-grid">
+                <label><span>Activado</span><input id="diag-admob-enabled" type="checkbox"></label>
+                <label><span>Primer anuncio (segundos)</span><input id="diag-admob-first-delay" type="number" min="0" max="3600" step="1"></label>
+                <label><span>Entre anuncios (segundos)</span><input id="diag-admob-interval" type="number" min="0" max="86400" step="1"></label>
+                <label><span>Pausas entre anuncios</span><input id="diag-admob-breaks" type="number" min="2" max="100" step="1"></label>
+                <label><span>Máximo por hora</span><input id="diag-admob-max-hour" type="number" min="1" max="60" step="1"></label>
+              </div>
+              <div class="diag-actions">
+                <ion-button size="small" fill="outline" id="diag-admob-apply">Aplicar en este dispositivo</ion-button>
+                <ion-button size="small" fill="outline" color="medium" id="diag-admob-reset">Usar backend</ion-button>
+                <ion-button size="small" fill="outline" id="diag-admob-refresh">Consultar backend</ion-button>
+              </div>
+              <div class="diag-usage-limit-status" id="diag-admob-edit-status"></div>
+              <div class="pill" style="margin-top:12px;">Estado y contadores de esta ejecución</div>
+              <pre class="diag-json" id="diag-admob-state"></pre>
+              <div class="diag-actions">
+                <ion-button size="small" fill="outline" id="diag-admob-copy">Copiar estado de AdMob</ion-button>
+              </div>
+            </div>
 
             <h4 style="margin-top:16px;">Varios</h4>
             <div class="diag-actions">
@@ -1327,6 +1354,7 @@ class PageDiagnostics extends HTMLElement {
             ${learnTabUnlockedForCurrentUser ? '' : `<div class="premium-preview-benefit--learn"><ion-icon name="book-outline"></ion-icon><span><strong>${premiumPreviewCopy.learnTitle}</strong><small>${premiumPreviewCopy.learnText}</small></span></div>`}
             <div class="premium-preview-benefit--chat"><ion-icon name="chatbubble-ellipses-outline"></ion-icon><span><strong>${premiumPreviewCopy.chatTitle}</strong><small>${premiumPreviewCopy.chatText}</small></span></div>
             <div class="premium-preview-benefit--new"><ion-icon name="sparkles-outline"></ion-icon><span><strong>${premiumPreviewCopy.newTitle}</strong><small>${premiumPreviewCopy.newText}</small></span></div>
+            <div class="premium-preview-benefit--ad-free"><ion-icon name="remove-circle-outline"></ion-icon><span><strong>${premiumPreviewCopy.adFreeTitle}</strong><small>${premiumPreviewCopy.adFreeText}</small></span></div>
           </div>
           <div class="premium-preview-plans" role="radiogroup" aria-label="${premiumPreviewCopy.selectPlan}">
             <button class="premium-preview-plan" type="button" data-premium-plan="month" role="radio" aria-checked="false">
@@ -4690,11 +4718,12 @@ class PageDiagnostics extends HTMLElement {
         btn.innerHTML += ' (no plugin)';
         return;
       }
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         try {
-          fn();
+          await fn();
         } catch (e) {
           console.error(`[diag] error ejecutando ${fnName}`, e);
+          window.presentAppToast?.(`Error: ${e?.message || e}`);
         }
       });
     };    
@@ -4714,6 +4743,103 @@ class PageDiagnostics extends HTMLElement {
     bind('#admob-banner-hide', 'AdMobHideBanner', hasAdMobPlugin);
     bind('#admob-interstitial-prepare', 'AdMobPrepareInterstitial', hasAdMobPlugin);
     bind('#admob-interstitial-show', 'AdMobShowInterstitial', hasAdMobPlugin);
+
+    const adStatusEl = this.querySelector('#diag-admob-state');
+    const adBackendEl = this.querySelector('#diag-admob-backend');
+    const adEditStatusEl = this.querySelector('#diag-admob-edit-status');
+    const readAdState = () => window.getInterstitialAdDiagnostics?.() || null;
+    const formatAdTime = (value) => value ? new Date(value).toLocaleString() : '—';
+    const fillAdPolicyForm = () => {
+      const policy = readAdState()?.effective;
+      if (!policy) return;
+      this.querySelector('#diag-admob-enabled').checked = policy.enabled;
+      this.querySelector('#diag-admob-first-delay').value = String(policy.firstDelayMs / 1000);
+      this.querySelector('#diag-admob-interval').value = String(policy.minIntervalMs / 1000);
+      this.querySelector('#diag-admob-breaks').value = String(policy.minBreaksBetweenAds);
+      this.querySelector('#diag-admob-max-hour').value = String(policy.maxAdsPerHour);
+    };
+    const renderAdStatus = () => {
+      const state = readAdState();
+      if (!state) {
+        adBackendEl.textContent = 'Gestor de intersticiales no disponible.';
+        adStatusEl.textContent = 'Sin datos.';
+        return;
+      }
+      adBackendEl.textContent = state.backend
+        ? `Recibido: ${formatAdTime(state.backendAt)}\n${JSON.stringify(state.backend, null, 2)}`
+        : 'Sin respuesta de backendV4. Se usan los valores por defecto.';
+      adStatusEl.textContent = [
+        `Configuración activa: ${state.source}`,
+        `Plataforma: ${state.platform} · unidad: ${state.adId || '—'}`,
+        `Premium: ${state.premium ? 'sí' : 'no'} · consentimiento bloqueado: ${state.consentBlocked ? 'sí' : 'no'}`,
+        `Estado: ${state.status} · inicializado: ${state.initialized ? 'sí' : 'no'} · anuncio preparado: ${state.ready ? 'sí' : 'no'} · mostrando: ${state.showing ? 'sí' : 'no'}`,
+        `Mostrados: ${state.shownTotal} (automáticos ${state.autoShown}, manuales ${state.manualShown})`,
+        `Carga: ${state.loadSuccesses} correctas / ${state.loadFailures} fallidas / ${state.loadAttempts} intentos`,
+        `Mostrado automático: ${state.autoShown} correctos / ${state.showFailures} fallidos / ${state.showAttempts} intentos`,
+        `Pausas desde el último anuncio: ${state.breaksSinceAd} · última oportunidad: ${state.lastDecision || '—'}`,
+        `Último anuncio: ${formatAdTime(state.lastShownAt)} · última carga: ${formatAdTime(state.lastLoadAt)}`,
+        `Fase de inicialización: ${state.lastInitPhase || '—'}`,
+        `Último error de inicialización/consentimiento: ${state.lastInitError ? JSON.stringify(state.lastInitError) : '—'}`,
+        `Último error de opciones de privacidad: ${state.lastPrivacyOptionsError ? JSON.stringify(state.lastPrivacyOptionsError) : '—'}`,
+        `Último error de carga: ${state.lastLoadError ? JSON.stringify(state.lastLoadError) : '—'}`,
+        `Último error al mostrar: ${state.lastShowError ? JSON.stringify(state.lastShowError) : '—'}`
+      ].join('\n');
+    };
+    this._adMobStateHandler = renderAdStatus;
+    this._adMobConfigHandler = () => { fillAdPolicyForm(); renderAdStatus(); };
+    window.addEventListener('app:interstitial-state-change', this._adMobStateHandler);
+    window.addEventListener('app:interstitial-config-change', this._adMobConfigHandler);
+    fillAdPolicyForm();
+    renderAdStatus();
+    this.querySelector('#diag-admob-copy')?.addEventListener('click', async () => {
+      const state = readAdState();
+      const text = JSON.stringify({ copiedAt: new Date().toISOString(), ...(state || { status: 'unavailable' }) }, null, 2);
+      try {
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+          adEditStatusEl.textContent = 'Portapapeles no disponible en este entorno.';
+          return;
+        }
+        await navigator.clipboard.writeText(text);
+        adEditStatusEl.textContent = 'Estado de AdMob copiado al portapapeles.';
+      } catch (error) {
+        adEditStatusEl.textContent = `Error copiando estado de AdMob: ${error?.message || String(error)}`;
+      }
+    });
+    this.querySelector('#diag-admob-apply')?.addEventListener('click', () => {
+      const number = (id) => {
+        const raw = this.querySelector(id)?.value?.trim();
+        return raw ? Number(raw) : NaN;
+      };
+      const seconds = (id) => number(id) * 1000;
+      const value = {
+        enabled: this.querySelector('#diag-admob-enabled')?.checked === true,
+        firstDelayMs: seconds('#diag-admob-first-delay'),
+        minIntervalMs: seconds('#diag-admob-interval'),
+        minBreaksBetweenAds: number('#diag-admob-breaks'),
+        maxAdsPerHour: number('#diag-admob-max-hour')
+      };
+      const ok = window.setInterstitialAdTestOverride?.(value) === true;
+      adEditStatusEl.textContent = ok
+        ? 'Configuración de prueba aplicada hasta cerrar la app.'
+        : 'Valores inválidos. Revisa los límites y los campos vacíos.';
+      renderAdStatus();
+    });
+    this.querySelector('#diag-admob-reset')?.addEventListener('click', () => {
+      window.clearInterstitialAdTestOverride?.();
+      fillAdPolicyForm();
+      adEditStatusEl.textContent = 'Se usa de nuevo la configuración del backend o el valor por defecto.';
+      renderAdStatus();
+    });
+    this.querySelector('#diag-admob-refresh')?.addEventListener('click', async () => {
+      if (typeof window.syncDeviceSeen !== 'function') return;
+      adEditStatusEl.textContent = 'Consultando backendV4…';
+      const result = await window.syncDeviceSeen('diagnostics-config', window.user || null);
+      adEditStatusEl.textContent = result?.ok && result.data?.appConfig?.interstitialAds
+        ? 'Configuración recibida.'
+        : result?.ok ? 'El backend respondió sin configuración de anuncios.'
+          : 'No se pudo consultar backendV4.';
+      renderAdStatus();
+    });
 
     // Varios
     bind('#var-sendmail', 'sendMail', true);
@@ -6021,6 +6147,14 @@ class PageDiagnostics extends HTMLElement {
   }
 
   disconnectedCallback() {
+    if (this._adMobStateHandler) {
+      window.removeEventListener('app:interstitial-state-change', this._adMobStateHandler);
+      this._adMobStateHandler = null;
+    }
+    if (this._adMobConfigHandler) {
+      window.removeEventListener('app:interstitial-config-change', this._adMobConfigHandler);
+      this._adMobConfigHandler = null;
+    }
     if (this._premiumPreviewPricingHandler) {
       window.removeEventListener('app:iap-store-event', this._premiumPreviewPricingHandler);
       this._premiumPreviewPricingHandler = null;

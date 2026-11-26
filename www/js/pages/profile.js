@@ -2540,7 +2540,7 @@ class PageProfile extends HTMLElement {
     );
     const localeLabel = String(rawLocaleSetting || '').trim().toUpperCase() || 'EN';
     const authLocale = String(rawLocaleSetting || '').trim().toLowerCase().startsWith('es') ? 'es' : 'en';
-    const adPrivacyLabel = authLocale === 'es' ? 'Opciones de privacidad de anuncios' : 'Ad privacy options';
+    const adPrivacyLabel = authLocale === 'es' ? 'Opciones de privacidad' : 'Privacy options';
     const adPrivacyOptionsRequired = window.getInterstitialAdDiagnostics?.()?.privacyOptionsRequirementStatus === 'REQUIRED';
     const termsUrl =
       authLocale === 'es'

@@ -1,0 +1,78 @@
+Palabras sin pictograma SVG (comparación por nombre de archivo)
+Pictogramas encontrados: 86
+Palabras distintas en sesiones: 159
+Palabras sin pictograma: 73
+
+about — session-2, session-41
+above — session-14
+afternoon — session-31
+bring — session-46
+brother — session-2, session-34, session-46
+busy — session-25
+change — session-36
+come — session-3
+crazy — session-25
+dance — session-31
+decision — session-37
+different — session-10
+easy — session-25
+example — session-45
+executive — session-45
+expert — session-45
+explain — session-44
+fat — session-5
+friend — session-17
+fun — session-13, session-17
+general — session-38
+go — session-23
+going — session-12
+great — session-21
+have — session-18, session-47
+here — session-43
+how — session-26
+information — session-35
+june — session-24
+just — session-38
+late — session-21
+little — session-7, session-28
+long — session-39
+manager — session-38
+month — session-33
+mother — session-34
+my — session-22
+near — session-43
+never — session-11, session-18
+new — session-24
+nice — session-19
+noise — session-40
+now — session-11
+out — session-41
+over — session-18, session-47
+play — session-21
+problem — session-8
+project — session-38
+ready — session-29
+sister — session-7
+small — session-32
+social — session-35
+something — session-33
+sometimes — session-19
+special — session-35
+sure — session-35
+thank — session-33
+that — session-34
+the — session-14
+there — session-42
+these — session-16
+they — session-34
+try — session-4
+under — session-13
+unusual — session-37
+voice — session-40
+walk — session-32
+want — session-20
+weekend — session-20
+where — session-42
+year — session-27, session-43
+yesterday — session-27
+young — session-27, session-39

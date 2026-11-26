@@ -66,6 +66,7 @@ export interface P4w4PluginPlugin {
   offsetTopWebView(options: { offset: number }): Promise<void>;
   getStatusBarHeight(): Promise<{ height: number }>;
   getSystemInsets(): Promise<{ top: number; right: number; bottom: number; left: number; platform?: string; osVersion?: string }>;
+  getUmpConsentModeValues(): Promise<{ values: string | null }>;
   getDisplayZoomCompensationInfo(): Promise<P4w4DisplayZoomCompensationInfo>;
   setDisplayZoomCompensation(options: { enabled: boolean; factor?: number }): Promise<P4w4DisplayZoomCompensationInfo>;
   setNativeChrome(options: { backgroundColor: string; lightIcons?: boolean; source?: string; path?: string; legacyChromeDebug?: boolean }): Promise<void>;

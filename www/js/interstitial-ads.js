@@ -1,4 +1,5 @@
 import { onboardingDone } from './state.js';
+import { refreshAnalyticsConsent } from './analytics.js';
 
 const FIRST_AD_DELAY_MS = 2 * 60 * 1000;
 const BETWEEN_ADS_MS = 5 * 60 * 1000;
@@ -116,12 +117,14 @@ export function setupInterstitialAds() {
       // Refresh UMP state when tapped; the cached status may still be UNKNOWN
       // if the user opened this screen before consent initialization finished.
       const currentConsent = await adMob.requestConsentInfo();
+      await refreshAnalyticsConsent();
       privacyOptionsRequirementStatus = currentConsent?.privacyOptionsRequirementStatus || 'UNKNOWN';
       consentBlocked = !currentConsent?.canRequestAds;
       emit();
       if (privacyOptionsRequirementStatus !== 'REQUIRED') return false;
 
       await adMob.showPrivacyOptionsForm();
+      await refreshAnalyticsConsent();
       ready = false;
       const consent = await adMob.requestConsentInfo();
       privacyOptionsRequirementStatus = consent?.privacyOptionsRequirementStatus || 'UNKNOWN';
@@ -175,12 +178,14 @@ export function setupInterstitialAds() {
       lastInitPhase = 'requestConsentInfo';
       emit();
       let consent = await adMob.requestConsentInfo();
+      await refreshAnalyticsConsent();
       privacyOptionsRequirementStatus = consent?.privacyOptionsRequirementStatus || 'UNKNOWN';
       emit();
       if (!consent?.canRequestAds && consent?.isConsentFormAvailable) {
         lastInitPhase = 'showConsentForm';
         emit();
         consent = await adMob.showConsentForm();
+        await refreshAnalyticsConsent();
         privacyOptionsRequirementStatus = consent?.privacyOptionsRequirementStatus || 'UNKNOWN';
         emit();
       }

@@ -797,6 +797,7 @@ async function AdMobShowContentForm() {
   // Solicita información de consentimiento
   console.log(">#C03#> AdMobShowContentForm: requestConsentInfo().")
   const consentInfoRaw = await AdMob.requestConsentInfo();
+  await window.refreshAnalyticsConsent?.();
   let consentInfo = consentInfoRaw;
   if (typeof consentInfoRaw === 'string') {
     try {
@@ -814,6 +815,7 @@ async function AdMobShowContentForm() {
   if (consentInfo.isConsentFormAvailable && consentInfo.status === 'REQUIRED') {
     console.log(">#C03#> AdMobShowContentForm: showConsentForm().")
     const result = await AdMob.showConsentForm();
+    await window.refreshAnalyticsConsent?.();
     window.presentAppToast?.(`Formulario procesado por Google (estado: ${result?.status || 'desconocido'}).`);
   }
   else
@@ -1118,7 +1120,7 @@ const formatPushForegroundToastMessage = (notification) => {
   return 'New notification';
 };
 
-const presentPlainForegroundToast = (message, closeText) => {
+const presentPlainForegroundToast = (message, closeText, onAction) => {
   try {
     if (typeof document === 'undefined' || !document.body) return false;
     const existing = document.getElementById('push-foreground-toast-fallback');
@@ -1176,6 +1178,17 @@ const presentPlainForegroundToast = (message, closeText) => {
 
     button.addEventListener('click', dismiss);
     toast.appendChild(textEl);
+    if (typeof onAction === 'function') {
+      const openButton = document.createElement('button');
+      openButton.type = 'button';
+      openButton.textContent = getPushForegroundToastOpenLabel();
+      openButton.style.cssText = button.style.cssText;
+      openButton.addEventListener('click', () => {
+        dismiss();
+        onAction();
+      });
+      toast.appendChild(openButton);
+    }
     toast.appendChild(button);
     document.body.appendChild(toast);
     return true;
@@ -1185,18 +1198,43 @@ const presentPlainForegroundToast = (message, closeText) => {
   }
 };
 
+function getPushForegroundToastOpenLabel() {
+  const locale = String(window.getActiveLocale?.() || window.getAppLocale?.() || window.varGlobal?.locale || 'en')
+    .toLowerCase();
+  return locale.startsWith('es') ? 'Abrir' : 'Open';
+}
+
+function dispatchPushNotificationDestination(notification, source) {
+  const data = notification && notification.data && typeof notification.data === 'object'
+    ? notification.data
+    : {};
+  if (!data.speakapp_destination) return false;
+  window.__pendingPushDestination = data.speakapp_destination;
+  window.dispatchEvent(new CustomEvent('app:push-open', {
+    detail: { data, source: String(source || 'push') }
+  }));
+  return true;
+}
+
 function showPushForegroundToast(notification) {
   try {
     const message = formatPushForegroundToastMessage(notification);
     const closeText = getPushForegroundToastCloseLabel();
+    const data = notification && notification.data && typeof notification.data === 'object'
+      ? notification.data
+      : {};
+    const onAction = data.speakapp_destination
+      ? () => dispatchPushNotificationDestination(notification, 'foreground-toast')
+      : null;
     if (typeof window.presentAppToast === 'function' && typeof customElements !== 'undefined' && customElements.get('ion-toast')) {
       window.presentAppToast(message, {
         autoDismiss: false,
-        closeText
+        closeText,
+        ...(onAction ? { actionText: getPushForegroundToastOpenLabel(), onAction } : {})
       });
       return;
     }
-    if (!presentPlainForegroundToast(message, closeText) && typeof window.alert === 'function') {
+    if (!presentPlainForegroundToast(message, closeText, onAction) && typeof window.alert === 'function') {
       window.alert(message);
     }
   } catch (err) {
@@ -1271,7 +1309,17 @@ async function PushNotificationsInit()
       logFullObject(">#C04#> PushNotifications: pushNotificationActionPerformed. action:",action)
       Rlog()
       Rlog(">#C04#> pushNotificationActionPerformed: action:" + JSON.stringify(action))
-      queuePushInboxNotification(action && action.notification ? action.notification : action, 'pushNotificationActionPerformed')
+      const notification = action && action.notification ? action.notification : action;
+      const platform = window.Capacitor && typeof window.Capacitor.getPlatform === 'function'
+        ? window.Capacitor.getPlatform()
+        : 'unknown';
+      window.trackAnalyticsEvent?.('push_notification_open', {
+        source: 'fcm_tap',
+        platform,
+        action_id: typeof action?.actionId === 'string' ? action.actionId : 'unknown'
+      });
+      dispatchPushNotificationDestination(notification, 'notification-action');
+      queuePushInboxNotification(notification, 'pushNotificationActionPerformed')
     });
 
     console.log(">#C04#> PushNotificationsInit: Listeners de PushNotifications registrados correctamente.");
@@ -1442,7 +1490,7 @@ async function enviarPush(type,delay = 0) {
   console.log(">#C04#> enviarPush. type: " + type + " token: " + token + " delay: " + delay + " destination: " + destination);
   if (!token) {
     console.warn('>#C04#> enviarPush: no hay token disponible para', type);
-    return;
+    return { ok: false, type, error: 'token_unavailable' };
   }
   try {
     const response = await fetch('https://api.curso-ingles.com/send_push', {
@@ -1459,13 +1507,33 @@ async function enviarPush(type,delay = 0) {
     });
     const data = await response.json();
     console.log(">#C04#> enviarPush: Respuesta del backend:", data);
+    return { ...data, ok: response.ok && data?.ok !== false, type };
   } catch (err) {
     console.error(">#C04#> enviarPush: Error al llamar a /send_apns:", err);
+    return { ok: false, type, error: err?.message || String(err) };
   }
 }
 
 async function enviarPushFCM10() { enviarPush("fcm",10); }
 async function enviarPushAPNS10() { enviarPush("apns",10); }
+async function enviarPushAuto10() {
+  const platform = window.Capacitor && typeof window.Capacitor.getPlatform === 'function'
+    ? window.Capacitor.getPlatform()
+    : 'unknown';
+  const runtimePushTokens = window.r34lp0w3r?.pushTokens || {};
+  const types = platform === 'ios' ? ['fcm', 'apns'] : ['fcm'];
+  let lastResult = { ok: false, error: 'push_token_unavailable' };
+  for (const type of types) {
+    const token = type === 'fcm'
+      ? (window.__fcmToken || runtimePushTokens.fcm)
+      : (window.__APNsToken || runtimePushTokens.apns);
+    if (!token) continue;
+    lastResult = await enviarPush(type, 10);
+    if (lastResult?.ok) return lastResult;
+    console.warn('>#C04#> Fallback de push: fallo con', type, '; probando siguiente transporte.');
+  }
+  return lastResult;
+}
 
 /// -----------------------------------------------------------------------------------
 

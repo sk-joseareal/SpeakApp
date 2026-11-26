@@ -32,6 +32,7 @@ public class P4w4PluginPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "offsetTopWebView", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getStatusBarHeight", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getSystemInsets", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getUmpConsentModeValues", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getDisplayZoomCompensationInfo", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setDisplayZoomCompensation", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setNativeChrome", returnType: CAPPluginReturnPromise),
@@ -244,6 +245,10 @@ public class P4w4PluginPlugin: CAPPlugin, CAPBridgedPlugin {
             "platform": "ios",
             "osVersion": osVersion
         ])
+    }
+
+    @objc func getUmpConsentModeValues(_ call: CAPPluginCall) {
+        call.resolve(["values": UserDefaults.standard.string(forKey: "UMP_consentModeValues") as Any? ?? NSNull()])
     }
 
     @objc func getDisplayZoomCompensationInfo(_ call: CAPPluginCall) {

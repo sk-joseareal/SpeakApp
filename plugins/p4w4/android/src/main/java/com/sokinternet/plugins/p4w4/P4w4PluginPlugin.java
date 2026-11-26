@@ -460,6 +460,30 @@ public class P4w4PluginPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void getUmpConsentModeValues(PluginCall call) {
+        String values = null;
+        try {
+            File prefsDir = new File(getContext().getApplicationInfo().dataDir, "shared_prefs");
+            File[] prefsFiles = prefsDir.listFiles((dir, name) -> name.endsWith(".xml"));
+            if (prefsFiles != null) {
+                for (File prefsFile : prefsFiles) {
+                    String name = prefsFile.getName();
+                    name = name.substring(0, name.length() - 4);
+                    values = getContext().getSharedPreferences(name, Context.MODE_PRIVATE)
+                        .getString("UMP_consentModeValues", null);
+                    if (values != null) break;
+                }
+            }
+        } catch (Exception error) {
+            Log.w("P4w4Plugin", "Could not read UMP consent mode values", error);
+        }
+        JSObject result = new JSObject();
+        if (values != null) result.put("values", values);
+        else result.put("values", (String) null);
+        call.resolve(result);
+    }
+
+    @PluginMethod
     public void getDisplayZoomCompensationInfo(PluginCall call) {
         call.resolve(buildDisplayZoomCompensationInfo(null));
     }

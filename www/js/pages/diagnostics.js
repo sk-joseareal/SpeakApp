@@ -27,6 +27,7 @@ import {
 } from '../data/training-data.js';
 import { ensureReferenceData, getLocalizedMapField, getReferenceCourses } from '../data/reference-data.js';
 import { isDailyChallengeEnabled, setDailyChallengeEnabled } from '../daily-challenge.js';
+import { getAnalyticsDiagnostics, refreshAnalyticsConsent, trackAnalyticsEvent } from '../analytics.js';
 import {
   getTrainingRoadmapMarkerSize,
   getTrainingRoadmapSpacing,
@@ -524,16 +525,22 @@ class PageDiagnostics extends HTMLElement {
       ? {
           title: 'Premium',
           subtitle: 'Desbloquea todo tu entrenamiento y sigue avanzando.',
+
           routesTitle: 'Todas las rutas de sonidos',
-          routesText: 'Accede a las rutas 2 y 3.',
+          routesText: 'Practica y mejora tu pronunciación.',
+
           learnTitle: 'Aprender',
           learnText: 'Curso completo con lecciones y ejercicios.',
+
           chatTitle: 'Chat',
-          chatText: 'Practica Inglés con otros compañeros.',
+          chatText: 'Practica Inglés con otros estudiantes.',
+
           newTitle: 'Nuevos contenidos Premium',
           newText: 'Más ejercicios y herramientas para mejorar cada día.',
-          adFreeTitle: 'Sin anuncios',
-          adFreeText: 'Disfruta de la app sin anuncios intersticiales.',
+
+          adFreeTitle: 'Sin publicidad',
+          adFreeText: 'Disfruta de la app sin anuncios.',
+
           selectPlan: 'Selecciona un plan',
           month: 'Mensual',
           monthPeriod: 'al mes',
@@ -561,7 +568,7 @@ class PageDiagnostics extends HTMLElement {
           title: 'Premium',
           subtitle: 'Unlock all your training and keep moving forward.',
           routesTitle: 'All sound journeys',
-          routesText: 'Access Sound Journeys 2 and 3.',
+          routesText: 'Practice and improve your pronunciation.',
           learnTitle: 'Learn',
           learnText: 'Complete course with lessons and exercises.',
           chatTitle: 'Chat',
@@ -569,7 +576,7 @@ class PageDiagnostics extends HTMLElement {
           newTitle: 'New Premium content',
           newText: 'More exercises and tools to improve every day.',
           adFreeTitle: 'No ads',
-          adFreeText: 'Enjoy the app without interstitial ads.',
+          adFreeText: 'Enjoy the app without ads.',
           selectPlan: 'Select a plan',
           month: 'Monthly',
           monthPeriod: 'per month',
@@ -996,6 +1003,19 @@ class PageDiagnostics extends HTMLElement {
               <div class="diag-usage-list" id="diag-iap-products"></div>
             </div>
 
+            <h4 style="margin-top:16px;">Firebase Analytics</h4>
+            <div class="diag-speak-block">
+              <div class="pill">Estado de recopilación</div>
+              <pre class="diag-json" id="diag-analytics-state"></pre>
+              <div class="diag-debug-sub">Los contadores muestran llamadas aceptadas por el SDK nativo en esta ejecución. Firebase puede tardar en reflejarlas en DebugView o los informes.</div>
+              <div class="diag-actions">
+                <ion-button size="small" fill="outline" id="diag-analytics-refresh">Actualizar consentimiento</ion-button>
+                <ion-button size="small" fill="outline" id="diag-analytics-test">Enviar evento de prueba</ion-button>
+                <ion-button size="small" fill="outline" id="diag-analytics-copy">Copiar estado Analytics</ion-button>
+              </div>
+              <div class="diag-usage-limit-status" id="diag-analytics-action-status"></div>
+            </div>
+
             <h4 style="margin-top:16px;">AdMob</h4>
             <div class="diag-actions">
               <ion-button size="small" fill="outline" id="admob-form">Formulario autorización</ion-button>
@@ -1351,9 +1371,10 @@ class PageDiagnostics extends HTMLElement {
           </div>
           <div class="premium-preview-benefits">
             <div class="premium-preview-benefit--routes"><ion-icon name="headset-outline"></ion-icon><span><strong>${premiumPreviewCopy.routesTitle}</strong><small>${premiumPreviewCopy.routesText}</small></span></div>
-            ${learnTabUnlockedForCurrentUser ? '' : `<div class="premium-preview-benefit--learn"><ion-icon name="book-outline"></ion-icon><span><strong>${premiumPreviewCopy.learnTitle}</strong><small>${premiumPreviewCopy.learnText}</small></span></div>`}
+            ${learnTabUnlockedForCurrentUser
+              ? `<div class="premium-preview-benefit--new"><ion-icon name="sparkles-outline"></ion-icon><span><strong>${premiumPreviewCopy.newTitle}</strong><small>${premiumPreviewCopy.newText}</small></span></div>`
+              : `<div class="premium-preview-benefit--learn"><ion-icon name="book-outline"></ion-icon><span><strong>${premiumPreviewCopy.learnTitle}</strong><small>${premiumPreviewCopy.learnText}</small></span></div>`}
             <div class="premium-preview-benefit--chat"><ion-icon name="chatbubble-ellipses-outline"></ion-icon><span><strong>${premiumPreviewCopy.chatTitle}</strong><small>${premiumPreviewCopy.chatText}</small></span></div>
-            <div class="premium-preview-benefit--new"><ion-icon name="sparkles-outline"></ion-icon><span><strong>${premiumPreviewCopy.newTitle}</strong><small>${premiumPreviewCopy.newText}</small></span></div>
             <div class="premium-preview-benefit--ad-free"><ion-icon name="remove-circle-outline"></ion-icon><span><strong>${premiumPreviewCopy.adFreeTitle}</strong><small>${premiumPreviewCopy.adFreeText}</small></span></div>
           </div>
           <div class="premium-preview-plans" role="radiogroup" aria-label="${premiumPreviewCopy.selectPlan}">
@@ -4732,7 +4753,7 @@ class PageDiagnostics extends HTMLElement {
     const hasPushPlugin =
       !!(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.PushNotifications);
     bind('#pn-bell', 'playPushForegroundBell', true);
-    bind('#pn-10s', platform == 'ios' ? 'enviarPushAPNS10' : 'enviarPushFCM10', hasPushPlugin);
+    bind('#pn-10s', 'enviarPushAuto10', hasPushPlugin);
 
     // Controles de AdMob
     const hasAdMobPlugin =
@@ -4743,6 +4764,53 @@ class PageDiagnostics extends HTMLElement {
     bind('#admob-banner-hide', 'AdMobHideBanner', hasAdMobPlugin);
     bind('#admob-interstitial-prepare', 'AdMobPrepareInterstitial', hasAdMobPlugin);
     bind('#admob-interstitial-show', 'AdMobShowInterstitial', hasAdMobPlugin);
+
+    const analyticsStatusEl = this.querySelector('#diag-analytics-state');
+    const analyticsActionStatusEl = this.querySelector('#diag-analytics-action-status');
+    const renderAnalyticsStatus = () => {
+      const state = getAnalyticsDiagnostics();
+      const formatTime = (value) => value ? new Date(value).toLocaleString() : '—';
+      analyticsStatusEl.textContent = [
+        `Plataforma: ${state.platform} · plugin nativo: ${state.nativePluginAvailable ? 'disponible' : 'no disponible'}`,
+        `Consentimiento analytics_storage: ${state.consent}`,
+        `Recopilación habilitada: ${state.collectionEnabled === null ? 'desconocido' : state.collectionEnabled ? 'sí' : 'no'}`,
+        `Valores UMP: ${state.umpValues || 'no leídos'}`,
+        `Última actualización del consentimiento: ${formatTime(state.consentUpdatedAt)}`,
+        `Llamadas aceptadas por SDK nativo: ${state.nativeCallsSucceeded}`,
+        `Cambios de pantalla enviados: ${state.screenEventsRequested} · duplicados consecutivos omitidos: ${state.duplicateScreenViewsSkipped} · eventos personalizados: ${state.customEventsRequested}`,
+        `Último evento: ${state.lastEvent ? `${state.lastEvent.type} · ${state.lastEvent.name} · ${formatTime(state.lastEvent.at)}` : '—'}`,
+        `Último error: ${state.lastError || '—'}`
+      ].join('\n');
+    };
+    this._analyticsStateHandler = renderAnalyticsStatus;
+    window.addEventListener('app:analytics-state-change', this._analyticsStateHandler);
+    renderAnalyticsStatus();
+    this.querySelector('#diag-analytics-refresh')?.addEventListener('click', async () => {
+      analyticsActionStatusEl.textContent = 'Leyendo consentimiento UMP…';
+      const allowed = await refreshAnalyticsConsent();
+      analyticsActionStatusEl.textContent = allowed
+        ? 'Consentimiento actualizado; recopilación permitida.'
+        : 'Consentimiento denegado o no disponible; recopilación desactivada.';
+      renderAnalyticsStatus();
+    });
+    this.querySelector('#diag-analytics-test')?.addEventListener('click', () => {
+      const state = getAnalyticsDiagnostics();
+      if (!state.nativePluginAvailable || state.collectionEnabled !== true) {
+        analyticsActionStatusEl.textContent = 'No se envió: el plugin no está disponible o Analytics está desactivado por el consentimiento.';
+        return;
+      }
+      trackAnalyticsEvent('diagnostics_test', { source: 'diagnostics_panel' });
+      analyticsActionStatusEl.textContent = 'Evento de prueba entregado al SDK nativo; revisa DebugView de Firebase (puede tardar).';
+      renderAnalyticsStatus();
+    });
+    this.querySelector('#diag-analytics-copy')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(JSON.stringify({ copiedAt: new Date().toISOString(), ...getAnalyticsDiagnostics() }, null, 2));
+        analyticsActionStatusEl.textContent = 'Estado de Analytics copiado al portapapeles.';
+      } catch (error) {
+        analyticsActionStatusEl.textContent = `No se pudo copiar: ${error?.message || String(error)}`;
+      }
+    });
 
     const adStatusEl = this.querySelector('#diag-admob-state');
     const adBackendEl = this.querySelector('#diag-admob-backend');
@@ -6147,6 +6215,10 @@ class PageDiagnostics extends HTMLElement {
   }
 
   disconnectedCallback() {
+    if (this._analyticsStateHandler) {
+      window.removeEventListener('app:analytics-state-change', this._analyticsStateHandler);
+      this._analyticsStateHandler = null;
+    }
     if (this._adMobStateHandler) {
       window.removeEventListener('app:interstitial-state-change', this._adMobStateHandler);
       this._adMobStateHandler = null;

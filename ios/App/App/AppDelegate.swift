@@ -180,7 +180,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             print(">#N00#> AppDelegate: legacy manual WebView statusbar fix OFF.")
         }
 
-        FirebaseApp.configure()
+        // CapacitorFirebaseAnalytics also configures Firebase when it is first
+        // initialized. Keep this safe when that plugin has already done so.
+        if FirebaseApp.app() == nil {
+            FirebaseApp.configure()
+        }
         applyStoredDisplayZoomCompensation(reason: "didFinishLaunching")
                
         return true

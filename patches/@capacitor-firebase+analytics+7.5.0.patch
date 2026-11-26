@@ -1,0 +1,33 @@
+diff --git a/node_modules/@capacitor-firebase/analytics/android/build.gradle b/node_modules/@capacitor-firebase/analytics/android/build.gradle
+index 1ddac62..ae52d9b 100644
+--- a/node_modules/@capacitor-firebase/analytics/android/build.gradle
++++ b/node_modules/@capacitor-firebase/analytics/android/build.gradle
+@@ -31,7 +31,7 @@ android {
+     buildTypes {
+         release {
+             minifyEnabled false
+-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
++            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+         }
+     }
+     lintOptions {
+
+diff --git a/node_modules/@capacitor-firebase/analytics/CapacitorFirebaseAnalytics.podspec b/node_modules/@capacitor-firebase/analytics/CapacitorFirebaseAnalytics.podspec
+index 6cd8f4c..b73fa6d 100644
+--- a/node_modules/@capacitor-firebase/analytics/CapacitorFirebaseAnalytics.podspec
++++ b/node_modules/@capacitor-firebase/analytics/CapacitorFirebaseAnalytics.podspec
+@@ -17,7 +17,7 @@ Pod::Spec.new do |s|
+   s.swift_version = '5.1'
+   s.static_framework = true
+-  s.default_subspec = 'Lite'
++  s.default_subspec = 'AnalyticsWithoutAdIdSupport'
+
+   s.subspec 'Lite' do |lite|
+@@ -25,6 +25,6 @@ Pod::Spec.new do |s|
+   end
+
+   s.subspec 'AnalyticsWithoutAdIdSupport' do |analyticsWithoutAdIdSupport|
+-    analyticsWithoutAdIdSupport.dependency 'FirebaseAnalytics/WithoutAdIdSupport', '~> 11.7.0'
++    analyticsWithoutAdIdSupport.dependency 'FirebaseAnalytics/WithoutAdIdSupport', '~> 11.15'
+   end
+ end

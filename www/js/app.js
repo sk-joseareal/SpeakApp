@@ -5,6 +5,8 @@ import { ensureLegacySpeakCopyGlobals, getTabsCopy, normalizeLocale as normalize
 import { isAppTitlebarEnabled } from './components/app-header.js';
 import { refreshTranslationCapabilities } from './translation-capabilities.js';
 import { setupInterstitialAds } from './interstitial-ads.js';
+import { trackAnalyticsEvent, trackAnalyticsScreen } from './analytics.js';
+import './push-navigation.js';
 import './pages/onboarding.js';
 import './pages/home.js';
 import './pages/reference.js?v=16';
@@ -13,7 +15,7 @@ import './pages/profile.js';
 import './pages/chat.js';
 import './pages/free-ride.js';
 import './pages/tabs.js?v=2';
-import './pages/diagnostics.js?v=2';
+import './pages/diagnostics.js?v=3';
 import './pages/login.js';
 import './pages/notifications.js';
 
@@ -1311,12 +1313,21 @@ window.presentAppToast = (message, options = {}) => {
     toast.duration = autoDismiss ? Number(options.duration) || 2200 : 0;
     toast.position = options.position || 'top';
     if (!autoDismiss) {
-      toast.buttons = [
-        {
-          text: options.closeText || 'Cerrar',
-          role: 'cancel'
-        }
-      ];
+      const buttons = [];
+      if (typeof options.onAction === 'function') {
+        buttons.push({
+          text: options.actionText || 'Abrir',
+          handler: () => {
+            options.onAction();
+            return true;
+          }
+        });
+      }
+      buttons.push({
+        text: options.closeText || 'Cerrar',
+        role: 'cancel'
+      });
+      toast.buttons = buttons;
     }
     document.body.appendChild(toast);
     toast.present().catch(() => {});
@@ -1808,11 +1819,7 @@ const resyncCurrentAppChrome = () => {
 
 window.addEventListener('app:tab-change', (event) => {
   currentTabsActiveTab = normalizeChromeTabId(event && event.detail ? event.detail.tab : '');
-});
-
-document.addEventListener('ionTabsDidChange', (event) => {
-  const eventTab = normalizeChromeTabId(event && event.detail ? event.detail.tab : '');
-  currentTabsActiveTab = eventTab || getCurrentTabsActiveTab();
+  if (currentTabsActiveTab) trackAnalyticsScreen(currentTabsActiveTab);
 });
 
 window.addEventListener('app:statusbar-preset-change', (event) => {
@@ -2361,6 +2368,7 @@ function setupSecretDiagnostics(router) {
 }
 
 function recordPaywallEvent(eventType, metadata = {}) {
+  if (eventType === 'paywall_view') trackAnalyticsEvent('paywall_view', { source: 'paywall_open' });
   if (typeof window.syncDeviceSeen !== 'function') return;
   const user = window.user && typeof window.user === 'object' ? window.user : null;
   window.syncDeviceSeen(eventType, user, {

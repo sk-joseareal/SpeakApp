@@ -1,0 +1,264 @@
+Palabras sueltas de las sesiones de SpeakApp
+Total: 47 sesiones, 188 palabras (incluye repeticiones)
+
+Ruta Sonidos 1 (route1)
+  Primeros Sonidos (module-1)
+    session-1: Sonido P en PEN
+      PAPER — papel
+      PENCIL — lápiz
+      OPEN — abrir
+      HAPPY — feliz
+    session-2: Sonido B en BABY
+      BOOK — libro
+      ABOUT — sobre
+      BROTHER — hermano
+      BROWN — marrón
+    session-3: Sonido M en MOM
+      MAN — hombre
+      TIME — tiempo
+      COME — venir
+      HOME — casa
+    session-4: Sonido T en TIME
+      TODAY — hoy
+      TALK — hablar
+      TRY — intentar
+      TWO — dos
+
+  Vocales Cortas (module-2)
+    session-5: Sonido A en CAT
+      BLACK — negro
+      FAT — gordo
+      RABBIT — conejo
+      HAPPY — feliz
+    session-6: Sonido E en EGG
+      RED — rojo
+      MEN — hombres
+      SEND — enviar
+      HELP — ayuda
+    session-7: Sonido I en SIT
+      LITTLE — pequeño
+      WINDOW — ventana
+      SISTER — hermana
+      DINNER — cena
+    session-8: Sonido O en BOX
+      SHOP — tienda
+      STOP — parar
+      PROBLEM — problema
+      DOCTOR — doctor
+
+  Consonantes Claras (module-3)
+    session-9: Sonido K en CAR
+      CAN — lata
+      CALL — llamar
+      COLD — frío
+      SCHOOL — escuela
+    session-10: Sonido D en DAY
+      TODAY — hoy
+      DIFFERENT — diferente
+      DOWN — abajo
+      DONE — hecho
+    session-11: Sonido N en NO
+      NOW — ahora
+      NEVER — nunca
+      SUNNY — soleado
+      NUMBER — número
+    session-12: Sonido G en GO
+      GOOD — bueno
+      GAME — juego
+      GOING — en marcha
+      AGAIN — otra vez
+
+  Sonidos cotidianos (module-4)
+    session-13: Sonido U en SUN
+      SUNNY — soleado
+      NUMBER — número
+      FUN — diversión
+      UNDER — debajo
+    session-14: Sonido A en ABOUT
+      THE — el
+      AGAIN — otra vez
+      ABOVE — encima
+      SOFA — sofá
+    session-15: Sonido OO en BOOK
+      GOOD — bueno
+      LOOK — mirar
+      FOOT — pie
+      COOK — cocinero
+    session-16: Sonido EE en SEE
+      EAT — comida
+      GREEN — verde
+      THESE — estos
+      CITY — ciudad
+
+Ruta Sonidos 2 (route2)
+  Consonantes fuertes (module-5)
+    session-17: Sonido F en FAMILY
+      FUN — diversión
+      FOOD — comida
+      PHONE — teléfono
+      FRIEND — amigo
+    session-18: Sonido V en VERY
+      HAVE — tener
+      LOVE — amor
+      OVER — sobre
+      NEVER — nunca
+    session-19: Sonido S en SEE
+      SCHOOL — escuela
+      CITY — ciudad
+      NICE — agradable
+      SOMETIMES — a veces
+    session-20: Sonido W en WATER
+      WINDOW — ventana
+      WORK — trabajo
+      WANT — quiero
+      WEEKEND — fin de semana
+
+  Vocales largas (module-6)
+    session-21: Sonido A en NAME
+      LATE — tarde
+      RAIN — lluvia
+      PLAY — juego
+      GREAT — genial
+    session-22: Sonido I en LIKE
+      MY — mi
+      NIGHT — noche
+      FIVE — cinco
+      SKY — cielo
+    session-23: Sonido O en HOME
+      ROAD — carretera
+      SNOW — nieve
+      PHONE — teléfono
+      GO — ir
+    session-24: Sonido U en BLUE
+      NEW — nuevo
+      STUDENT — estudiante
+      JUNE — junio
+      CANOE — canoa
+
+  Habla natural (module-7)
+    session-25: Sonido Z en ZERO
+      MUSIC — música
+      EASY — fácil
+      CRAZY — loco
+      BUSY — ocupado
+    session-26: Sonido H en HOUSE
+      HOME — casa
+      HELP — ayuda
+      HAPPY — feliz
+      HOW — cómo
+    session-27: Sonido Y en YES
+      YEAR — año
+      YELLOW — amarillo
+      YOUNG — joven
+      YESTERDAY — ayer
+    session-28: Sonido L en TELL
+      LITTLE — pequeño
+      LISTEN — escuchar
+      FAMILY — familia
+      FALL — otoño
+
+  Sonidos difíciles (module-8)
+    session-29: Sonido R en RUN
+      RAIN — lluvia
+      ROAD — carretera
+      ROBOT — robot
+      READY — listo
+    session-30: Sonido de ER en FIRST
+      BIRD — pájaro
+      SHIRT — camisa
+      WORK — trabajo
+      GIRL — niña
+    session-31: Sonido A en FAST
+      HEART — corazón
+      GLASSES — gafas
+      AFTERNOON — tarde
+      DANCE — baile
+    session-32: Sonido AW en SAW
+      BALL — pelota
+      SMALL — pequeño
+      WALK — caminar
+      TALK — hablar
+
+Ruta Sonidos 3 (route3)
+  Combinaciones de sonido (module-9)
+    session-33: Sonido TH en THINK
+      THANK — gracias
+      THREE — tres
+      SOMETHING — algo
+      MONTH — mes
+    session-34: Sonido TH en THIS
+      THAT — eso
+      THEY — ellos
+      MOTHER — madre
+      BROTHER — hermano
+    session-35: Sonido SH en SHE
+      SURE — seguro
+      SPECIAL — especial
+      SOCIAL — social
+      INFORMATION — información
+    session-36: Sonido CH en CHAIR
+      CHANGE — cambio
+      CHILD — niño
+      WATCH — reloj
+      TEACHER — profesor
+
+  Fluidez natural (module-10)
+    session-37: Sonido ZH en VISION
+      TREASURE — tesoro
+      UNUSUAL — inusual
+      DECISION — decisión
+      TELEVISION — televisión
+    session-38: Sonido J en JOB
+      JUST — justo
+      GENERAL — general
+      PROJECT — proyecto
+      MANAGER — gerente
+    session-39: Sonido NG en SING
+      MORNING — mañana
+      YOUNG — joven
+      LONG — largo
+      SONG — canción
+
+  Sonidos Conectados (module-11)
+    session-40: Sonido OY en BOY
+      TOY — juguete
+      COIN — moneda
+      NOISE — ruido
+      VOICE — voz
+    session-41: Sonido OU en MOUTH
+      OUT — fuera
+      HOUSE — casa
+      TOWN — pueblo
+      ABOUT — sobre
+    session-42: Sonido AI ​​en HAIR
+      CHAIR — silla
+      THERE — allí
+      WHERE — dónde
+      BEAR — oso
+    session-43: Sonido EA en EAR
+      HEAR — oír
+      NEAR — cerca
+      YEAR — año
+      HERE — aquí
+
+  Pronunciación nativa (module-12)
+    session-44: Sonido KS en TAXI
+      FOX — zorro
+      BOX — caja
+      SIX — seis
+      EXPLAIN — explicado
+    session-45: Sonido GZ en EXIT
+      EXAM — examen
+      EXPERT — experto
+      EXAMPLE — ejemplo
+      EXECUTIVE — ejecutivo
+    session-46: Sonido B en BERRY
+      BEST — mejor
+      BRING — traer
+      BROTHER — hermano
+      BROWN — marrón
+    session-47: Sonido V en VERY
+      HAVE — tener
+      LOVE — amor
+      VIOLIN — violín
+      OVER — sobre

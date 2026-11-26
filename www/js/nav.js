@@ -1,17 +1,27 @@
 let routerRef = null;
+let resolveRouterReady = null;
+const routerReadyPromise = new Promise((resolve) => {
+  resolveRouterReady = resolve;
+});
 
 export const setRouter = (router) => {
   routerRef = router;
+  if (typeof resolveRouterReady === 'function') {
+    resolveRouterReady(router);
+    resolveRouterReady = null;
+  }
 };
+
+export const waitForRouterReady = () => routerRef ? Promise.resolve(routerRef) : routerReadyPromise;
 
 export const goToHome = async (direction = 'forward') => {
   if (!routerRef) return;
-  routerRef.push('/tabs', direction);
+  return routerRef.push('/tabs', direction);
 };
 
 export const goToSpeak = async (direction = 'forward') => {
   if (!routerRef) return;
-  routerRef.push('/speak', direction);
+  return routerRef.push('/speak', direction);
 };
 
 export const ensureInitialHash = () => {

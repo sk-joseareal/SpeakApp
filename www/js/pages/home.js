@@ -44,6 +44,8 @@ const HOME_PLAN_AUTONARRATION_PLAYED_KEY = 'appv5:home-plan-auto-narration-playe
 const HOME_EXPANDED_ROUTE_KEY = 'appv5:home-expanded-route-id';
 const HOME_TRAINING_MODE_KEY = 'appv5:training-mode';
 const HOME_QUICK_PRACTICE_PROGRESS_KEY = 'appv5:quick-practice-progress';
+const HOME_QUICK_PRACTICE_OWNER_KEY = 'appv5:quick-practice-progress-owner';
+const HOME_STATE_AUTH_SIGNATURE = 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx';
 const HOME_RETURN_SCROLL_KEY = 'appv5:home-return-scroll-top';
 const HOME_RETURN_VIEW_KEY = 'appv5:home-return-view-state';
 const HOME_RETURN_REVEAL_KEY = 'appv5:home-return-reveal-target';
@@ -237,6 +239,11 @@ class PageHome extends HTMLElement {
     this.applyHeaderColor(getStoredHeaderColor());
     this.classList.toggle('is-card-padded', isFreeRideCardPadded());
     preloadHeroMascotFrames();
+    this.syncQuickPracticeProgressFromBackend();
+    this._quickPracticeUserChangeHandler = () => this.syncQuickPracticeProgressFromBackend();
+    window.addEventListener('app:user-change', this._quickPracticeUserChangeHandler);
+    this._quickPracticeOnlineHandler = () => this.syncQuickPracticeProgressToBackend();
+    window.addEventListener('online', this._quickPracticeOnlineHandler);
     this.handleSelectionChange = () => {
       if (this._suppressNextHomeSelectionRender) {
         this._suppressNextHomeSelectionRender = false;
@@ -397,6 +404,8 @@ class PageHome extends HTMLElement {
   }
 
   disconnectedCallback() {
+    if (this._quickPracticeUserChangeHandler) window.removeEventListener('app:user-change', this._quickPracticeUserChangeHandler);
+    if (this._quickPracticeOnlineHandler) window.removeEventListener('online', this._quickPracticeOnlineHandler);
     if (this.quickPracticeGame?.timer) clearTimeout(this.quickPracticeGame.timer);
     if (this._quickPracticeWordAudio) {
       this._quickPracticeWordAudio.pause();
@@ -484,6 +493,95 @@ class PageHome extends HTMLElement {
     this.stopPlanMascotTalk({ settle: true });
     this.clearNarrationTimer();
     this.stopNarration().catch(() => {});
+  }
+
+  getQuickPracticeAuth() {
+    let user = window.user || null;
+    if (!user) {
+      try { user = JSON.parse(localStorage.getItem('appv5:user') || 'null'); } catch (_) {}
+    }
+    return user && user.id !== undefined && user.id !== null && user.token
+      ? { id: String(user.id), token: String(user.token) } : null;
+  }
+
+  mergeQuickPracticeProgress(...sources) {
+    const merged = {};
+    for (const source of sources) {
+      const sessions = source && source.sessions && typeof source.sessions === 'object' ? source.sessions : source;
+      if (!sessions || typeof sessions !== 'object' || Array.isArray(sessions)) continue;
+      for (const [key, value] of Object.entries(sessions)) {
+        if (!value || typeof value !== 'object') continue;
+        const previous = merged[key];
+        const next = { completed: Boolean(value.completed), firstTry: Math.max(0, Number(value.firstTry) || 0),
+          lastPlayedAt: Math.max(0, Number(value.lastPlayedAt) || 0) };
+        if (!previous || next.lastPlayedAt >= previous.lastPlayedAt) {
+          merged[key] = { ...next, completed: next.completed || Boolean(previous && previous.completed) };
+        } else if (next.completed) previous.completed = true;
+      }
+    }
+    return merged;
+  }
+
+  async syncQuickPracticeProgressFromBackend() {
+    const auth = this.getQuickPracticeAuth();
+    const endpoint = window.trainingStateConfig && window.trainingStateConfig.quickPlayEndpoint;
+    if (!auth || !endpoint || this._quickPracticeSyncUserId === auth.id) return;
+    this._quickPracticeSyncUserId = auth.id;
+    try {
+      const owner = localStorage.getItem(HOME_QUICK_PRACTICE_OWNER_KEY);
+      if (owner && owner !== auth.id) this.quickPracticeProgress = {};
+      const url = new URL(endpoint, window.location.origin);
+      url.searchParams.set('user_id', auth.id);
+      url.searchParams.set('token', auth.token);
+      url.searchParams.set('timestamp', String(Math.round(Date.now() / 1000)));
+      const response = await fetch(url.toString(), { headers: { Authorization: HOME_STATE_AUTH_SIGNATURE } });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const payload = await response.json();
+      if (payload && payload.error) throw new Error(payload.error);
+      this.quickPracticeProgress = this.mergeQuickPracticeProgress(this.quickPracticeProgress, payload && payload.progress);
+      localStorage.setItem(HOME_QUICK_PRACTICE_PROGRESS_KEY, JSON.stringify(this.quickPracticeProgress));
+      localStorage.setItem(HOME_QUICK_PRACTICE_OWNER_KEY, auth.id);
+      this.syncQuickPracticeProgressToBackend();
+      if (this.isConnected && this.trainingMode === 'quick') this.render();
+    } catch (error) {
+      this._quickPracticeSyncUserId = null;
+      console.warn('[quick-practice] progress load failed:', error);
+    }
+  }
+
+  async syncQuickPracticeProgressToBackend() {
+    const auth = this.getQuickPracticeAuth();
+    const endpoint = window.trainingStateConfig && window.trainingStateConfig.quickPlayEndpoint;
+    if (!auth || !endpoint || !navigator.onLine) return;
+    if (this._quickPracticeSyncInFlight) {
+      this._quickPracticeSyncPending = true;
+      return;
+    }
+    this._quickPracticeSyncInFlight = true;
+    try {
+      const url = new URL(endpoint, window.location.origin);
+      url.searchParams.set('user_id', auth.id);
+      url.searchParams.set('token', auth.token);
+      url.searchParams.set('timestamp', String(Math.round(Date.now() / 1000)));
+      const response = await fetch(url.toString(), { method: 'POST', headers: {
+        Authorization: HOME_STATE_AUTH_SIGNATURE, 'Content-Type': 'application/json'
+      }, body: JSON.stringify({ user_id: auth.id, token: auth.token, timestamp: Math.round(Date.now() / 1000),
+        progress: { format: 1, sessions: this.mergeQuickPracticeProgress(this.quickPracticeProgress) } }) });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const payload = await response.json();
+      if (payload && payload.error) throw new Error(payload.error);
+      this.quickPracticeProgress = this.mergeQuickPracticeProgress(this.quickPracticeProgress, payload && payload.progress);
+      localStorage.setItem(HOME_QUICK_PRACTICE_PROGRESS_KEY, JSON.stringify(this.quickPracticeProgress));
+      localStorage.setItem(HOME_QUICK_PRACTICE_OWNER_KEY, auth.id);
+    } catch (error) {
+      console.warn('[quick-practice] progress sync failed:', error);
+    } finally {
+      this._quickPracticeSyncInFlight = false;
+      if (this._quickPracticeSyncPending) {
+        this._quickPracticeSyncPending = false;
+        this.syncQuickPracticeProgressToBackend();
+      }
+    }
   }
 
   normalizePlanMascotFrameIndex(frameIndex) {
@@ -1329,6 +1427,21 @@ class PageHome extends HTMLElement {
       return isSpanish ? `${focus} de ${expected}` : `${focus} in ${expected}`;
     };
     const isSessionComplete = (item) => Boolean(this.quickPracticeProgress[`${route.id}:${item && item.id}`]?.completed);
+    const sessionRoundTotal = (item) => Math.min(4, item?.speak?.spelling?.words?.length || 0);
+    const showSessionScores = this.quickPracticeModuleMode === 'play';
+    const sessionTabMarkup = (item, index) => {
+      const result = this.quickPracticeProgress[`${route.id}:${item && item.id}`];
+      const label = sessionChipLabel(item, index);
+      const score = showSessionScores && result?.completed
+        ? `<span class="quick-module-sound-score">${Number(result.firstTry) || 0}/${sessionRoundTotal(item)}</span>`
+        : '';
+      return `<span class="quick-module-sound-label">${escapeHtml(label)}</span>${score}`;
+    };
+    const isSessionPerfect = (item) => {
+      const result = this.quickPracticeProgress[`${route.id}:${item && item.id}`];
+      const total = sessionRoundTotal(item);
+      return Boolean(showSessionScores && result?.completed && total > 0 && Number(result.firstTry) === total);
+    };
     const isModuleComplete = (item) => {
       const sessions = Array.isArray(item && item.sessions) ? item.sessions : [];
       return sessions.length > 0 && sessions.every(isSessionComplete);
@@ -1380,10 +1493,10 @@ class PageHome extends HTMLElement {
             ? (isSpanish ? 'No es esa. Prueba otra vez' : 'Not that one. Try again')
             : game.phase === 'done'
               ? getSessionCompletionCopy()
-                : game.phase === 'module'
-                  ? (isSpanish ? 'Módulo completado' : 'Module complete')
               : (isSpanish ? '¿Cuál has oído?' : 'Which word did you hear?');
     const contentKey = `${route.id}:${module.id}:${session.id}`;
+    const initialHasNextSession = sessionIndex + 1 < moduleSessions.length;
+    const initialAudioVisible = this.quickPracticeModuleMode === 'play' && (game.phase !== 'done' || initialHasNextSession);
     const syncImageFallbacks = () => {
       this.querySelectorAll('.quick-module-word-card img').forEach((image) => {
         if (image.dataset.fallbackBound === '1') return;
@@ -1406,17 +1519,33 @@ class PageHome extends HTMLElement {
       if (moduleCountEl) moduleCountEl.textContent = `${isSpanish ? 'Módulo' : 'Module'} ${moduleIndex + 1} ${isSpanish ? 'de' : 'of'} ${routeModules.length}`;
       const moduleTitleEl = existingScreen.querySelector('.quick-module-title');
       if (moduleTitleEl) moduleTitleEl.textContent = moduleTitle;
+      const modeCopyEl = existingScreen.querySelector('.quick-module-mode-copy');
+      if (modeCopyEl) modeCopyEl.textContent = isSpanish ? 'Práctica rápida' : 'Quick practice';
+      const guidedCopyEl = existingScreen.querySelector('.quick-module-guided-copy');
+      if (guidedCopyEl) guidedCopyEl.textContent = isSpanish ? 'Guiado' : 'Guided';
+      const backButton = existingScreen.querySelector('[data-quick-module-back]');
+      if (backButton) backButton.setAttribute('aria-label', isSpanish ? 'Volver a las rutas' : 'Back to routes');
+      const appTitle = this.querySelector('ion-header.app-header-shell .app-toolbar-title');
+      if (appTitle) appTitle.textContent = getHomeCopy(uiLocale).planTitle;
+      const localeLabel = this.querySelector('ion-header.app-header-shell .app-locale-label');
+      const localeCode = String(uiLocale || 'en').toUpperCase();
+      if (localeLabel) localeLabel.textContent = localeCode;
+      const localeButton = this.querySelector('ion-header.app-header-shell .app-locale-btn');
+      if (localeButton) localeButton.setAttribute('aria-label', localeCode);
       const soundTabsEl = existingScreen.querySelector('.quick-module-sound-tabs');
       if (soundTabsEl && needsContentUpdate) {
         soundTabsEl.innerHTML = moduleSessions.map((item, index) => `
-          <button class="quick-module-sound-tab${index === sessionIndex ? ' active' : ''}${isSessionComplete(item) ? ' is-complete' : ''}" type="button" role="tab" aria-selected="${index === sessionIndex ? 'true' : 'false'}" data-quick-module-session="${index}">
-            ${escapeHtml(sessionChipLabel(item, index))}
+          <button class="quick-module-sound-tab${index === sessionIndex ? ' active' : ''}${showSessionScores && isSessionComplete(item) ? ' is-complete' : ''}${isSessionPerfect(item) ? ' is-perfect' : showSessionScores && isSessionComplete(item) ? ' is-attempted' : ''}" type="button" role="tab" aria-selected="${index === sessionIndex ? 'true' : 'false'}" data-quick-module-session="${index}">
+            ${sessionTabMarkup(item, index)}
           </button>
         `).join('');
       }
       soundTabsEl?.querySelectorAll('[data-quick-module-session]').forEach((button) => {
         const item = moduleSessions[Number(button.dataset.quickModuleSession) || 0];
-        button.classList.toggle('is-complete', isSessionComplete(item));
+        button.classList.toggle('is-complete', showSessionScores && isSessionComplete(item));
+        button.classList.toggle('is-perfect', isSessionPerfect(item));
+        button.classList.toggle('is-attempted', showSessionScores && isSessionComplete(item) && !isSessionPerfect(item));
+        button.innerHTML = sessionTabMarkup(item, Number(button.dataset.quickModuleSession) || 0);
       });
       existingScreen.querySelectorAll('[data-quick-module-mode]').forEach((button) => {
         const selected = button.dataset.quickModuleMode === this.quickPracticeModuleMode;
@@ -1439,7 +1568,7 @@ class PageHome extends HTMLElement {
         questionEl.classList.toggle('is-wrong', game.phase === 'wrong');
       }
       const wordGridEl = existingScreen.querySelector('.quick-module-word-grid');
-      if (wordGridEl) wordGridEl.hidden = game.phase === 'module';
+      if (wordGridEl) wordGridEl.hidden = false;
       if (wordGridEl && needsContentUpdate) {
         wordGridEl.innerHTML = wordsMarkup;
       } else if (wordGridEl) {
@@ -1496,8 +1625,8 @@ class PageHome extends HTMLElement {
       if (roundDots) {
         roundDots.hidden = this.quickPracticeModuleMode === 'listen';
         roundDots.querySelectorAll('i').forEach((dot, index) => {
-          dot.classList.toggle('active', index === game.round && game.phase !== 'done' && game.phase !== 'module');
-          dot.classList.toggle('is-complete', game.phase === 'done' || game.phase === 'module' || index < game.round);
+          dot.classList.toggle('active', index === game.round && game.phase !== 'done');
+          dot.classList.toggle('is-complete', game.phase === 'done' || index < game.round);
         });
       }
       const previousButton = existingScreen.querySelector('[data-quick-module-prev]');
@@ -1512,32 +1641,22 @@ class PageHome extends HTMLElement {
       const largeAudioButton = existingScreen.querySelector('[data-quick-module-audio]');
       if (largeAudioButton) {
         const visible = this.quickPracticeModuleMode === 'play';
-        largeAudioButton.classList.toggle('is-visually-hidden', !visible || game.phase === 'module');
+        const hasNextSession = sessionIndex + 1 < moduleSessions.length;
+        const showButton = visible && (game.phase !== 'done' || hasNextSession);
+        largeAudioButton.classList.toggle('is-visually-hidden', !showButton);
         largeAudioButton.classList.toggle('is-playing', visible && game.speaking);
-        largeAudioButton.setAttribute('aria-hidden', visible && game.phase !== 'module' ? 'false' : 'true');
-        largeAudioButton.tabIndex = visible && game.phase !== 'module' ? 0 : -1;
-        largeAudioButton.disabled = !visible || game.speaking || game.locked || game.phase !== 'play' && game.phase !== 'done';
+        largeAudioButton.setAttribute('aria-hidden', showButton ? 'false' : 'true');
+        largeAudioButton.tabIndex = showButton ? 0 : -1;
+        largeAudioButton.disabled = !showButton || game.speaking || game.locked || game.phase !== 'play' && game.phase !== 'done';
         largeAudioButton.innerHTML = game.phase === 'done' ? '<ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>' : '<ion-icon name="volume-high" aria-hidden="true"></ion-icon>';
         largeAudioButton.setAttribute('aria-label', game.phase === 'done' ? (isSpanish ? 'Siguiente sonido' : 'Next sound') : (isSpanish ? 'Volver a escuchar' : 'Play again'));
-      }
-      const summaryEl = existingScreen.querySelector('.quick-module-summary');
-      if (summaryEl) {
-        const totalFirstTry = moduleSessions.reduce((sum, item) => sum + (Number(this.quickPracticeProgress[`${route.id}:${item.id}`]?.firstTry) || 0), 0);
-        const totalRounds = moduleSessions.reduce((sum, item) => sum + Math.min(4, item?.speak?.spelling?.words?.length || 0), 0);
-        summaryEl.hidden = game.phase !== 'module';
-        summaryEl.innerHTML = `<strong>${escapeHtml(isSpanish ? `${totalFirstTry} de ${totalRounds} a la primera` : `${totalFirstTry} of ${totalRounds} first try`)}</strong>
-          <div class="quick-module-summary-list">${moduleSessions.map((item) => {
-            const score = this.quickPracticeProgress[`${route.id}:${item.id}`]?.firstTry;
-            const words = item?.speak?.spelling?.words || [];
-            return `<div><span>${escapeHtml(sessionChipLabel(item, moduleSessions.indexOf(item)))}</span><span>${score === undefined ? '—' : `${score}/${Math.min(4, words.length)}`}</span></div>`;
-          }).join('')}</div>
-          <div class="quick-module-summary-actions"><button type="button" data-quick-module-repeat>${isSpanish ? 'Repetir módulo' : 'Repeat module'}</button><button type="button" data-quick-module-next${moduleIndex >= routeModules.length - 1 ? ' disabled' : ''}>${isSpanish ? (moduleIndex >= routeModules.length - 1 ? 'Último módulo' : 'Siguiente módulo') : (moduleIndex >= routeModules.length - 1 ? 'Last module' : 'Next module')}</button></div>`;
       }
       syncImageFallbacks();
       return;
     }
     this.classList.add('home-quick-mode');
     this.innerHTML = `
+      ${renderAppHeader({ title: getHomeCopy(uiLocale).planTitle, rewardBadgesId: 'home-reward-badges', locale: uiLocale })}
       <ion-content fullscreen class="quick-practice-module-content">
         <div class="quick-practice-module-screen" data-mode="${this.quickPracticeModuleMode}" data-content-key="${escapeHtml(contentKey)}">
           <header class="quick-practice-module-toolbar">
@@ -1546,10 +1665,10 @@ class PageHome extends HTMLElement {
             </button>
             <div class="quick-module-context">
               <strong class="quick-module-route-title">${escapeHtml(routeTitle)}</strong>
-              <span class="quick-module-mode-pill"><ion-icon name="flash" aria-hidden="true"></ion-icon>${isSpanish ? 'Práctica rápida' : 'Quick practice'}</span>
+              <span class="quick-module-mode-pill"><ion-icon name="flash" aria-hidden="true"></ion-icon><span class="quick-module-mode-copy">${isSpanish ? 'Práctica rápida' : 'Quick practice'}</span></span>
             </div>
             <button class="quick-module-guided" type="button" data-quick-module-guided>
-              <ion-icon name="pause" aria-hidden="true"></ion-icon>${isSpanish ? 'Guiado' : 'Guided'}
+              <ion-icon name="pause" aria-hidden="true"></ion-icon><span class="quick-module-guided-copy">${isSpanish ? 'Guiado' : 'Guided'}</span>
             </button>
           </header>
 
@@ -1558,8 +1677,8 @@ class PageHome extends HTMLElement {
             <h1 class="quick-module-title">${escapeHtml(moduleTitle)}</h1>
             <div class="quick-module-sound-tabs" role="tablist" aria-label="${isSpanish ? 'Sonidos del módulo' : 'Module sounds'}">
               ${moduleSessions.map((item, index) => `
-          <button class="quick-module-sound-tab${index === sessionIndex ? ' active' : ''}${isSessionComplete(item) ? ' is-complete' : ''}" type="button" role="tab" aria-selected="${index === sessionIndex ? 'true' : 'false'}" data-quick-module-session="${index}">
-                  ${escapeHtml(sessionChipLabel(item, index))}
+          <button class="quick-module-sound-tab${index === sessionIndex ? ' active' : ''}${showSessionScores && isSessionComplete(item) ? ' is-complete' : ''}${isSessionPerfect(item) ? ' is-perfect' : showSessionScores && isSessionComplete(item) ? ' is-attempted' : ''}" type="button" role="tab" aria-selected="${index === sessionIndex ? 'true' : 'false'}" data-quick-module-session="${index}">
+            ${sessionTabMarkup(item, index)}
                 </button>
               `).join('')}
             </div>
@@ -1572,8 +1691,8 @@ class PageHome extends HTMLElement {
                   <ion-icon name="play" aria-hidden="true"></ion-icon>${isSpanish ? 'Juega' : 'Play'}
                 </button>
               </div>
-              <button class="quick-module-audio${this.quickPracticeModuleMode !== 'play' ? ' is-visually-hidden' : ''}" type="button" data-quick-module-audio disabled aria-hidden="${this.quickPracticeModuleMode !== 'play' ? 'true' : 'false'}" tabindex="${this.quickPracticeModuleMode !== 'play' ? '-1' : '0'}" aria-label="${isSpanish ? 'Volver a escuchar' : 'Play again'}">
-                <ion-icon name="volume-high" aria-hidden="true"></ion-icon>
+              <button class="quick-module-audio${initialAudioVisible ? '' : ' is-visually-hidden'}" type="button" data-quick-module-audio${!initialAudioVisible || game.phase !== 'play' && game.phase !== 'done' ? ' disabled' : ''} aria-hidden="${initialAudioVisible ? 'false' : 'true'}" tabindex="${initialAudioVisible ? '0' : '-1'}" aria-label="${game.phase === 'done' ? (isSpanish ? 'Siguiente sonido' : 'Next sound') : (isSpanish ? 'Volver a escuchar' : 'Play again')}">
+                <ion-icon name="${game.phase === 'done' ? 'arrow-forward' : 'volume-high'}" aria-hidden="true"></ion-icon>
               </button>
             </div>
             <div class="quick-module-question">
@@ -1581,7 +1700,6 @@ class PageHome extends HTMLElement {
               <strong>${promptCopy}</strong>
             </div>
             <div class="quick-module-word-grid">${wordsMarkup}</div>
-            <section class="quick-module-summary" hidden aria-live="polite"></section>
             <footer class="quick-module-navigation">
               <button class="quick-module-nav-btn" type="button" data-quick-module-prev aria-label="${isSpanish ? 'Módulo anterior' : 'Previous module'}"${moduleIndex === 0 ? ' disabled' : ''}>
                 <ion-icon name="chevron-back" aria-hidden="true"></ion-icon>
@@ -1597,6 +1715,7 @@ class PageHome extends HTMLElement {
         </div>
       </ion-content>
     `;
+    this.bindPlanHeroEvents();
 
     const updateSelection = (nextModuleIndex, nextSessionIndex = 0) => {
       const nextModule = routeModules[nextModuleIndex];
@@ -1607,11 +1726,11 @@ class PageHome extends HTMLElement {
         this._quickPracticeWordAudio = null;
       }
       if (this.quickPracticeGame?.timer) clearTimeout(this.quickPracticeGame.timer);
-      if (this.quickPracticeModuleMode === 'play') {
+      if (this.quickPracticeModuleMode === 'play' && nextModuleIndex === this.quickPracticeModuleView?.moduleIndex) {
         const nextGameKey = `${route.id}:${nextModule.id}:${nextSession.id}`;
         this._quickPracticeForceReplayKey = nextGameKey;
         if (this.quickPracticeGame?.key === nextGameKey) this.quickPracticeGame.key = '';
-      }
+      } else this._quickPracticeForceReplayKey = '';
       this.quickPracticeModuleView = { routeId: route.id, moduleIndex: nextModuleIndex, sessionIndex: nextSessionIndex };
       this._suppressNextHomeSelectionRender = true;
       setSelection({ routeId: route.id, moduleId: nextModule.id, sessionId: nextSession.id });
@@ -1705,6 +1824,7 @@ class PageHome extends HTMLElement {
           lastPlayedAt: Date.now()
         };
         try { localStorage.setItem(HOME_QUICK_PRACTICE_PROGRESS_KEY, JSON.stringify(this.quickPracticeProgress)); } catch (_) {}
+        this.syncQuickPracticeProgressToBackend();
         refreshGame();
         return;
       }
@@ -1727,10 +1847,6 @@ class PageHome extends HTMLElement {
           const liveModule = routeModules[liveView.moduleIndex];
           const liveSessions = Array.isArray(liveModule?.sessions) ? liveModule.sessions : [];
           if (liveView.sessionIndex + 1 < liveSessions.length) updateSelection(liveView.moduleIndex, liveView.sessionIndex + 1);
-          else {
-            this.quickPracticeGame.phase = 'module';
-            refreshGame();
-          }
           return;
         }
         if (!this.quickPracticeGame.speaking && this.quickPracticeGame.phase === 'play') beginRoundAudio();
@@ -1775,6 +1891,7 @@ class PageHome extends HTMLElement {
           this._quickPracticeWordAudio.pause();
           this._quickPracticeWordAudio = null;
         }
+        if (this.quickPracticeGame) this.quickPracticeGame.key = '';
         this.quickPracticeModuleView = null;
         this.render();
         return;
@@ -1794,13 +1911,6 @@ class PageHome extends HTMLElement {
         this._suppressNextHomeSelectionRender = true;
         setSelection({ routeId: route.id, moduleId: currentModule.id, sessionId: currentSelection.id });
         this.render();
-        return;
-      }
-      if (button.hasAttribute('data-quick-module-repeat')) {
-        const firstSessionId = currentSessions[0]?.id || '';
-        this._quickPracticeForceReplayKey = `${route.id}:${currentModule.id}:${firstSessionId}`;
-        if (this.quickPracticeGame?.key === this._quickPracticeForceReplayKey) this.quickPracticeGame.key = '';
-        updateSelection(currentModuleIndex, 0);
         return;
       }
       if (button.hasAttribute('data-quick-module-next')) {

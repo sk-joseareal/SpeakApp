@@ -1313,10 +1313,15 @@ async function PushNotificationsInit()
       const platform = window.Capacitor && typeof window.Capacitor.getPlatform === 'function'
         ? window.Capacitor.getPlatform()
         : 'unknown';
+      // Same custom data key for Firebase Console and admin sends (FCM/APNs).
+      const campaignName = typeof notification?.data?.campaign_name === 'string'
+        ? notification.data.campaign_name.trim().slice(0, 100)
+        : '';
       window.trackAnalyticsEvent?.('push_notification_open', {
         source: 'fcm_tap',
         platform,
-        action_id: typeof action?.actionId === 'string' ? action.actionId : 'unknown'
+        action_id: typeof action?.actionId === 'string' ? action.actionId : 'unknown',
+        ...(campaignName ? { campaign_name: campaignName } : {})
       });
       dispatchPushNotificationDestination(notification, 'notification-action');
       queuePushInboxNotification(notification, 'pushNotificationActionPerformed')

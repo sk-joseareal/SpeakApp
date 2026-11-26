@@ -11558,7 +11558,7 @@ ion-select.training-pill.active::part(icon) {
 }
 
 .quick-practice-module-content {
-  --background: transparent;
+  --background: var(--free-ride-view-bg) !important;
 }
 
 .quick-practice-module-screen {
@@ -11567,8 +11567,8 @@ ion-select.training-pill.active::part(icon) {
   flex-direction: column;
   gap: 16px;
   min-height: 100%;
-  padding: calc(env(safe-area-inset-top, 0px) + 12px) 12px 16px;
-  background: linear-gradient(155deg, #b7cafa 0%, #c8d6fa 58%, #e7c6ad 100%);
+  padding: calc(20px + env(safe-area-inset-top, 0px)) 12px 16px;
+  background: transparent;
 }
 
 .quick-practice-module-toolbar {
@@ -11691,6 +11691,10 @@ ion-select.training-pill.active::part(icon) {
 
 .quick-module-sound-tab {
   min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   padding: 0 13px;
   border: 1px solid rgba(112, 128, 158, 0.14);
   border-radius: 999px;
@@ -11701,16 +11705,51 @@ ion-select.training-pill.active::part(icon) {
   font-weight: 700;
 }
 
+.quick-module-sound-label {
+  white-space: nowrap;
+}
+
+.quick-module-sound-score {
+  min-height: 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 7px;
+  border-radius: 999px;
+  color: #355a9f;
+  background: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 .quick-module-sound-tab.active {
   border-color: transparent;
   color: #ffffff;
   background: #3564db;
 }
 
-.quick-module-sound-tab.is-complete:not(.active) {
+.quick-module-sound-tab.active.is-perfect {
+  color: #ffffff;
+  background: #42882d;
+}
+
+.quick-module-sound-tab.active.is-attempted {
+  color: #ffffff;
+  background: #e67e22;
+}
+
+.quick-module-sound-tab.is-perfect:not(.active) {
   border-color: #cfe6c1;
   color: #3e8a1e;
   background: #f0f8ea;
+}
+
+.quick-module-sound-tab.is-attempted:not(.active) {
+  border-color: #f4d4bd;
+  color: #a05a25;
+  background: #fff0e5;
 }
 
 .quick-module-controls {
@@ -11850,68 +11889,8 @@ ion-select.training-pill.active::part(icon) {
   min-height: 260px;
 }
 
-.quick-module-word-grid[hidden],
-.quick-module-summary[hidden] {
+.quick-module-word-grid[hidden] {
   display: none;
-}
-
-.quick-module-summary {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: 14px;
-  min-height: 260px;
-  padding: 16px 0;
-}
-
-.quick-module-summary > strong {
-  color: #24364f;
-  font-size: 1.05rem;
-  text-align: center;
-}
-
-.quick-module-summary-list {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.quick-module-summary-list > div {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
-  border: 1px solid #eceef4;
-  border-radius: 13px;
-  background: #ffffff;
-  color: #4d5b70;
-  font-size: 0.86rem;
-  font-weight: 700;
-}
-
-.quick-module-summary-actions {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: auto;
-}
-
-.quick-module-summary-actions button {
-  min-height: 42px;
-  padding: 0 15px;
-  border: 0;
-  border-radius: 999px;
-  color: #ffffff;
-  background: #3564db;
-  font-family: var(--ion-font-family);
-  font-weight: 750;
-}
-
-.quick-module-summary-actions button:disabled {
-  color: #7d8798;
-  background: #e5e9f1;
 }
 
 .quick-module-word-card {

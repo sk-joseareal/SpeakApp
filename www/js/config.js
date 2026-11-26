@@ -360,6 +360,10 @@
       window.TRAINING_STATE_SNAPSHOT_ENDPOINT ||
       `${apiBase}/v5/training/state`;
   }
+  if (window.trainingStateConfig.quickPlayEndpoint === undefined) {
+    window.trainingStateConfig.quickPlayEndpoint =
+      window.QUICK_PLAY_PROGRESS_ENDPOINT || `${apiBase}/v5/training/quick-play`;
+  }
 
   window.contentConfig = window.contentConfig || {};
   if (window.contentConfig.trainingDataEndpoint === undefined) {

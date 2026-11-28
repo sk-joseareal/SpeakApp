@@ -32,7 +32,7 @@ import {
   getDailyChallengeState,
   setDailyChallengeAssignment,
   setDailyChallengePending
-} from '../daily-challenge.js';
+} from '../daily-challenge.js?v=2';
 import { createSheetController } from '../sheet-controller.js';
 import {
   HERO_MASCOT_FRAMES as PLAN_MASCOT_FRAMES,
@@ -2816,13 +2816,22 @@ class PageHome extends HTMLElement {
         return ratio < previousRatio ? item : weakest;
       }, null);
     const dailyCompleted = dailyState.completedToday;
+    const dailyResult = dailyCompleted ? dailyState.result : null;
+    const dailyResultTone = dailyResult
+      ? getScoreTone(Math.max(1, Math.min(
+        (dailyResult.firstTry / dailyResult.rounds) * 100,
+        dailyResult.matchPercent
+      )))
+      : 'neutral';
     const dailyCardMarkup = dailyCandidate ? `
-      <div class="dc-entry-card${dailyCompleted ? ' is-done' : ''}">
+      <div class="dc-entry-card${dailyCompleted ? ` is-done tone-${dailyResultTone}` : ''}">
         <ion-icon class="dc-entry-icon" name="${dailyCompleted ? 'checkmark-circle' : 'flash'}" aria-hidden="true"></ion-icon>
         <div class="dc-entry-body">
           <div class="dc-entry-title">${uiLocale === 'es' ? 'Reto de hoy' : "Today's challenge"}</div>
           <div class="dc-entry-sub">${dailyCompleted
-            ? (uiLocale === 'es' ? 'Completado hoy · puedes repetirlo' : 'Completed today · replay it anytime')
+            ? dailyResult
+              ? `${uiLocale === 'es' ? 'Completado hoy · A la primera' : 'Completed today · First try'} ${dailyResult.firstTry}/${dailyResult.rounds} · ${uiLocale === 'es' ? 'Voz' : 'Voice'} ${dailyResult.matchPercent}%`
+              : (uiLocale === 'es' ? 'Completado hoy · puedes repetirlo' : 'Completed today · replay it anytime')
             : pendingCandidate
               ? `${uiLocale === 'es' ? 'Queda pronunciar' : 'Now say'} · ${escapeHtml(dailyState.pending.word)}`
             : `${uiLocale === 'es' ? 'Escucha, elige y pronuncia ·' : 'Listen, choose and say ·'} ${escapeHtml(getSessionTitle(dailyCandidate.session))}`}</div>

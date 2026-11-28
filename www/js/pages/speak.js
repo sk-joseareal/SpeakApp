@@ -22,7 +22,7 @@ import { renderAppHeader } from '../components/app-header.js';
 import { getAppLocale, setAppLocale, getActiveLocale, setLocaleOverride } from '../state.js';
 import { goToHome } from '../nav.js';
 import { trackAnalyticsEvent } from '../analytics.js';
-import { DAILY_CHALLENGE_RESET_EVENT, isDailyChallengeEnabled, getDailyChallengeState, markDailyChallengeCompleted } from '../daily-challenge.js';
+import { DAILY_CHALLENGE_RESET_EVENT, isDailyChallengeEnabled, getDailyChallengeState, markDailyChallengeCompleted } from '../daily-challenge.js?v=2';
 import {
   HERO_MASCOT_FRAME_COUNT,
   HERO_MASCOT_FRAME_INTERVAL_MS,
@@ -3455,8 +3455,13 @@ class PageSpeak extends HTMLElement {
             session_id: currentSessionId,
             match_percent: percent
           });
-          if (!getDailyChallengeState().completedToday) {
-            markDailyChallengeCompleted();
+          const alreadyCompletedToday = getDailyChallengeState().completedToday;
+          markDailyChallengeCompleted({
+            firstTry: activeDailyPractice.firstTry,
+            rounds: activeDailyPractice.rounds,
+            matchPercent: percent
+          });
+          if (!alreadyCompletedToday) {
             trackAnalyticsEvent('daily_practice_complete', {
               route_id: activeDailyPractice.routeId,
               session_id: currentSessionId,

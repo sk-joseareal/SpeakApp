@@ -2073,9 +2073,27 @@ body.lab-chrome-active:not(.app-titlebar-enabled) page-profile .profile-settings
 }
 
 .dc-entry-card.is-done {
+  border-color: #e2e8f2;
+  color: #45526f;
+  background: #f0f2f8;
+}
+
+.dc-entry-card.is-done.tone-good {
   border-color: #cfe6c1;
   color: #397b29;
   background: #f0f8ea;
+}
+
+.dc-entry-card.is-done.tone-okay {
+  border-color: rgba(217, 119, 6, 0.2);
+  color: #a05a25;
+  background: #fff7e8;
+}
+
+.dc-entry-card.is-done.tone-bad {
+  border-color: rgba(220, 38, 38, 0.18);
+  color: #b42318;
+  background: #fff0f0;
 }
 
 .dc-entry-icon {

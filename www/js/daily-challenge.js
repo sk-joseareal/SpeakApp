@@ -16,6 +16,18 @@ const ownerKey = (prefix) => {
   return `${prefix}${id === undefined || id === null ? 'guest' : String(id)}`;
 };
 
+const normalizeResult = (value) => {
+  const rounds = Number(value?.rounds);
+  const firstTry = Number(value?.firstTry);
+  const matchPercent = Number(value?.matchPercent);
+  if (!Number.isInteger(rounds) || rounds <= 0 || !Number.isFinite(firstTry) || !Number.isFinite(matchPercent)) return null;
+  return {
+    rounds,
+    firstTry: Math.max(0, Math.min(rounds, Math.round(firstTry))),
+    matchPercent: Math.max(0, Math.min(100, Math.round(matchPercent)))
+  };
+};
+
 export function isDailyChallengeEnabled() {
   try { return localStorage.getItem(ENABLED_KEY) === '1'; } catch { return false; }
 }
@@ -30,16 +42,25 @@ export function setDailyChallengeEnabled(enabled) {
 
 export function getDailyChallengeState() {
   let completedToday = false;
+  let result = null;
   try {
-    completedToday = localStorage.getItem(ownerKey(COMPLETED_KEY_PREFIX)) === localDate();
+    const completedValue = localStorage.getItem(ownerKey(COMPLETED_KEY_PREFIX));
+    if (completedValue && /^\d{4}-\d{2}-\d{2}$/.test(completedValue)) {
+      completedToday = completedValue === localDate();
+    } else if (completedValue) {
+      const completed = JSON.parse(completedValue);
+      completedToday = completed?.date === localDate();
+      if (completedToday) result = normalizeResult(completed.result);
+    }
     const pending = JSON.parse(localStorage.getItem(ownerKey(PENDING_KEY_PREFIX)) || 'null');
     const assigned = JSON.parse(localStorage.getItem(ownerKey(ASSIGNED_KEY_PREFIX)) || 'null');
     return {
       completedToday,
+      result,
       pending: !completedToday && pending?.date === localDate() ? pending : null,
       assigned: assigned?.date === localDate() ? assigned : null
     };
-  } catch { return { completedToday, pending: null, assigned: null }; }
+  } catch { return { completedToday, result, pending: null, assigned: null }; }
 }
 
 export function setDailyChallengeAssignment(details) {
@@ -50,9 +71,12 @@ export function setDailyChallengePending(details) {
   try { localStorage.setItem(ownerKey(PENDING_KEY_PREFIX), JSON.stringify({ ...details, date: localDate() })); } catch {}
 }
 
-export function markDailyChallengeCompleted() {
+export function markDailyChallengeCompleted(details) {
   try {
-    localStorage.setItem(ownerKey(COMPLETED_KEY_PREFIX), localDate());
+    const result = normalizeResult(details);
+    localStorage.setItem(ownerKey(COMPLETED_KEY_PREFIX), result
+      ? JSON.stringify({ date: localDate(), result })
+      : localDate());
     localStorage.removeItem(ownerKey(PENDING_KEY_PREFIX));
   } catch {}
   window.dispatchEvent(new CustomEvent('app:daily-challenge-complete'));

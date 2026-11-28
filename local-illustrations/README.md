@@ -210,7 +210,30 @@ el personaje levantando una pesa también podría interpretarse como «fuerte».
 El parecido estilístico con la referencia es útil, pero los rasgos del personaje
 varían y no hay garantía de identidad exacta.
 
-## Documentación
+## Integración provisional en la app
+
+La colección completa se ha copiado a `www/assets/pictograms/*.webp`. Las tarjetas
+de Práctica rápida y del reto diario usan el manifiesto generado
+`www/js/data/pictogram-images.js`, que incluye una versión por contenido para evitar
+que futuras correcciones de imágenes queden en caché. Los textos alternativos en
+español utilizan el significado revisado de cada entrada.
+
+```sh
+npm run sync:pictogram-images
+node --test test/pictogram_images.test.js
+npx --no-install cap copy
+```
+
+Ejecutar desde `speakapp`. El script copia la colección seleccionada y actualiza
+el manifiesto y su importación versionada. Los SVG anteriores quedan como alternativa
+de carga; si tampoco están disponibles se muestra el significado en texto.
+
+La integración es provisional: no cambia las decisiones guardadas en el dashboard
+ni convierte las imágenes pendientes en aprobadas. Los recursos de iOS y Android
+se incluyen en la siguiente compilación nativa; actualizar la web no modifica los
+binarios ya instalados.
+
+## Documentación técnica
 
 - https://github.com/mflux-community/mflux
 - https://github.com/mflux-community/mflux/blob/main/src/mflux/models/flux2/README.md

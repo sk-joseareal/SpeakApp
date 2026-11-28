@@ -11810,8 +11810,8 @@ ion-select.training-pill.active::part(icon) {
 }
 
 .quick-module-word-card.has-revealed-word img {
-  width: min(68%, 78px);
-  height: min(68%, 78px);
+  width: min(80%, 96px);
+  height: 96px;
 }
 
 .quick-module-word-audio {
@@ -11847,9 +11847,10 @@ ion-select.training-pill.active::part(icon) {
 }
 
 .quick-module-word-card img {
-  width: min(78%, 92px);
-  height: min(78%, 92px);
+  width: min(88%, 116px);
+  height: 116px;
   object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 .quick-module-word-fallback {

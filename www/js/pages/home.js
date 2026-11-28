@@ -15,6 +15,7 @@ import {
 } from '../training-roadmap.js';
 import { goToSpeak } from '../nav.js';
 import { getSpeakSessionAudioPayload } from '../data/speak-audio.js';
+import { getPictogramAsset } from '../data/pictogram-images.js?v=3bf8a42d3cff';
 import {
   getAppCopyNarrationPayload,
   getHomeCopy,
@@ -1539,8 +1540,8 @@ class PageHome extends HTMLElement {
     };
     const wordsMarkup = englishWords.map((word, index) => {
       const englishWord = String(word || '').trim();
-      const localizedWord = String(localizedWords[index] || englishWord).trim();
-      const assetName = englishWord.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const pictogram = getPictogramAsset(englishWord);
+      const localizedWord = String((isSpanish && pictogram.meaning) || localizedWords[index] || englishWord).trim();
       const mark = game.marks[index] || '';
       const revealed = game.phase === 'done' || game.flash === index;
       const playing = (this.quickPracticeModuleMode === 'listen' || game.phase === 'done') && game.playingIndex === index;
@@ -1550,7 +1551,7 @@ class PageHome extends HTMLElement {
       return `
         <button class="quick-module-word-card${playing ? ' is-playing' : ''}${mark ? ` is-${mark}` : ''}${revealed ? ' has-revealed-word' : ''}" type="button" data-quick-module-word="${escapeHtml(englishWord)}" data-quick-module-word-index="${index}" aria-label="${escapeHtml(label)}"${this.quickPracticeModuleMode === 'play' && (game.phase === 'preview' || game.speaking || game.locked || mark === 'bad') ? ' disabled' : ''}>
           ${mark === 'ok' ? '<span class="quick-module-word-result is-correct" aria-hidden="true"><ion-icon name="checkmark"></ion-icon></span>' : mark === 'bad' ? '<span class="quick-module-word-result is-wrong" aria-hidden="true"><ion-icon name="close"></ion-icon></span>' : ''}
-          <img src="assets/pictograms/${assetName}.svg" alt="${escapeHtml(localizedWord)}">
+          <img src="${escapeHtml(pictogram.src)}" data-legacy-src="${escapeHtml(pictogram.legacySrc)}" alt="${escapeHtml(localizedWord)}" decoding="async">
           <span class="quick-module-word-fallback" hidden>${escapeHtml(localizedWord)}</span>
           ${revealed ? `<span class="quick-module-word-revealed">${escapeHtml(englishWord)}</span>` : ''}
           ${this.quickPracticeModuleMode === 'listen' ? '<span class="quick-module-word-audio" aria-hidden="true"><ion-icon name="volume-high"></ion-icon></span>' : ''}
@@ -1582,11 +1583,18 @@ class PageHome extends HTMLElement {
       this.querySelectorAll('.quick-module-word-card img').forEach((image) => {
         if (image.dataset.fallbackBound === '1') return;
         image.dataset.fallbackBound = '1';
-        image.addEventListener('error', () => {
+        const onImageError = () => {
+          if (image.dataset.legacySrc && image.dataset.legacyTried !== '1') {
+            image.dataset.legacyTried = '1';
+            image.src = image.dataset.legacySrc;
+            return;
+          }
           image.hidden = true;
           const fallback = image.parentElement?.querySelector('.quick-module-word-fallback');
           if (fallback) fallback.hidden = false;
-        }, { once: true });
+        };
+        image.addEventListener('error', onImageError);
+        if (image.complete && image.naturalWidth === 0) onImageError();
       });
     };
     const existingScreen = this.querySelector('.quick-practice-module-screen');

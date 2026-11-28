@@ -14,6 +14,7 @@
     "sync:speak-videos": "node ./scripts/build-speak-videos-bundle.js",
     "sync:training-data": "bash ./scripts/sync-training-data-from-content.sh",
     "sync:training-data-meta": "node ./scripts/generate-training-data-meta.js",
+    "sync:pictogram-images": "python3 ./scripts/sync-pictogram-images.py",
     "upload:speak-sentence-images": "bash ./scripts/upload-speak-sentence-images.sh",
     "download:speak-sentence-images": "bash ./scripts/download-speak-phrase-images.sh",
     "translate:training-data-es": "node ./scripts/fill-training-data-es.js",

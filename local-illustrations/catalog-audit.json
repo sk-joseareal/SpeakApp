@@ -1,0 +1,1626 @@
+{
+  "unique_words": 159,
+  "with_svg": 86,
+  "missing_svg": 73,
+  "words": [
+    {
+      "word": "about",
+      "meanings": [
+        "sobre"
+      ],
+      "sessions": [
+        "session-2",
+        "session-41"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "above",
+      "meanings": [
+        "encima"
+      ],
+      "sessions": [
+        "session-14"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "afternoon",
+      "meanings": [
+        "tarde"
+      ],
+      "sessions": [
+        "session-31"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "again",
+      "meanings": [
+        "otra vez"
+      ],
+      "sessions": [
+        "session-12",
+        "session-14"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "ball",
+      "meanings": [
+        "pelota"
+      ],
+      "sessions": [
+        "session-32"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "bear",
+      "meanings": [
+        "oso"
+      ],
+      "sessions": [
+        "session-42"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "best",
+      "meanings": [
+        "mejor"
+      ],
+      "sessions": [
+        "session-46"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "bird",
+      "meanings": [
+        "pájaro"
+      ],
+      "sessions": [
+        "session-30"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "black",
+      "meanings": [
+        "negro"
+      ],
+      "sessions": [
+        "session-5"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "book",
+      "meanings": [
+        "libro"
+      ],
+      "sessions": [
+        "session-2"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "box",
+      "meanings": [
+        "caja"
+      ],
+      "sessions": [
+        "session-44"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "bring",
+      "meanings": [
+        "traer"
+      ],
+      "sessions": [
+        "session-46"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "brother",
+      "meanings": [
+        "hermano"
+      ],
+      "sessions": [
+        "session-2",
+        "session-34",
+        "session-46"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "brown",
+      "meanings": [
+        "marrón"
+      ],
+      "sessions": [
+        "session-2",
+        "session-46"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "busy",
+      "meanings": [
+        "ocupado"
+      ],
+      "sessions": [
+        "session-25"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "call",
+      "meanings": [
+        "llamar"
+      ],
+      "sessions": [
+        "session-9"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "can",
+      "meanings": [
+        "lata"
+      ],
+      "sessions": [
+        "session-9"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "canoe",
+      "meanings": [
+        "canoa"
+      ],
+      "sessions": [
+        "session-24"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "chair",
+      "meanings": [
+        "silla"
+      ],
+      "sessions": [
+        "session-42"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "change",
+      "meanings": [
+        "cambio"
+      ],
+      "sessions": [
+        "session-36"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "child",
+      "meanings": [
+        "niño"
+      ],
+      "sessions": [
+        "session-36"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "city",
+      "meanings": [
+        "ciudad"
+      ],
+      "sessions": [
+        "session-16",
+        "session-19"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "coin",
+      "meanings": [
+        "moneda"
+      ],
+      "sessions": [
+        "session-40"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "cold",
+      "meanings": [
+        "frío"
+      ],
+      "sessions": [
+        "session-9"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "come",
+      "meanings": [
+        "venir"
+      ],
+      "sessions": [
+        "session-3"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "cook",
+      "meanings": [
+        "cocinero"
+      ],
+      "sessions": [
+        "session-15"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "crazy",
+      "meanings": [
+        "loco"
+      ],
+      "sessions": [
+        "session-25"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "dance",
+      "meanings": [
+        "baile"
+      ],
+      "sessions": [
+        "session-31"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "decision",
+      "meanings": [
+        "decisión"
+      ],
+      "sessions": [
+        "session-37"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "different",
+      "meanings": [
+        "diferente"
+      ],
+      "sessions": [
+        "session-10"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "dinner",
+      "meanings": [
+        "cena"
+      ],
+      "sessions": [
+        "session-7"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "doctor",
+      "meanings": [
+        "doctor"
+      ],
+      "sessions": [
+        "session-8"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "done",
+      "meanings": [
+        "hecho"
+      ],
+      "sessions": [
+        "session-10"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "down",
+      "meanings": [
+        "abajo"
+      ],
+      "sessions": [
+        "session-10"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "easy",
+      "meanings": [
+        "fácil"
+      ],
+      "sessions": [
+        "session-25"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "eat",
+      "meanings": [
+        "comida"
+      ],
+      "sessions": [
+        "session-16"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "exam",
+      "meanings": [
+        "examen"
+      ],
+      "sessions": [
+        "session-45"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "example",
+      "meanings": [
+        "ejemplo"
+      ],
+      "sessions": [
+        "session-45"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "executive",
+      "meanings": [
+        "ejecutivo"
+      ],
+      "sessions": [
+        "session-45"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "expert",
+      "meanings": [
+        "experto"
+      ],
+      "sessions": [
+        "session-45"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "explain",
+      "meanings": [
+        "explicado"
+      ],
+      "sessions": [
+        "session-44"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "fall",
+      "meanings": [
+        "otoño"
+      ],
+      "sessions": [
+        "session-28"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "family",
+      "meanings": [
+        "familia"
+      ],
+      "sessions": [
+        "session-28"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "fat",
+      "meanings": [
+        "gordo"
+      ],
+      "sessions": [
+        "session-5"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "five",
+      "meanings": [
+        "cinco"
+      ],
+      "sessions": [
+        "session-22"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "food",
+      "meanings": [
+        "comida"
+      ],
+      "sessions": [
+        "session-17"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "foot",
+      "meanings": [
+        "pie"
+      ],
+      "sessions": [
+        "session-15"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "fox",
+      "meanings": [
+        "zorro"
+      ],
+      "sessions": [
+        "session-44"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "friend",
+      "meanings": [
+        "amigo"
+      ],
+      "sessions": [
+        "session-17"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "fun",
+      "meanings": [
+        "diversión"
+      ],
+      "sessions": [
+        "session-13",
+        "session-17"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "game",
+      "meanings": [
+        "juego"
+      ],
+      "sessions": [
+        "session-12"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "general",
+      "meanings": [
+        "general"
+      ],
+      "sessions": [
+        "session-38"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "girl",
+      "meanings": [
+        "niña"
+      ],
+      "sessions": [
+        "session-30"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "glasses",
+      "meanings": [
+        "gafas"
+      ],
+      "sessions": [
+        "session-31"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "go",
+      "meanings": [
+        "ir"
+      ],
+      "sessions": [
+        "session-23"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "going",
+      "meanings": [
+        "en marcha"
+      ],
+      "sessions": [
+        "session-12"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "good",
+      "meanings": [
+        "bueno"
+      ],
+      "sessions": [
+        "session-12",
+        "session-15"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "great",
+      "meanings": [
+        "genial"
+      ],
+      "sessions": [
+        "session-21"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "green",
+      "meanings": [
+        "verde"
+      ],
+      "sessions": [
+        "session-16"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "happy",
+      "meanings": [
+        "feliz"
+      ],
+      "sessions": [
+        "session-1",
+        "session-5",
+        "session-26"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "have",
+      "meanings": [
+        "tener"
+      ],
+      "sessions": [
+        "session-18",
+        "session-47"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "hear",
+      "meanings": [
+        "oír"
+      ],
+      "sessions": [
+        "session-43"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "heart",
+      "meanings": [
+        "corazón"
+      ],
+      "sessions": [
+        "session-31"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "help",
+      "meanings": [
+        "ayuda"
+      ],
+      "sessions": [
+        "session-6",
+        "session-26"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "here",
+      "meanings": [
+        "aquí"
+      ],
+      "sessions": [
+        "session-43"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "home",
+      "meanings": [
+        "casa"
+      ],
+      "sessions": [
+        "session-3",
+        "session-26"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "house",
+      "meanings": [
+        "casa"
+      ],
+      "sessions": [
+        "session-41"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "how",
+      "meanings": [
+        "cómo"
+      ],
+      "sessions": [
+        "session-26"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "information",
+      "meanings": [
+        "información"
+      ],
+      "sessions": [
+        "session-35"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "june",
+      "meanings": [
+        "junio"
+      ],
+      "sessions": [
+        "session-24"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "just",
+      "meanings": [
+        "justo"
+      ],
+      "sessions": [
+        "session-38"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "late",
+      "meanings": [
+        "tarde"
+      ],
+      "sessions": [
+        "session-21"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "listen",
+      "meanings": [
+        "escuchar"
+      ],
+      "sessions": [
+        "session-28"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "little",
+      "meanings": [
+        "pequeño"
+      ],
+      "sessions": [
+        "session-7",
+        "session-28"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "long",
+      "meanings": [
+        "largo"
+      ],
+      "sessions": [
+        "session-39"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "look",
+      "meanings": [
+        "mirar"
+      ],
+      "sessions": [
+        "session-15"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "love",
+      "meanings": [
+        "amor"
+      ],
+      "sessions": [
+        "session-18",
+        "session-47"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "man",
+      "meanings": [
+        "hombre"
+      ],
+      "sessions": [
+        "session-3"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "manager",
+      "meanings": [
+        "gerente"
+      ],
+      "sessions": [
+        "session-38"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "men",
+      "meanings": [
+        "hombres"
+      ],
+      "sessions": [
+        "session-6"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "month",
+      "meanings": [
+        "mes"
+      ],
+      "sessions": [
+        "session-33"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "morning",
+      "meanings": [
+        "mañana"
+      ],
+      "sessions": [
+        "session-39"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "mother",
+      "meanings": [
+        "madre"
+      ],
+      "sessions": [
+        "session-34"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "music",
+      "meanings": [
+        "música"
+      ],
+      "sessions": [
+        "session-25"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "my",
+      "meanings": [
+        "mi"
+      ],
+      "sessions": [
+        "session-22"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "near",
+      "meanings": [
+        "cerca"
+      ],
+      "sessions": [
+        "session-43"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "never",
+      "meanings": [
+        "nunca"
+      ],
+      "sessions": [
+        "session-11",
+        "session-18"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "new",
+      "meanings": [
+        "nuevo"
+      ],
+      "sessions": [
+        "session-24"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "nice",
+      "meanings": [
+        "agradable"
+      ],
+      "sessions": [
+        "session-19"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "night",
+      "meanings": [
+        "noche"
+      ],
+      "sessions": [
+        "session-22"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "noise",
+      "meanings": [
+        "ruido"
+      ],
+      "sessions": [
+        "session-40"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "now",
+      "meanings": [
+        "ahora"
+      ],
+      "sessions": [
+        "session-11"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "number",
+      "meanings": [
+        "número"
+      ],
+      "sessions": [
+        "session-11",
+        "session-13"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "open",
+      "meanings": [
+        "abrir"
+      ],
+      "sessions": [
+        "session-1"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "out",
+      "meanings": [
+        "fuera"
+      ],
+      "sessions": [
+        "session-41"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "over",
+      "meanings": [
+        "sobre"
+      ],
+      "sessions": [
+        "session-18",
+        "session-47"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "paper",
+      "meanings": [
+        "papel"
+      ],
+      "sessions": [
+        "session-1"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "pencil",
+      "meanings": [
+        "lápiz"
+      ],
+      "sessions": [
+        "session-1"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "phone",
+      "meanings": [
+        "teléfono"
+      ],
+      "sessions": [
+        "session-17",
+        "session-23"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "play",
+      "meanings": [
+        "juego"
+      ],
+      "sessions": [
+        "session-21"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "problem",
+      "meanings": [
+        "problema"
+      ],
+      "sessions": [
+        "session-8"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "project",
+      "meanings": [
+        "proyecto"
+      ],
+      "sessions": [
+        "session-38"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "rabbit",
+      "meanings": [
+        "conejo"
+      ],
+      "sessions": [
+        "session-5"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "rain",
+      "meanings": [
+        "lluvia"
+      ],
+      "sessions": [
+        "session-21",
+        "session-29"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "ready",
+      "meanings": [
+        "listo"
+      ],
+      "sessions": [
+        "session-29"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "red",
+      "meanings": [
+        "rojo"
+      ],
+      "sessions": [
+        "session-6"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "road",
+      "meanings": [
+        "carretera"
+      ],
+      "sessions": [
+        "session-23",
+        "session-29"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "robot",
+      "meanings": [
+        "robot"
+      ],
+      "sessions": [
+        "session-29"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "school",
+      "meanings": [
+        "escuela"
+      ],
+      "sessions": [
+        "session-9",
+        "session-19"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "send",
+      "meanings": [
+        "enviar"
+      ],
+      "sessions": [
+        "session-6"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "shirt",
+      "meanings": [
+        "camisa"
+      ],
+      "sessions": [
+        "session-30"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "shop",
+      "meanings": [
+        "tienda"
+      ],
+      "sessions": [
+        "session-8"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "sister",
+      "meanings": [
+        "hermana"
+      ],
+      "sessions": [
+        "session-7"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "six",
+      "meanings": [
+        "seis"
+      ],
+      "sessions": [
+        "session-44"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "sky",
+      "meanings": [
+        "cielo"
+      ],
+      "sessions": [
+        "session-22"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "small",
+      "meanings": [
+        "pequeño"
+      ],
+      "sessions": [
+        "session-32"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "snow",
+      "meanings": [
+        "nieve"
+      ],
+      "sessions": [
+        "session-23"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "social",
+      "meanings": [
+        "social"
+      ],
+      "sessions": [
+        "session-35"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "sofa",
+      "meanings": [
+        "sofá"
+      ],
+      "sessions": [
+        "session-14"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "something",
+      "meanings": [
+        "algo"
+      ],
+      "sessions": [
+        "session-33"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "sometimes",
+      "meanings": [
+        "a veces"
+      ],
+      "sessions": [
+        "session-19"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "song",
+      "meanings": [
+        "canción"
+      ],
+      "sessions": [
+        "session-39"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "special",
+      "meanings": [
+        "especial"
+      ],
+      "sessions": [
+        "session-35"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "stop",
+      "meanings": [
+        "parar"
+      ],
+      "sessions": [
+        "session-8"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "student",
+      "meanings": [
+        "estudiante"
+      ],
+      "sessions": [
+        "session-24"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "sunny",
+      "meanings": [
+        "soleado"
+      ],
+      "sessions": [
+        "session-11",
+        "session-13"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "sure",
+      "meanings": [
+        "seguro"
+      ],
+      "sessions": [
+        "session-35"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "talk",
+      "meanings": [
+        "hablar"
+      ],
+      "sessions": [
+        "session-4",
+        "session-32"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "teacher",
+      "meanings": [
+        "profesor"
+      ],
+      "sessions": [
+        "session-36"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "television",
+      "meanings": [
+        "televisión"
+      ],
+      "sessions": [
+        "session-37"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "thank",
+      "meanings": [
+        "gracias"
+      ],
+      "sessions": [
+        "session-33"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "that",
+      "meanings": [
+        "eso"
+      ],
+      "sessions": [
+        "session-34"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "the",
+      "meanings": [
+        "el"
+      ],
+      "sessions": [
+        "session-14"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "there",
+      "meanings": [
+        "allí"
+      ],
+      "sessions": [
+        "session-42"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "these",
+      "meanings": [
+        "estos"
+      ],
+      "sessions": [
+        "session-16"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "they",
+      "meanings": [
+        "ellos"
+      ],
+      "sessions": [
+        "session-34"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "three",
+      "meanings": [
+        "tres"
+      ],
+      "sessions": [
+        "session-33"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "time",
+      "meanings": [
+        "tiempo"
+      ],
+      "sessions": [
+        "session-3"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "today",
+      "meanings": [
+        "hoy"
+      ],
+      "sessions": [
+        "session-4",
+        "session-10"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "town",
+      "meanings": [
+        "pueblo"
+      ],
+      "sessions": [
+        "session-41"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "toy",
+      "meanings": [
+        "juguete"
+      ],
+      "sessions": [
+        "session-40"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "treasure",
+      "meanings": [
+        "tesoro"
+      ],
+      "sessions": [
+        "session-37"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "try",
+      "meanings": [
+        "intentar"
+      ],
+      "sessions": [
+        "session-4"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "two",
+      "meanings": [
+        "dos"
+      ],
+      "sessions": [
+        "session-4"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "under",
+      "meanings": [
+        "debajo"
+      ],
+      "sessions": [
+        "session-13"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "unusual",
+      "meanings": [
+        "inusual"
+      ],
+      "sessions": [
+        "session-37"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "violin",
+      "meanings": [
+        "violín"
+      ],
+      "sessions": [
+        "session-47"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "voice",
+      "meanings": [
+        "voz"
+      ],
+      "sessions": [
+        "session-40"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "walk",
+      "meanings": [
+        "caminar"
+      ],
+      "sessions": [
+        "session-32"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "want",
+      "meanings": [
+        "quiero"
+      ],
+      "sessions": [
+        "session-20"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "watch",
+      "meanings": [
+        "reloj"
+      ],
+      "sessions": [
+        "session-36"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "weekend",
+      "meanings": [
+        "fin de semana"
+      ],
+      "sessions": [
+        "session-20"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "where",
+      "meanings": [
+        "dónde"
+      ],
+      "sessions": [
+        "session-42"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "window",
+      "meanings": [
+        "ventana"
+      ],
+      "sessions": [
+        "session-7",
+        "session-20"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "work",
+      "meanings": [
+        "trabajo"
+      ],
+      "sessions": [
+        "session-20",
+        "session-30"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "year",
+      "meanings": [
+        "año"
+      ],
+      "sessions": [
+        "session-27",
+        "session-43"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "yellow",
+      "meanings": [
+        "amarillo"
+      ],
+      "sessions": [
+        "session-27"
+      ],
+      "has_svg": true
+    },
+    {
+      "word": "yesterday",
+      "meanings": [
+        "ayer"
+      ],
+      "sessions": [
+        "session-27"
+      ],
+      "has_svg": false
+    },
+    {
+      "word": "young",
+      "meanings": [
+        "joven"
+      ],
+      "sessions": [
+        "session-27",
+        "session-39"
+      ],
+      "has_svg": false
+    }
+  ]
+}

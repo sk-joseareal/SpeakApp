@@ -26,7 +26,7 @@ import {
   getTrainingDataLoadInfo
 } from '../data/training-data.js';
 import { ensureReferenceData, getLocalizedMapField, getReferenceCourses } from '../data/reference-data.js';
-import { isDailyChallengeEnabled, setDailyChallengeEnabled } from '../daily-challenge.js';
+import { isDailyChallengeEnabled, setDailyChallengeEnabled, resetDailyChallenge } from '../daily-challenge.js';
 import { getAnalyticsDiagnostics, refreshAnalyticsConsent, trackAnalyticsEvent } from '../analytics.js';
 import {
   getTrainingRoadmapMarkerSize,
@@ -721,10 +721,13 @@ class PageDiagnostics extends HTMLElement {
             </div>
             <div class="diag-debug-toggle" style="margin-top: 10px;">
               <div class="diag-debug-text">
-                <div class="diag-debug-title">Reto diario</div>
-                <div class="diag-debug-sub">Activa la card de reto diario en el tab Entrenar.</div>
+                <div class="diag-debug-title">Reto de hoy (piloto)</div>
+                <div class="diag-debug-sub">Muestra el reto de práctica rápida en Entrenar. Apagado por defecto para los usuarios.</div>
               </div>
-              <ion-toggle id="diag-daily-challenge-toggle" aria-label="Reto diario" ${isDailyChallengeEnabled() ? 'checked' : ''}></ion-toggle>
+              <ion-toggle id="diag-daily-challenge-toggle" aria-label="Reto de hoy (piloto)" ${isDailyChallengeEnabled() ? 'checked' : ''}></ion-toggle>
+            </div>
+            <div class="diag-actions" style="margin-top: 4px;">
+              <ion-button size="small" fill="outline" id="diag-daily-challenge-reset">Reiniciar reto de hoy</ion-button>
             </div>
             <div class="diag-debug-toggle" style="margin-top: 10px;">
               <div class="diag-debug-text">
@@ -5024,6 +5027,12 @@ class PageDiagnostics extends HTMLElement {
     this.querySelector('#diag-daily-challenge-toggle')?.addEventListener('ionChange', (event) => {
       const checked = event && event.detail ? event.detail.checked : false;
       setDailyChallengeEnabled(checked);
+    });
+    this.querySelector('#diag-daily-challenge-reset')?.addEventListener('click', () => {
+      resetDailyChallenge();
+      const button = this.querySelector('#diag-daily-challenge-reset');
+      if (button) button.textContent = 'Reto reiniciado';
+      setTimeout(() => { if (button) button.textContent = 'Reiniciar reto de hoy'; }, 2000);
     });
     trainingRoadmapToggleEl?.addEventListener('ionChange', (event) => {
       const checked = event?.detail?.checked ?? trainingRoadmapToggleEl.checked;

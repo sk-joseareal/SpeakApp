@@ -325,6 +325,10 @@ tabs-page.profile-auth-tabs-hidden ion-tab-bar.app-tab-bar {
   display: none !important;
 }
 
+tabs-page.daily-challenge-focus ion-tab-bar.app-tab-bar {
+  display: none !important;
+}
+
 .section-header {
   display: flex;
   align-items: center;
@@ -2055,351 +2059,145 @@ body.lab-chrome-active:not(.app-titlebar-enabled) page-profile .profile-settings
   font-weight: 700;
 }
 
-/* ── Daily challenge entry card ──────────────────────────────────────────── */
+/* Daily pronunciation practice entry in Training */
 .dc-entry-card {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: linear-gradient(135deg, #1a3fa8, #2d6df0);
-  border-radius: 18px;
+  margin: 0;
   padding: 14px 16px;
-  margin: 0 12px 10px;
-  color: #ffffff;
+  border: 1px solid rgba(53, 100, 219, 0.2);
+  border-radius: 18px;
+  color: #1d396f;
+  background: #eaf1ff;
 }
 
 .dc-entry-card.is-done {
-  background: rgba(255,255,255,0.18);
-  color: #162a4a;
+  border-color: #cfe6c1;
+  color: #397b29;
+  background: #f0f8ea;
 }
 
 .dc-entry-icon {
+  flex: 0 0 auto;
   font-size: 1.5rem;
   line-height: 1;
-  flex-shrink: 0;
 }
 
 .dc-entry-body {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
 }
 
 .dc-entry-title {
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 750;
 }
 
 .dc-entry-sub {
-  font-size: 0.8rem;
-  opacity: 0.82;
   margin-top: 2px;
-}
-
-.dc-entry-streak {
-  font-size: 0.88rem;
-  font-weight: 700;
-  flex-shrink: 0;
+  font-size: 0.8rem;
 }
 
 .dc-entry-btn {
-  flex-shrink: 0;
-  background: #ffffff;
-  color: #1a3fa8;
-  border: none;
-  border-radius: 12px;
-  padding: 8px 14px;
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-/* ── Daily challenge modal ───────────────────────────────────────────────── */
-.dc-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9100;
-  background: #ffffff;
-  display: flex;
-  flex-direction: column;
-  padding: max(20px, env(safe-area-inset-top, 0px)) 0 max(20px, env(safe-area-inset-bottom, 0px));
-  overflow-y: auto;
-}
-
-.dc-progress {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  padding: 16px 20px 0;
-}
-
-.dc-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #dbe5f4;
-  transition: background 0.2s;
-}
-
-.dc-dot.is-active    { background: #2d6df0; }
-.dc-dot.is-correct   { background: #2eb880; }
-.dc-dot.is-incorrect { background: #f59e0b; }
-
-.dc-close {
-  position: absolute;
-  top: max(16px, env(safe-area-inset-top, 0px));
-  right: 16px;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: #f0f4fb;
-  border: none;
-  color: #5a7090;
-  font-size: 1.1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.dc-question-num {
-  text-align: center;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #8aa0bc;
-  margin: 14px 20px 0;
-}
-
-.dc-body {
-  flex: 1;
-  padding: 16px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.dc-question-text {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: #162a4a;
-  line-height: 1.5;
-  margin: 0;
-}
-
-.dc-question-label {
-  font-size: 0.85rem;
-  color: #8aa0bc;
-  font-weight: 600;
-  margin: 0;
-}
-
-.dc-options {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.dc-option {
-  text-align: left;
-  padding: 13px 16px;
-  border: 1.5px solid #dbe5f4;
-  border-radius: 14px;
-  background: #ffffff;
-  color: #162a4a;
-  font: inherit;
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
-}
-
-.dc-option.is-selected {
-  border-color: #2d6df0;
-  background: #edf3ff;
-  font-weight: 600;
-}
-
-.dc-reorder-answer {
-  min-height: 48px;
-  border: 1.5px dashed #c8d6ec;
-  border-radius: 12px;
-  padding: 8px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
-  background: rgba(255,255,255,0.9);
-}
-
-.dc-reorder-answer.is-empty {
-  background: rgba(240,245,255,0.6);
-}
-
-.dc-reorder-ph {
-  color: #8aa0bc;
-  font-size: 0.85rem;
-}
-
-.dc-reorder-pool {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 4px 0;
-}
-
-.dc-token {
-  padding: 7px 12px;
-  border: 1.5px solid #cedcf2;
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 0;
   border-radius: 999px;
-  background: linear-gradient(180deg, #fff 0%, #f3f8ff 100%);
-  color: #1b3c75;
-  font: inherit;
-  font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 3px 8px rgba(29,95,208,0.08);
-}
-
-.dc-token.is-answer {
-  background: linear-gradient(180deg, #edf4ff 0%, #e1edff 100%);
-  border-color: #b7cbf7;
-}
-
-.dc-token.is-ph {
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.dc-feedback {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 24px 20px;
-  text-align: center;
-}
-
-.dc-feedback-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.6rem;
-  font-weight: 700;
-}
-
-.dc-feedback.is-correct .dc-feedback-icon {
-  background: rgba(46, 184, 128, 0.15);
-  color: #1f8b61;
-}
-
-.dc-feedback.is-incorrect .dc-feedback-icon {
-  background: rgba(245, 158, 11, 0.15);
-  color: #b56a00;
-}
-
-.dc-feedback-label {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #162a4a;
-}
-
-.dc-feedback-answer {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  background: #f4f8ff;
-  border-radius: 12px;
-  padding: 10px 14px;
-  width: 100%;
-}
-
-.dc-feedback-answer-lbl {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #8aa0bc;
-}
-
-.dc-feedback-answer-val {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #162a4a;
-}
-
-.dc-feedback-expl {
-  font-size: 0.85rem;
-  color: #5a7090;
-  line-height: 1.5;
-  margin: 0;
-}
-
-.dc-result {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 24px 20px;
-  text-align: center;
-}
-
-.dc-result-trophy {
-  font-size: 3.5rem;
-  line-height: 1;
-}
-
-.dc-result-score {
-  font-size: 3rem;
-  font-weight: 800;
-  color: #162a4a;
-}
-
-.dc-result-total {
-  font-size: 1.8rem;
-  color: #8aa0bc;
-}
-
-.dc-result-label {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #4a6080;
-}
-
-.dc-result-streak {
-  margin-top: 4px;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #1a3fa8;
-  background: #edf3ff;
-  border-radius: 999px;
-  padding: 6px 16px;
-}
-
-.dc-footer {
-  padding: 12px 20px;
-  border-top: 1px solid #edf1f9;
-}
-
-.dc-btn-primary {
-  width: 100%;
-  background: #2d6df0;
   color: #ffffff;
-  border: none;
-  border-radius: 16px;
-  padding: 15px;
+  background: #3564db;
   font: inherit;
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 0.85rem;
+  font-weight: 750;
   cursor: pointer;
 }
 
-.dc-btn-primary.is-disabled {
-  opacity: 0.45;
+.daily-practice-next {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border: 1px solid #bfd3ff;
+  border-radius: 16px;
+  background: #eaf1ff;
+  color: #234b9c;
+}
+
+.daily-practice-progress {
+  align-self: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #2858be;
+  background: #eaf1ff;
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+.daily-practice-progress[hidden] {
+  display: none;
+}
+
+.daily-practice-next[hidden] {
+  display: none;
+}
+
+.daily-practice-next-label {
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.daily-practice-next strong {
+  font-size: 1.05rem;
+  text-transform: uppercase;
+}
+
+.daily-practice-next button,
+.daily-practice-voice-footer button {
+  margin-left: auto;
+  min-height: 38px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: #3564db;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.daily-practice-voice-kicker {
+  margin-bottom: 8px;
+  color: #3564db;
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+
+.daily-practice-voice-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 0 0;
+}
+
+.daily-practice-voice-footer p {
+  flex: 1 1 160px;
+  margin: 0;
+  color: #52627d;
+  font-size: 0.82rem;
+}
+
+.daily-practice-voice-footer p strong,
+.daily-practice-voice-footer p span {
+  display: block;
+}
+
+.daily-practice-voice-footer p strong {
+  color: #2858be;
+  font-size: 0.94rem;
 }
 
 .profile-feedback-card {
@@ -11577,6 +11375,26 @@ ion-select.training-pill.active::part(icon) {
   align-items: center;
   gap: 8px;
   min-height: 54px;
+}
+
+.quick-practice-module-screen.is-daily-challenge .quick-practice-module-toolbar {
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+}
+
+.quick-practice-module-screen.is-daily-challenge .quick-module-guided,
+.quick-practice-module-screen.is-daily-challenge .quick-module-sound-tabs,
+.quick-practice-module-screen.is-daily-challenge .quick-module-mode-tabs,
+.quick-practice-module-screen.is-daily-challenge .quick-module-navigation,
+.quick-practice-module-screen.is-daily-challenge .daily-practice-progress {
+  display: none;
+}
+
+.quick-practice-module-screen.is-daily-challenge .quick-module-controls {
+  margin-top: 0;
+}
+
+.quick-practice-module-screen.is-daily-challenge[data-phase="done"] .quick-module-controls {
+  display: none;
 }
 
 .quick-module-back,

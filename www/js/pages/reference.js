@@ -33,13 +33,6 @@ import {
 } from '../mascot-frames.js';
 import { createSheetController } from '../sheet-controller.js';
 import {
-  DAILY_CHALLENGE_ENABLED_CHANGE_EVENT,
-  isDailyChallengeEnabled,
-  getDailyChallengeState,
-  getDailyChallengeQuestions,
-  openDailyChallengeModal
-} from '../daily-challenge.js';
-import {
   isReferenceLessonAudioEnabled
 } from '../reference-lesson-audio.js';
 
@@ -389,11 +382,6 @@ class PageReference extends HTMLElement {
       }, 0);
     };
     window.addEventListener('app:tab-user-click', this._tabUserClickHandler);
-    this._dailyChallengeEnabledHandler = () => {
-      if (!this.isConnected || this.lessonView || this.toolView) return;
-      this.render();
-    };
-    window.addEventListener(DAILY_CHALLENGE_ENABLED_CHANGE_EVENT, this._dailyChallengeEnabledHandler);
     this._cardPaddedHandler = (event) => {
       if (!this.isConnected) return;
       const detail = event && event.detail ? event.detail : {};
@@ -458,10 +446,6 @@ class PageReference extends HTMLElement {
     }
     if (this._referenceToolsHandler) {
       window.removeEventListener('app:reference-tools-enabled-change', this._referenceToolsHandler);
-    }
-    if (this._dailyChallengeEnabledHandler) {
-      window.removeEventListener(DAILY_CHALLENGE_ENABLED_CHANGE_EVENT, this._dailyChallengeEnabledHandler);
-      this._dailyChallengeEnabledHandler = null;
     }
     if (this._cardPaddedHandler) {
       window.removeEventListener('app:free-ride-card-padded-change', this._cardPaddedHandler);
@@ -6820,23 +6804,6 @@ class PageReference extends HTMLElement {
       const mainContentHtml = toolsEnabled && activeMainTab === 'tools'
         ? toolsListHtml
         : `<div class="journey-accordion reference-accordion">${accordionMarkup}</div>`;
-      const isEs = uiLocale === 'es';
-      const dcEnabled = isDailyChallengeEnabled();
-      const dcState   = dcEnabled ? getDailyChallengeState() : null;
-      const dcCardHtml = dcEnabled ? `
-        <div class="dc-entry-card${dcState?.completedToday ? ' is-done' : ''}" id="dc-entry-card">
-          <div class="dc-entry-icon">${dcState?.completedToday ? '✓' : '⚡'}</div>
-          <div class="dc-entry-body">
-            <div class="dc-entry-title">${isEs ? 'Reto del día' : 'Daily challenge'}</div>
-            <div class="dc-entry-sub">${dcState?.completedToday
-              ? (isEs ? 'Completado hoy' : 'Completed today')
-              : (isEs ? '5 preguntas rápidas' : '5 quick questions')}</div>
-          </div>
-          ${dcState?.streak > 1 ? `<div class="dc-entry-streak">🔥 ${dcState.streak}</div>` : ''}
-          ${!dcState?.completedToday
-            ? `<button class="dc-entry-btn" type="button" id="dc-open-btn">${isEs ? 'Empezar' : 'Start'}</button>`
-            : ''}
-        </div>` : '';
       this.innerHTML = `
         ${this.renderHeaderHtml()}
         <ion-content fullscreen class="home-journey free-ride-content secret-content">
@@ -6857,7 +6824,6 @@ class PageReference extends HTMLElement {
                 <span class="free-ride-card-handle-pill journey-sheet-handle-pill" aria-hidden="true"></span>
               </button>
               <div class="free-ride-card-main journey-sheet-main">
-                ${dcCardHtml}
                 ${segmentedControlHtml}
                 ${mainContentHtml}
               </div>
@@ -6880,20 +6846,6 @@ class PageReference extends HTMLElement {
     if (typeof this.updateHeaderRewards === 'function') {
       this.updateHeaderRewards();
     }
-
-    // Daily challenge
-    this.querySelector('#dc-open-btn')?.addEventListener('click', async () => {
-      try {
-        const questions = await getDailyChallengeQuestions();
-        openDailyChallengeModal({
-          questions,
-          locale: uiLocale,
-          onClose: () => this.render()
-        });
-      } catch (err) {
-        console.error('[daily-challenge] error loading questions', err);
-      }
-    });
 
     if (this.lessonView) {
       // ── Lesson view listeners ──

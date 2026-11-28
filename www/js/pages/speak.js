@@ -21,6 +21,8 @@ import { getSpeakSessionAudioPayload } from '../data/speak-audio.js';
 import { renderAppHeader } from '../components/app-header.js';
 import { getAppLocale, setAppLocale, getActiveLocale, setLocaleOverride } from '../state.js';
 import { goToHome } from '../nav.js';
+import { trackAnalyticsEvent } from '../analytics.js';
+import { DAILY_CHALLENGE_RESET_EVENT, isDailyChallengeEnabled, getDailyChallengeState, markDailyChallengeCompleted } from '../daily-challenge.js';
 import {
   HERO_MASCOT_FRAME_COUNT,
   HERO_MASCOT_FRAME_INTERVAL_MS,
@@ -226,6 +228,10 @@ class PageSpeak extends HTMLElement {
     let sessionTitle = '';
     let currentSessionId = '';
     let currentSessionData = null;
+    let activeDailyPractice = null;
+    let dailyPracticeVoiceAttempted = false;
+    let dailyPracticeLatestMatch = null;
+    let dailyPracticeNeedsReset = false;
     let showSummary = false;
     let summaryContinuePending = false;
     let summaryState = null;
@@ -2824,7 +2830,7 @@ class PageSpeak extends HTMLElement {
             </div>
           </div>
           ${scoreHtml}
-          ${returnToReview ? '' : `
+      ${returnToReview || activeDailyPractice ? '' : `
             <div class="speak-voice-nav">
               <button class="speak-step-arrow-btn" id="speak-prev-inline" type="button" aria-label="Previous step">
                 <ion-icon name="chevron-back"></ion-icon>
@@ -3441,6 +3447,26 @@ class PageSpeak extends HTMLElement {
           percent,
           transcript: finalTranscript
         });
+        if (activeDailyPractice && selectedWord === activeDailyPractice.word && finalTranscript && Number.isFinite(percent)) {
+          dailyPracticeVoiceAttempted = true;
+          dailyPracticeLatestMatch = percent;
+          trackAnalyticsEvent('daily_practice_voice_attempt', {
+            route_id: activeDailyPractice.routeId,
+            session_id: currentSessionId,
+            match_percent: percent
+          });
+          if (!getDailyChallengeState().completedToday) {
+            markDailyChallengeCompleted();
+            trackAnalyticsEvent('daily_practice_complete', {
+              route_id: activeDailyPractice.routeId,
+              session_id: currentSessionId,
+              first_try: activeDailyPractice.firstTry,
+              rounds: activeDailyPractice.rounds,
+              match_percent: percent,
+              duration_seconds: Math.max(0, Math.round((Date.now() - activeDailyPractice.startedAt) / 1000))
+            });
+          }
+        }
       }
       if (key === 'sentence') {
         setStoredPhraseResult(currentSessionId, {
@@ -4198,6 +4224,13 @@ class PageSpeak extends HTMLElement {
       heroFirstRenderAt = Date.now();
       currentSessionId = session.id;
       currentSessionData = session;
+      const challenge = window.r34lp0w3r?.dailyPracticeChallenge;
+      activeDailyPractice = isDailyChallengeEnabled() && challenge?.sessionId === session.id
+        ? challenge : null;
+      dailyPracticeVoiceAttempted = false;
+      dailyPracticeLatestMatch = null;
+      dailyPracticeNeedsReset = false;
+      if (reviewBackBtn) reviewBackBtn.hidden = Boolean(activeDailyPractice);
       reviewInitialSessionPercent = returnToReview ? getSessionPercent() : null;
       sessionTitle = getLocalizedSessionTitle(session, getHintUiLocale(getBaseHintLocale()));
       if (sessionTitleEl) sessionTitleEl.textContent = sessionTitle;
@@ -4208,17 +4241,18 @@ class PageSpeak extends HTMLElement {
       soundStep = session.speak.sound;
       spellingStep = session.speak.spelling;
       sentenceStep = session.speak.sentence;
-      const startStep =
+      const startStep = activeDailyPractice ? 'spelling' :
         window.r34lp0w3r && window.r34lp0w3r.speakStartStep !== undefined
           ? window.r34lp0w3r.speakStartStep
           : null;
-      const startWord =
+      const startWord = activeDailyPractice ? activeDailyPractice.word :
         window.r34lp0w3r && window.r34lp0w3r.speakStartWord !== undefined
           ? window.r34lp0w3r.speakStartWord
           : null;
       const spellingWords =
         spellingStep && Array.isArray(spellingStep.words) ? spellingStep.words : [];
       const matchedWord = resolveStartWord(startWord, spellingWords);
+      if (activeDailyPractice && !matchedWord) activeDailyPractice = null;
       selectedWord = matchedWord || (spellingWords.length ? spellingWords[0] : '');
       stepIndex = startStep !== null ? resolveStartStepIndex(startStep) : 0;
       lastHeroNarratedStepKey = '';
@@ -4337,7 +4371,8 @@ class PageSpeak extends HTMLElement {
       const locale = activeHintLocale || getHintUiLocale();
       const stored = getStoredWordResult(currentSessionId, selectedWord);
       const recordingError = stepState.spelling.recordingError || '';
-      const hasScore = !recordingError && stored && typeof stored.percent === 'number';
+      const hasScore = !recordingError && stored && typeof stored.percent === 'number' &&
+        (!activeDailyPractice || dailyPracticeVoiceAttempted);
       const transcribing = isTranscribingStep('spelling');
       const hasRecording = Boolean(stepState.spelling.recordingUrl);
       const percent = transcribing ? null : hasScore ? stored.percent : null;
@@ -4353,8 +4388,9 @@ class PageSpeak extends HTMLElement {
 
       const words = spellingStep.words
         .map((word, index) => {
+          if (activeDailyPractice && word !== selectedWord) return '';
           const result = getStoredWordResult(currentSessionId, word);
-          const wordTone =
+          const wordTone = activeDailyPractice && !dailyPracticeVoiceAttempted ? '' :
             result && typeof result.percent === 'number' ? getScoreTone(result.percent, locale) : '';
           const toneClass = wordTone ? `speak-word-tone-${wordTone}` : '';
           const toneIcon = wordTone === 'good' ? '<span class="speak-word-icon">✓</span>'
@@ -4381,11 +4417,17 @@ class PageSpeak extends HTMLElement {
         locale,
         'Listen and repeat each word'
       );
-      const stepTitle = spellingFallback || spellingContentTitle;
+      const stepTitle = activeDailyPractice
+        ? (locale === 'es' ? 'Reto de hoy: di la palabra' : "Today's challenge: say the word")
+        : spellingFallback || spellingContentTitle;
+      const stepSubtitle = activeDailyPractice
+        ? (locale === 'es' ? 'Escúchala y después graba tu voz.' : 'Listen to it, then record your voice.')
+        : spellingSubtitle;
       return `
         <div class="speak-step speak-step-spelling">
+          ${activeDailyPractice ? `<div class="daily-practice-voice-kicker">${locale === 'es' ? 'Paso 2 de 2 · Pronuncia' : 'Step 2 of 2 · Speak'}</div>` : ''}
           <p class="speak-step-heading">${stepTitle}</p>
-          <p class="speak-step-subtitle">${spellingSubtitle}</p>
+          <p class="speak-step-subtitle">${stepSubtitle}</p>
           <div class="speak-step-main">
             <div class="speak-word-grid speak-word-grid--single">${words}</div>
           </div>
@@ -4401,6 +4443,14 @@ class PageSpeak extends HTMLElement {
               label
             })
           })}
+          ${activeDailyPractice ? `<div class="daily-practice-voice-footer">
+            <p>${dailyPracticeVoiceAttempted
+              ? `<strong>${locale === 'es' ? 'Reto completado' : 'Challenge complete'}</strong><span>${locale === 'es' ? 'Escucha' : 'Listening'} ${activeDailyPractice.firstTry}/${activeDailyPractice.rounds} · ${locale === 'es' ? 'Coincidencia' : 'Match'} ${Math.round(dailyPracticeLatestMatch)}%. ${locale === 'es' ? 'Puedes repetir para mejorar.' : 'You can try again to improve.'}</span>`
+              : (locale === 'es' ? 'Pulsa el micrófono para decir la palabra.' : 'Tap the microphone to say the word.')}</p>
+            <button type="button" data-daily-practice-return>${dailyPracticeVoiceAttempted
+              ? (locale === 'es' ? 'Terminar reto' : 'Finish challenge')
+              : (locale === 'es' ? 'Volver a Entrenar' : 'Back to Training')}</button>
+          </div>` : ''}
         </div>
       `;
     };
@@ -4852,6 +4902,7 @@ class PageSpeak extends HTMLElement {
       const playWordBtn = stepRoot.querySelector('#speak-play-word');
       const playSentenceBtn = stepRoot.querySelector('#speak-play-sentence');
       const recordBtn = stepRoot.querySelector('#speak-record');
+      const dailyReturnBtn = stepRoot.querySelector('[data-daily-practice-return]');
       const voiceBtn = stepRoot.querySelector('#speak-voice');
       const nextStepBtn = stepRoot.querySelector('#speak-next-step');
       const prevInlineBtn = stepRoot.querySelector('#speak-prev-inline');
@@ -4859,6 +4910,7 @@ class PageSpeak extends HTMLElement {
       const debugPrevBtn = stepRoot.querySelector('#speak-debug-prev');
       const debugNextBtn = stepRoot.querySelector('#speak-debug-next');
       const wordButtons = Array.from(stepRoot.querySelectorAll('.speak-word'));
+      dailyReturnBtn?.addEventListener('click', () => goBackToRoutes());
       const sessionVideoEl = stepRoot.querySelector('#speak-session-video');
       const sessionVideoPlayBtn = stepRoot.querySelector('#speak-video-play');
       const sessionVideoFsBtn = stepRoot.querySelector('#speak-video-fullscreen');
@@ -5254,6 +5306,7 @@ class PageSpeak extends HTMLElement {
     };
 
     const getSwipeTargetKey = (direction) => {
+      if (activeDailyPractice) return '';
       const nextIndex = stepIndex + direction;
       if (nextIndex < 0 || nextIndex >= stepOrder.length) return '';
       return stepOrder[nextIndex];
@@ -5437,6 +5490,10 @@ class PageSpeak extends HTMLElement {
       stopPlayback();
       stopAvatarPlayback();
       stopRecording();
+      if (activeDailyPractice) {
+        goBackToRoutes();
+        return;
+      }
       if (showSummary) {
         if (summaryContinuePending) return;
         summaryContinuePending = true;
@@ -5526,6 +5583,12 @@ class PageSpeak extends HTMLElement {
 
     const goBackToRoutes = () => {
       if (goBackToReviewIfNeeded()) return;
+      const wasDailyPractice = Boolean(activeDailyPractice || dailyPracticeNeedsReset);
+      if (activeDailyPractice) {
+        if (window.r34lp0w3r) window.r34lp0w3r.dailyPracticeChallenge = null;
+        activeDailyPractice = null;
+        dailyPracticeNeedsReset = true;
+      }
       clearPendingHomeReturnRevealTarget();
       try {
         localStorage.setItem('appv5:active-tab', 'home');
@@ -5535,7 +5598,13 @@ class PageSpeak extends HTMLElement {
       if (typeof window.flushSpeakSync === 'function') {
         window.flushSpeakSync('leave-session');
       }
-      goToHome('back');
+      const navigation = goToHome('back');
+      if (wasDailyPractice) {
+        Promise.resolve(navigation).then(
+          () => window.dispatchEvent(new CustomEvent('app:daily-practice-return')),
+          () => window.dispatchEvent(new CustomEvent('app:daily-practice-return'))
+        );
+      }
     };
 
     reviewBackBtn?.addEventListener('click', () => {
@@ -5579,6 +5648,10 @@ class PageSpeak extends HTMLElement {
       stopPlayback();
       stopAvatarPlayback();
       stopRecording();
+      if (activeDailyPractice) {
+        goBackToRoutes();
+        return;
+      }
       if (showSummary) {
         showSummary = false;
         summaryState = null;
@@ -5624,6 +5697,14 @@ class PageSpeak extends HTMLElement {
     };
     this._handleSpeakDebug = handleDebugToggle;
     window.addEventListener('app:speak-debug', handleDebugToggle);
+    this._handleDailyPracticeReset = () => {
+      if (!activeDailyPractice) return;
+      activeDailyPractice = null;
+      dailyPracticeVoiceAttempted = false;
+      dailyPracticeNeedsReset = true;
+      renderStep();
+    };
+    window.addEventListener(DAILY_CHALLENGE_RESET_EVENT, this._handleDailyPracticeReset);
 
     const handleSessionPercentagesVisibilityChange = () => {
       renderStep();
@@ -5778,7 +5859,18 @@ class PageSpeak extends HTMLElement {
       syncSpeakSheetForRoute(event);
     };
     const handleSpeakRouteDidChange = (event) => {
-      if (syncSpeakSheetForRoute(event)) releaseSpeakSheetEntryLock();
+      const to = String(event?.detail?.to || '');
+      if (syncSpeakSheetForRoute(event)) {
+        const challenge = window.r34lp0w3r?.dailyPracticeChallenge;
+        if ((challenge && activeDailyPractice !== challenge) || (!challenge && dailyPracticeNeedsReset)) {
+          applySessionData(getSelection());
+        }
+        releaseSpeakSheetEntryLock();
+      } else if (to && activeDailyPractice) {
+        if (window.r34lp0w3r) window.r34lp0w3r.dailyPracticeChallenge = null;
+        activeDailyPractice = null;
+        dailyPracticeNeedsReset = true;
+      }
     };
     ionRouter?.addEventListener('ionRouteWillChange', handleSpeakRouteWillChange);
     ionRouter?.addEventListener('ionRouteDidChange', handleSpeakRouteDidChange);
@@ -5819,6 +5911,9 @@ class PageSpeak extends HTMLElement {
       }
       if (this._handleSpeakDebug) {
         window.removeEventListener('app:speak-debug', this._handleSpeakDebug);
+      }
+      if (this._handleDailyPracticeReset) {
+        window.removeEventListener(DAILY_CHALLENGE_RESET_EVENT, this._handleDailyPracticeReset);
       }
       if (this._handleSpeakSessionPercentagesVisibility) {
         window.removeEventListener(

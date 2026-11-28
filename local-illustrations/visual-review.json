@@ -1,0 +1,77 @@
+{
+  "coin": [
+    "Valorar si el disco sin símbolo ni relieve central se reconoce como moneda o puede confundirse con un plato."
+  ],
+  "foot": [
+    "Revisar el número de dedos (parecen cuatro) y la definición del talón; la anatomía está muy simplificada."
+  ],
+  "doctor": [
+    "Ha conservado los auriculares de la imagen de referencia. Confirmar si se aceptan o conviene repetir sin accesorios ajenos al significado."
+  ],
+  "men": [
+    "Los dos personajes parecen niños por sus proporciones y rasgos. Revisar si representan inequívocamente hombres adultos."
+  ],
+  "shirt": [
+    "Ha salido un polo con abotonadura corta. Valorar si sirve para camisa o si se debe repetir con una camisa de abotonadura completa."
+  ],
+  "long": [
+    "Las dos cintas tienen prácticamente la misma longitud; falta la comparación entre una larga y otra corta solicitada para transmitir largo."
+  ],
+  "teacher": [
+    "El personaje conserva auriculares de la referencia mientras enseña. Revisar junto con DOCTOR si ese accesorio encaja en la colección o se debe retirar."
+  ],
+  "walk": [
+    "La zancada amplia puede parecer correr en lugar de caminar. Comprobar la lectura a tamaño de tarjeta antes de aprobar."
+  ],
+  "bring": [
+    "Ambos personajes sostienen el libro y la flecha señala el objeto, no el movimiento hacia el receptor. Puede leerse como entregar o intercambiar en vez de traer."
+  ],
+  "afternoon": [
+    "El reloj no marca claramente las tres de la tarde solicitadas y la escena soleada es genérica. Revisar su distinción respecto a MORNING y SUNNY."
+  ],
+  "dinner": [
+    "El plato parece un postre (flan) con una taza, más que una cena. Valorar si la luna de fondo basta para transmitir cena o conviene otra comida."
+  ],
+  "fall": [
+    "La copa del árbol tiene formas redondeadas que pueden parecer frutos. Comprobar si las hojas del suelo y los colores bastan para reconocer otoño."
+  ],
+  "help": [
+    "Valorar si el apoyo junto al escalón se lee como ayuda o como un simple saludo/apretón de manos; la acción de subir no es evidente."
+  ],
+  "morning": [
+    "El reloj no marca claramente las siete de la mañana solicitadas y parece indicar las doce. Revisar si conviene corregirlo o retirarlo para no contradecir el amanecer."
+  ],
+  "manager": [
+    "Los compañeros parecen niños y la pizarra puede hacer que se lea como profesor con alumnos. Comparar con TEACHER para confirmar la lectura de gerente de un equipo adulto."
+  ],
+  "look": [
+    "La mirada parece dirigida al frente, no hacia la mariposa. Valorar si la acción de mirar se entiende con claridad a tamaño de tarjeta."
+  ],
+  "out": [
+    "La pelota ha quedado dentro del recipiente y la flecha apunta hacia su interior. La imagen contradice el significado fuera."
+  ],
+  "problem": [
+    "El puente parece completo y no muestra el bloque central ausente solicitado. La dificultad o problema no resulta evidente."
+  ],
+  "new": [
+    "Aparece un personaje con auriculares dentro de una caja, en lugar del robot solicitado. Valorar si se entiende nuevo o solo regalo/sorpresa."
+  ],
+  "voice": [
+    "La forma naranja junto a la boca parece una corneta o instrumento, en lugar de ondas de voz humana. Comprobar si induce esa lectura."
+  ],
+  "unusual": [
+    "No se reconocen los paraguas solicitados en el árbol; las formas naranjas pueden parecer frutos o auriculares. Valorar si realmente comunica inusual."
+  ],
+  "decision": [
+    "La bifurcación del camino se ha interpretado como cubiertos: aparecen un tenedor y una cuchara. No transmite con claridad una decisión entre dos caminos."
+  ],
+  "that": [
+    "La composición señalando una esfera naranja es muy parecida a THERE. Revisar juntas para distinguir el demostrativo eso de la localización allí."
+  ],
+  "there": [
+    "La composición señalando una esfera naranja es muy parecida a THAT y el punto de ubicación se ha convertido en una pelota. Necesita contexto o una escena más diferenciada."
+  ],
+  "weekend": [
+    "El calendario tiene cinco casillas y solo una destacada, en lugar de siete días con los dos últimos destacados. No representa el fin de semana solicitado."
+  ]
+}

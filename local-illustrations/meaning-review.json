@@ -1,0 +1,399 @@
+{
+  "changes": [
+    {
+      "word": "about",
+      "source_meanings": [
+        "sobre"
+      ],
+      "meaning": "acerca de",
+      "translation_change": "sense_clarification",
+      "review_note": "Sobre es válido; se precisa el sentido temático para distinguirlo de OVER y ABOVE. No expresa «aproximadamente». La imagen sola no identifica la preposición.",
+      "contexts": [
+        {
+          "session_id": "session-2",
+          "spelling_index": 1,
+          "source_meaning": "sobre",
+          "sentence_en": "The baby and his brother read a brown book.",
+          "sentence_es": "El bebé y su hermano leen un libro marrón."
+        },
+        {
+          "session_id": "session-41",
+          "spelling_index": 3,
+          "source_meaning": "sobre",
+          "sentence_en": "They live in a house outside town.",
+          "sentence_es": "Viven en una casa fuera del pueblo."
+        }
+      ]
+    },
+    {
+      "word": "can",
+      "source_meanings": [
+        "lata"
+      ],
+      "meaning": "poder",
+      "translation_change": "translation_error",
+      "review_note": "Error en la traducción original «lata». En la frase de sesión 9 expresa permiso («¿puedo…?»); la muestra aprobada representa capacidad y puede leerse como fuerte. Conservarla como muestra, con apoyo textual antes de integrar.",
+      "contexts": [
+        {
+          "session_id": "session-9",
+          "spelling_index": 0,
+          "source_meaning": "lata",
+          "sentence_en": "Can I go to school in the car?",
+          "sentence_es": "¿Puedo ir a la escuela en el coche?"
+        }
+      ]
+    },
+    {
+      "word": "eat",
+      "source_meanings": [
+        "comida"
+      ],
+      "meaning": "comer",
+      "translation_change": "translation_error",
+      "review_note": "Error original «comida» (FOOD). Se conserva la variante aprobada con mordisco visible.",
+      "contexts": [
+        {
+          "session_id": "session-16",
+          "spelling_index": 0,
+          "source_meaning": "comida",
+          "sentence_en": "These green trees are easy to see.",
+          "sentence_es": "Estos árboles verdes son fáciles de ver."
+        }
+      ]
+    },
+    {
+      "word": "explain",
+      "source_meanings": [
+        "explicado"
+      ],
+      "meaning": "explicar",
+      "translation_change": "translation_error",
+      "review_note": "Error original «explicado»: EXPLAIN es infinitivo. La frase usa explained, pero la palabra objetivo es EXPLAIN.",
+      "contexts": [
+        {
+          "session_id": "session-44",
+          "spelling_index": 3,
+          "source_meaning": "explicado",
+          "sentence_en": "I explained to the taxi driver to come at six.",
+          "sentence_es": "Le expliqué al taxista que viniera a las seis."
+        }
+      ]
+    },
+    {
+      "word": "going",
+      "source_meanings": [
+        "en marcha"
+      ],
+      "meaning": "yendo",
+      "translation_change": "sense_choice",
+      "review_note": "Elección de sentido para GOING: se elige el gerundio de movimiento, yendo. «En marcha» es posible con otro sujeto; no hay frase que fije el uso. Puede confundirse con GO o WALK.",
+      "contexts": [
+        {
+          "session_id": "session-12",
+          "spelling_index": 2,
+          "source_meaning": "en marcha",
+          "sentence_en": "We played a good game again.",
+          "sentence_es": "Jugamos un buen juego otra vez."
+        }
+      ]
+    },
+    {
+      "word": "over",
+      "source_meanings": [
+        "sobre"
+      ],
+      "meaning": "por encima de",
+      "translation_change": "sense_choice",
+      "review_note": "Sobre es traducción posible. Se elige sentido espacial dinámico para diferenciar de ABOVE y ABOUT; ninguna frase de sus sesiones fija este sentido.",
+      "contexts": [
+        {
+          "session_id": "session-18",
+          "spelling_index": 2,
+          "source_meaning": "sobre",
+          "sentence_en": "I have a very heavy van.",
+          "sentence_es": "Tengo una furgoneta muy pesada."
+        },
+        {
+          "session_id": "session-47",
+          "spelling_index": 3,
+          "source_meaning": "sobre",
+          "sentence_en": "We love the violin very much.",
+          "sentence_es": "Nos encanta mucho el violín."
+        }
+      ]
+    },
+    {
+      "word": "play",
+      "source_meanings": [
+        "juego"
+      ],
+      "meaning": "jugar",
+      "translation_change": "translation_error_in_context",
+      "review_note": "Error de acepción en contexto: la frase de sesión 21 usa to play, jugar, no el sustantivo juego (GAME).",
+      "contexts": [
+        {
+          "session_id": "session-21",
+          "spelling_index": 2,
+          "source_meaning": "juego",
+          "sentence_en": "It's great to play in the rain.",
+          "sentence_es": "Es genial jugar bajo la lluvia."
+        }
+      ]
+    },
+    {
+      "word": "thank",
+      "source_meanings": [
+        "gracias"
+      ],
+      "meaning": "dar las gracias",
+      "translation_change": "grammatical_normalization",
+      "review_note": "THANK es verbo; se normaliza «gracias» a dar las gracias. La frase dice thank the three boys. La gratitud puede confundirse con recibir.",
+      "contexts": [
+        {
+          "session_id": "session-33",
+          "spelling_index": 0,
+          "source_meaning": "gracias",
+          "sentence_en": "I think we should thank the three boys.",
+          "sentence_es": "Creo que deberíamos dar las gracias a los tres niños."
+        }
+      ]
+    },
+    {
+      "word": "the",
+      "source_meanings": [
+        "el"
+      ],
+      "meaning": "el / la / los / las",
+      "translation_change": "translation_expansion",
+      "review_note": "La fuente «el» solo recoge una forma. Se amplía el artículo definido; una imagen no enseña THE inequívocamente.",
+      "contexts": [
+        {
+          "session_id": "session-14",
+          "spelling_index": 0,
+          "source_meaning": "el",
+          "sentence_en": "We talk about the sofa again.",
+          "sentence_es": "Hablamos acerca del sofá otra vez."
+        }
+      ]
+    },
+    {
+      "word": "these",
+      "source_meanings": [
+        "estos"
+      ],
+      "meaning": "estos / estas",
+      "translation_change": "translation_expansion",
+      "review_note": "Demostrativo plural cercano. Se amplía la traducción para género; no confundir con THEY (personas).",
+      "contexts": [
+        {
+          "session_id": "session-16",
+          "spelling_index": 2,
+          "source_meaning": "estos",
+          "sentence_en": "These green trees are easy to see.",
+          "sentence_es": "Estos árboles verdes son fáciles de ver."
+        }
+      ]
+    },
+    {
+      "word": "they",
+      "source_meanings": [
+        "ellos"
+      ],
+      "meaning": "ellos / ellas",
+      "translation_change": "translation_expansion",
+      "review_note": "Pronombre personal plural; se amplía para género. Una imagen puede leerse como amigos o familia, necesita texto.",
+      "contexts": [
+        {
+          "session_id": "session-34",
+          "spelling_index": 1,
+          "source_meaning": "ellos",
+          "sentence_en": "This and that are for my mother.",
+          "sentence_es": "Esto y aquello son para mi madre."
+        }
+      ]
+    },
+    {
+      "word": "want",
+      "source_meanings": [
+        "quiero"
+      ],
+      "meaning": "querer",
+      "translation_change": "grammatical_normalization",
+      "review_note": "Normalización del infinitivo WANT: querer, no la forma conjugada quiero. Deseo puede confundirse con alcanzar o intentar.",
+      "contexts": [
+        {
+          "session_id": "session-20",
+          "spelling_index": 2,
+          "source_meaning": "quiero",
+          "sentence_en": "I see water from the window.",
+          "sentence_es": "Veo agua desde la ventana."
+        }
+      ]
+    }
+  ],
+  "note": "Cambios preparados para el catálogo local; no aplicados a training-data.json.",
+  "text_support_words": [
+    "about",
+    "can",
+    "crazy",
+    "decision",
+    "example",
+    "general",
+    "have",
+    "here",
+    "how",
+    "information",
+    "june",
+    "just",
+    "my",
+    "never",
+    "now",
+    "social",
+    "something",
+    "sometimes",
+    "sure",
+    "that",
+    "the",
+    "there",
+    "these",
+    "they",
+    "today",
+    "want",
+    "weekend",
+    "where",
+    "year",
+    "yesterday"
+  ],
+  "confusable_groups": [
+    [
+      "about",
+      "above",
+      "over"
+    ],
+    [
+      "above",
+      "under",
+      "down",
+      "out"
+    ],
+    [
+      "afternoon",
+      "late"
+    ],
+    [
+      "come",
+      "go",
+      "going",
+      "walk",
+      "bring",
+      "send"
+    ],
+    [
+      "book",
+      "paper"
+    ],
+    [
+      "eat",
+      "food",
+      "dinner"
+    ],
+    [
+      "call",
+      "phone"
+    ],
+    [
+      "good",
+      "great",
+      "best",
+      "happy"
+    ],
+    [
+      "home",
+      "house"
+    ],
+    [
+      "little",
+      "small"
+    ],
+    [
+      "hear",
+      "listen"
+    ],
+    [
+      "music",
+      "song",
+      "voice",
+      "noise"
+    ],
+    [
+      "man",
+      "men"
+    ],
+    [
+      "girl",
+      "child"
+    ],
+    [
+      "brother",
+      "sister",
+      "friend"
+    ],
+    [
+      "manager",
+      "executive",
+      "expert"
+    ],
+    [
+      "different",
+      "special",
+      "unusual",
+      "crazy"
+    ],
+    [
+      "here",
+      "there",
+      "where"
+    ],
+    [
+      "that",
+      "these",
+      "they",
+      "the"
+    ],
+    [
+      "time",
+      "watch",
+      "now",
+      "today",
+      "yesterday",
+      "month",
+      "year",
+      "june",
+      "weekend"
+    ],
+    [
+      "game",
+      "play",
+      "fun",
+      "toy"
+    ],
+    [
+      "have",
+      "want",
+      "my"
+    ],
+    [
+      "black",
+      "brown",
+      "red",
+      "green",
+      "yellow"
+    ],
+    [
+      "two",
+      "three",
+      "five",
+      "six"
+    ]
+  ]
+}

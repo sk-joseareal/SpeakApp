@@ -24,6 +24,15 @@ import {
   normalizeLocale as normalizeCopyLocale
 } from '../content/copy.js';
 import { renderAppHeader } from '../components/app-header.js';
+import { trackAnalyticsEvent } from '../analytics.js';
+import {
+  DAILY_CHALLENGE_ENABLED_CHANGE_EVENT,
+  DAILY_CHALLENGE_RESET_EVENT,
+  isDailyChallengeEnabled,
+  getDailyChallengeState,
+  setDailyChallengeAssignment,
+  setDailyChallengePending
+} from '../daily-challenge.js';
 import { createSheetController } from '../sheet-controller.js';
 import {
   HERO_MASCOT_FRAMES as PLAN_MASCOT_FRAMES,
@@ -298,6 +307,34 @@ class PageHome extends HTMLElement {
       this.applyHeaderColor(color);
     };
     window.addEventListener('app:free-ride-header-color-change', this._headerColorHandler);
+    this._dailyChallengeEnabledHandler = () => {
+      if (!isDailyChallengeEnabled()) {
+        this._dailyChallengeActive = null;
+        this._dailyChallengeAutoStart = false;
+        this.setDailyChallengeFocus(false);
+      }
+      if (this.isConnected) this.render();
+    };
+    window.addEventListener(DAILY_CHALLENGE_ENABLED_CHANGE_EVENT, this._dailyChallengeEnabledHandler);
+    this._dailyChallengeResetHandler = () => {
+      if (this.quickPracticeGame?.timer) clearTimeout(this.quickPracticeGame.timer);
+      if (this._quickPracticeWordAudio) {
+        this._quickPracticeWordAudio.pause();
+        this._quickPracticeWordAudio = null;
+      }
+      this._dailyChallengeActive = null;
+      this._dailyChallengeAutoStart = false;
+      this.quickPracticeModuleView = null;
+      this.setDailyChallengeFocus(false);
+      if (this.isConnected) this.render();
+    };
+    window.addEventListener(DAILY_CHALLENGE_RESET_EVENT, this._dailyChallengeResetHandler);
+    this._dailyPracticeReturnHandler = () => {
+      if (!this._dailyChallengeReturnPending) return;
+      this._dailyChallengeReturnPending = false;
+      if (this.isConnected) this.render();
+    };
+    window.addEventListener('app:daily-practice-return', this._dailyPracticeReturnHandler);
     this._cardPaddedHandler = (event) => {
       if (!this.isConnected) return;
       const detail = event && event.detail ? event.detail : {};
@@ -322,6 +359,7 @@ class PageHome extends HTMLElement {
         .trim()
         .toLowerCase();
       if (tab !== 'home') {
+        this.setDailyChallengeFocus(false);
         this.clearNarrationTimer();
         this.clearBrowserNarrationRetryTimer();
         this.narrationToken += 1;
@@ -332,6 +370,7 @@ class PageHome extends HTMLElement {
         }
         return;
       }
+      this.setDailyChallengeFocus(Boolean(isDailyChallengeEnabled() && this._dailyChallengeActive && this.quickPracticeModuleView));
       this.syncJourneyShellHeightToViewport();
       this.journeySheetExpandedOffset = this.measureJourneySheetExpandedOffset();
       this.applyJourneySheetState({ animate: false, force: true });
@@ -348,6 +387,10 @@ class PageHome extends HTMLElement {
     this._routeDidChangeHandler = (event) => {
       const to = String(event && event.detail ? event.detail.to || '' : '').trim();
       if (to !== '/tabs') return;
+      if (this._dailyChallengeReturnPending) {
+        this._dailyChallengeReturnPending = false;
+        this.render();
+      }
       this.syncJourneyShellHeightToViewport();
       this.journeySheetExpandedOffset = this.measureJourneySheetExpandedOffset();
       if (this.journeySheetExpandedOffset > 0 && this.journeySheetExpanded) {
@@ -404,6 +447,10 @@ class PageHome extends HTMLElement {
   }
 
   disconnectedCallback() {
+    this.setDailyChallengeFocus(false);
+    if (this._dailyChallengeEnabledHandler) window.removeEventListener(DAILY_CHALLENGE_ENABLED_CHANGE_EVENT, this._dailyChallengeEnabledHandler);
+    if (this._dailyChallengeResetHandler) window.removeEventListener(DAILY_CHALLENGE_RESET_EVENT, this._dailyChallengeResetHandler);
+    if (this._dailyPracticeReturnHandler) window.removeEventListener('app:daily-practice-return', this._dailyPracticeReturnHandler);
     if (this._quickPracticeUserChangeHandler) window.removeEventListener('app:user-change', this._quickPracticeUserChangeHandler);
     if (this._quickPracticeOnlineHandler) window.removeEventListener('online', this._quickPracticeOnlineHandler);
     if (this.quickPracticeGame?.timer) clearTimeout(this.quickPracticeGame.timer);
@@ -1362,6 +1409,32 @@ class PageHome extends HTMLElement {
     });
   }
 
+  startDailyPracticeVoice(challenge, route, module, session) {
+    if (!isDailyChallengeEnabled() || !challenge?.word || !route || !module || !session) return;
+    const runtime = window.r34lp0w3r = window.r34lp0w3r || {};
+    runtime.dailyPracticeChallenge = { ...challenge, routeId: route.id, moduleId: module.id, sessionId: session.id };
+    runtime.speakStartStep = 'spelling';
+    runtime.speakStartWord = challenge.word;
+    runtime.speakReturnToReview = false;
+    if (this.quickPracticeGame?.timer) clearTimeout(this.quickPracticeGame.timer);
+    if (this._quickPracticeWordAudio) {
+      this._quickPracticeWordAudio.pause();
+      this._quickPracticeWordAudio = null;
+    }
+    this._dailyChallengeActive = null;
+    this.quickPracticeModuleView = null;
+    this.setDailyChallengeFocus(false);
+    this._dailyChallengeReturnPending = true;
+    trackAnalyticsEvent('daily_practice_voice_start', { route_id: route.id, session_id: session.id });
+    this._suppressNextHomeSelectionRender = true;
+    setSelection({ routeId: route.id, moduleId: module.id, sessionId: session.id });
+    void goToSpeak('forward');
+  }
+
+  setDailyChallengeFocus(enabled) {
+    this.closest('tabs-page')?.classList.toggle('daily-challenge-focus', Boolean(enabled));
+  }
+
   renderQuickPracticeModuleScreen(route, uiLocale) {
     const routeModules = Array.isArray(route && route.modules) ? route.modules : [];
     if (!routeModules.length) {
@@ -1382,6 +1455,8 @@ class PageHome extends HTMLElement {
     const session = moduleSessions[sessionIndex];
     this.quickPracticeModuleView = { routeId: route.id, moduleIndex, sessionIndex };
     const gameKey = `${route.id}:${module.id}:${session.id}`;
+    const isDailyChallengeFlow = isDailyChallengeEnabled() && this._dailyChallengeActive?.gameKey === gameKey;
+    this.setDailyChallengeFocus(isDailyChallengeFlow);
     const progressKey = `${route.id}:${session.id}`;
     const savedSessionProgress = this.quickPracticeProgress[progressKey];
     const forceReplay = this._quickPracticeForceReplayKey === gameKey;
@@ -1483,6 +1558,9 @@ class PageHome extends HTMLElement {
       `;
     }).join('');
     const modeLabel = isSpanish ? 'Modo de práctica' : 'Practice mode';
+    const dailyVoicePending = isDailyChallengeFlow && game.phase === 'done' &&
+      this._dailyChallengeActive?.stage === 'voice';
+    const dailyVoiceWord = dailyVoicePending ? String(this._dailyChallengeActive.word || '') : '';
     const promptCopy = this.quickPracticeModuleMode === 'listen'
       ? (isSpanish ? 'Pulsa en el pictograma para escucharlo' : 'Tap a pictogram to hear it')
       : game.phase === 'speaking'
@@ -1492,11 +1570,14 @@ class PageHome extends HTMLElement {
           : game.phase === 'wrong'
             ? (isSpanish ? 'No es esa. Prueba otra vez' : 'Not that one. Try again')
             : game.phase === 'done'
-              ? getSessionCompletionCopy()
+              ? (dailyVoicePending
+                ? (isSpanish ? `${game.firstTry}/${game.sequence.length} a la primera. Ahora di una palabra.` : `${game.firstTry}/${game.sequence.length} first try. Now say a word.`)
+                : getSessionCompletionCopy())
               : (isSpanish ? '¿Cuál has oído?' : 'Which word did you hear?');
     const contentKey = `${route.id}:${module.id}:${session.id}`;
     const initialHasNextSession = sessionIndex + 1 < moduleSessions.length;
-    const initialAudioVisible = this.quickPracticeModuleMode === 'play' && (game.phase !== 'done' || initialHasNextSession);
+    const initialAudioVisible = this.quickPracticeModuleMode === 'play' &&
+      (game.phase !== 'done' || !isDailyChallengeFlow && initialHasNextSession);
     const syncImageFallbacks = () => {
       this.querySelectorAll('.quick-module-word-card img').forEach((image) => {
         if (image.dataset.fallbackBound === '1') return;
@@ -1511,20 +1592,33 @@ class PageHome extends HTMLElement {
     const existingScreen = this.querySelector('.quick-practice-module-screen');
     if (existingScreen) {
       const needsContentUpdate = existingScreen.dataset.contentKey !== contentKey;
+      existingScreen.classList.toggle('is-daily-challenge', isDailyChallengeFlow);
+      existingScreen.dataset.phase = game.phase;
       existingScreen.dataset.mode = this.quickPracticeModuleMode;
       existingScreen.dataset.contentKey = contentKey;
       const routeTitleEl = existingScreen.querySelector('.quick-module-route-title');
-      if (routeTitleEl) routeTitleEl.textContent = routeTitle;
+      if (routeTitleEl) routeTitleEl.textContent = isDailyChallengeFlow ? (isSpanish ? 'Reto de hoy' : "Today's challenge") : routeTitle;
       const moduleCountEl = existingScreen.querySelector('.quick-module-count-label');
-      if (moduleCountEl) moduleCountEl.textContent = `${isSpanish ? 'Módulo' : 'Module'} ${moduleIndex + 1} ${isSpanish ? 'de' : 'of'} ${routeModules.length}`;
+      if (moduleCountEl) moduleCountEl.textContent = isDailyChallengeFlow
+        ? (isSpanish ? 'Paso 1 de 2 · Escucha' : 'Step 1 of 2 · Listen')
+        : `${isSpanish ? 'Módulo' : 'Module'} ${moduleIndex + 1} ${isSpanish ? 'de' : 'of'} ${routeModules.length}`;
       const moduleTitleEl = existingScreen.querySelector('.quick-module-title');
-      if (moduleTitleEl) moduleTitleEl.textContent = moduleTitle;
+      if (moduleTitleEl) moduleTitleEl.textContent = isDailyChallengeFlow ? (getField(session, 'title') || moduleTitle) : moduleTitle;
+      const dailyProgressEl = existingScreen.querySelector('.daily-practice-progress');
+      if (dailyProgressEl) {
+        dailyProgressEl.hidden = !isDailyChallengeEnabled() || this._dailyChallengeActive?.gameKey !== gameKey;
+        dailyProgressEl.textContent = isSpanish ? 'Reto de hoy · Paso 1 de 2' : "Today's challenge · Step 1 of 2";
+      }
       const modeCopyEl = existingScreen.querySelector('.quick-module-mode-copy');
-      if (modeCopyEl) modeCopyEl.textContent = isSpanish ? 'Práctica rápida' : 'Quick practice';
+      if (modeCopyEl) modeCopyEl.textContent = isDailyChallengeFlow
+        ? (isSpanish ? 'Escucha y elige' : 'Listen and choose')
+        : (isSpanish ? 'Práctica rápida' : 'Quick practice');
       const guidedCopyEl = existingScreen.querySelector('.quick-module-guided-copy');
       if (guidedCopyEl) guidedCopyEl.textContent = isSpanish ? 'Guiado' : 'Guided';
       const backButton = existingScreen.querySelector('[data-quick-module-back]');
-      if (backButton) backButton.setAttribute('aria-label', isSpanish ? 'Volver a las rutas' : 'Back to routes');
+      if (backButton) backButton.setAttribute('aria-label', isDailyChallengeFlow
+        ? (isSpanish ? 'Salir del reto' : 'Leave challenge')
+        : (isSpanish ? 'Volver a las rutas' : 'Back to routes'));
       const appTitle = this.querySelector('ion-header.app-header-shell .app-toolbar-title');
       if (appTitle) appTitle.textContent = getHomeCopy(uiLocale).planTitle;
       const localeLabel = this.querySelector('ion-header.app-header-shell .app-locale-label');
@@ -1561,6 +1655,16 @@ class PageHome extends HTMLElement {
       }
       const promptEl = existingScreen.querySelector('.quick-module-question strong');
       if (promptEl) promptEl.textContent = promptCopy;
+      const dailyVoiceEl = existingScreen.querySelector('.daily-practice-next');
+      if (dailyVoiceEl) {
+        dailyVoiceEl.hidden = !dailyVoicePending;
+        const label = dailyVoiceEl.querySelector('.daily-practice-next-label');
+        if (label) label.textContent = isSpanish ? 'Último paso · pronuncia' : 'Final step · say it';
+        const word = dailyVoiceEl.querySelector('strong');
+        if (word) word.textContent = dailyVoiceWord;
+        const button = dailyVoiceEl.querySelector('button');
+        if (button) button.textContent = isSpanish ? 'Pronunciar ahora' : 'Say it now';
+      }
       const questionEl = existingScreen.querySelector('.quick-module-question');
       if (questionEl) {
         questionEl.hidden = false;
@@ -1642,7 +1746,7 @@ class PageHome extends HTMLElement {
       if (largeAudioButton) {
         const visible = this.quickPracticeModuleMode === 'play';
         const hasNextSession = sessionIndex + 1 < moduleSessions.length;
-        const showButton = visible && (game.phase !== 'done' || hasNextSession);
+        const showButton = visible && (game.phase !== 'done' || !isDailyChallengeFlow && hasNextSession);
         largeAudioButton.classList.toggle('is-visually-hidden', !showButton);
         largeAudioButton.classList.toggle('is-playing', visible && game.speaking);
         largeAudioButton.setAttribute('aria-hidden', showButton ? 'false' : 'true');
@@ -1658,14 +1762,14 @@ class PageHome extends HTMLElement {
     this.innerHTML = `
       ${renderAppHeader({ title: getHomeCopy(uiLocale).planTitle, rewardBadgesId: 'home-reward-badges', locale: uiLocale })}
       <ion-content fullscreen class="quick-practice-module-content">
-        <div class="quick-practice-module-screen" data-mode="${this.quickPracticeModuleMode}" data-content-key="${escapeHtml(contentKey)}">
+        <div class="quick-practice-module-screen${isDailyChallengeFlow ? ' is-daily-challenge' : ''}" data-mode="${this.quickPracticeModuleMode}" data-phase="${game.phase}" data-content-key="${escapeHtml(contentKey)}">
           <header class="quick-practice-module-toolbar">
-            <button class="quick-module-back" type="button" data-quick-module-back aria-label="${isSpanish ? 'Volver a las rutas' : 'Back to routes'}">
+            <button class="quick-module-back" type="button" data-quick-module-back aria-label="${isDailyChallengeFlow ? (isSpanish ? 'Salir del reto' : 'Leave challenge') : (isSpanish ? 'Volver a las rutas' : 'Back to routes')}">
               <ion-icon name="chevron-back" aria-hidden="true"></ion-icon>
             </button>
             <div class="quick-module-context">
-              <strong class="quick-module-route-title">${escapeHtml(routeTitle)}</strong>
-              <span class="quick-module-mode-pill"><ion-icon name="flash" aria-hidden="true"></ion-icon><span class="quick-module-mode-copy">${isSpanish ? 'Práctica rápida' : 'Quick practice'}</span></span>
+              <strong class="quick-module-route-title">${isDailyChallengeFlow ? (isSpanish ? 'Reto de hoy' : "Today's challenge") : escapeHtml(routeTitle)}</strong>
+              <span class="quick-module-mode-pill"><ion-icon name="flash" aria-hidden="true"></ion-icon><span class="quick-module-mode-copy">${isDailyChallengeFlow ? (isSpanish ? 'Escucha y elige' : 'Listen and choose') : (isSpanish ? 'Práctica rápida' : 'Quick practice')}</span></span>
             </div>
             <button class="quick-module-guided" type="button" data-quick-module-guided>
               <ion-icon name="pause" aria-hidden="true"></ion-icon><span class="quick-module-guided-copy">${isSpanish ? 'Guiado' : 'Guided'}</span>
@@ -1673,8 +1777,9 @@ class PageHome extends HTMLElement {
           </header>
 
           <main class="quick-practice-module-card">
-            <p class="quick-module-count-label">${isSpanish ? 'Módulo' : 'Module'} ${moduleIndex + 1} ${isSpanish ? 'de' : 'of'} ${routeModules.length}</p>
-            <h1 class="quick-module-title">${escapeHtml(moduleTitle)}</h1>
+            <p class="quick-module-count-label">${isDailyChallengeFlow ? (isSpanish ? 'Paso 1 de 2 · Escucha' : 'Step 1 of 2 · Listen') : `${isSpanish ? 'Módulo' : 'Module'} ${moduleIndex + 1} ${isSpanish ? 'de' : 'of'} ${routeModules.length}`}</p>
+            <h1 class="quick-module-title">${escapeHtml(isDailyChallengeFlow ? (getField(session, 'title') || moduleTitle) : moduleTitle)}</h1>
+            <span class="daily-practice-progress"${isDailyChallengeEnabled() && this._dailyChallengeActive?.gameKey === gameKey ? '' : ' hidden'}>${isSpanish ? 'Reto de hoy · Paso 1 de 2' : "Today's challenge · Step 1 of 2"}</span>
             <div class="quick-module-sound-tabs" role="tablist" aria-label="${isSpanish ? 'Sonidos del módulo' : 'Module sounds'}">
               ${moduleSessions.map((item, index) => `
           <button class="quick-module-sound-tab${index === sessionIndex ? ' active' : ''}${showSessionScores && isSessionComplete(item) ? ' is-complete' : ''}${isSessionPerfect(item) ? ' is-perfect' : showSessionScores && isSessionComplete(item) ? ' is-attempted' : ''}" type="button" role="tab" aria-selected="${index === sessionIndex ? 'true' : 'false'}" data-quick-module-session="${index}">
@@ -1699,6 +1804,11 @@ class PageHome extends HTMLElement {
               <span class="quick-module-question-dots"${this.quickPracticeModuleMode === 'listen' ? ' hidden' : ''} aria-hidden="true">${Array.from({ length: Math.min(4, englishWords.length) }, (_, index) => `<i class="${game.phase === 'done' || index < game.round ? 'is-complete' : index === game.round ? 'active' : ''}"></i>`).join('')}</span>
               <strong>${promptCopy}</strong>
             </div>
+            <div class="daily-practice-next"${dailyVoicePending ? '' : ' hidden'}>
+              <span class="daily-practice-next-label">${isSpanish ? 'Último paso · pronuncia' : 'Final step · say it'}</span>
+              <strong>${escapeHtml(dailyVoiceWord)}</strong>
+              <button type="button" data-daily-voice-start>${isSpanish ? 'Pronunciar ahora' : 'Say it now'}</button>
+            </div>
             <div class="quick-module-word-grid">${wordsMarkup}</div>
             <footer class="quick-module-navigation">
               <button class="quick-module-nav-btn" type="button" data-quick-module-prev aria-label="${isSpanish ? 'Módulo anterior' : 'Previous module'}"${moduleIndex === 0 ? ' disabled' : ''}>
@@ -1721,6 +1831,7 @@ class PageHome extends HTMLElement {
       const nextModule = routeModules[nextModuleIndex];
       const nextSession = nextModule && Array.isArray(nextModule.sessions) ? nextModule.sessions[nextSessionIndex] : null;
       if (!nextModule || !nextSession) return;
+      if (this._dailyChallengeActive?.gameKey !== `${route.id}:${nextModule.id}:${nextSession.id}`) this._dailyChallengeActive = null;
       if (this._quickPracticeWordAudio) {
         this._quickPracticeWordAudio.pause();
         this._quickPracticeWordAudio = null;
@@ -1801,6 +1912,7 @@ class PageHome extends HTMLElement {
       currentGame.round = 0;
       currentGame.marks = {};
       currentGame.missed = false;
+      currentGame.missedWords = [];
       currentGame.firstTry = 0;
       currentGame.speaking = true;
       currentGame.locked = false;
@@ -1825,6 +1937,29 @@ class PageHome extends HTMLElement {
         };
         try { localStorage.setItem(HOME_QUICK_PRACTICE_PROGRESS_KEY, JSON.stringify(this.quickPracticeProgress)); } catch (_) {}
         this.syncQuickPracticeProgressToBackend();
+        const challenge = this._dailyChallengeActive;
+        if (challenge && challenge.gameKey === currentGame.key && isDailyChallengeEnabled()) {
+          const firstWord = currentGame.words[currentGame.sequence[0]];
+          challenge.stage = 'voice';
+          challenge.word = currentGame.missedWords[0] || firstWord || currentGame.words[0];
+          challenge.firstTry = currentGame.firstTry;
+          challenge.rounds = currentGame.sequence.length;
+          setDailyChallengePending({
+            routeId: route.id,
+            moduleId: module.id,
+            sessionId: currentGame.sessionId,
+            word: challenge.word,
+            firstTry: challenge.firstTry,
+            rounds: challenge.rounds,
+            startedAt: challenge.startedAt
+          });
+          trackAnalyticsEvent('daily_practice_listening_complete', {
+            route_id: route.id,
+            session_id: currentGame.sessionId,
+            first_try: currentGame.firstTry,
+            rounds: currentGame.sequence.length
+          });
+        }
         refreshGame();
         return;
       }
@@ -1838,6 +1973,14 @@ class PageHome extends HTMLElement {
       currentGame.timer = setTimeout(beginRoundAudio, 280);
     };
     screenEl?.addEventListener('click', (event) => {
+      const dailyVoiceButton = event.target && typeof event.target.closest === 'function'
+        ? event.target.closest('[data-daily-voice-start]') : null;
+      if (dailyVoiceButton && screenEl.contains(dailyVoiceButton)) {
+        const challenge = this._dailyChallengeActive;
+        if (!challenge || challenge.gameKey !== gameKey || challenge.stage !== 'voice' || !challenge.word) return;
+        this.startDailyPracticeVoice(challenge, route, module, session);
+        return;
+      }
       const actionButton = event.target && typeof event.target.closest === 'function'
         ? event.target.closest('[data-quick-module-audio]')
         : null;
@@ -1878,6 +2021,8 @@ class PageHome extends HTMLElement {
         ? event.target.closest('button')
         : null;
       if (!button || !screenEl.contains(button)) return;
+      if (screenEl.classList.contains('is-daily-challenge') &&
+          !button.matches('[data-quick-module-back], [data-quick-module-audio], [data-quick-module-word], [data-daily-voice-start]')) return;
       const index = Number(button.dataset.quickModuleWordIndex);
       const currentView = this.quickPracticeModuleView || { moduleIndex: 0, sessionIndex: 0 };
       const currentModuleIndex = Math.max(0, Math.min(routeModules.length - 1, Number(currentView.moduleIndex) || 0));
@@ -1886,6 +2031,8 @@ class PageHome extends HTMLElement {
       const currentSessionIndex = Math.max(0, Math.min(currentSessions.length - 1, Number(currentView.sessionIndex) || 0));
       const currentSession = currentSessions[currentSessionIndex];
       if (button.hasAttribute('data-quick-module-back')) {
+        this._dailyChallengeActive = null;
+        this.setDailyChallengeFocus(false);
         if (this.quickPracticeGame?.timer) clearTimeout(this.quickPracticeGame.timer);
         if (this._quickPracticeWordAudio) {
           this._quickPracticeWordAudio.pause();
@@ -1897,6 +2044,8 @@ class PageHome extends HTMLElement {
         return;
       }
       if (button.hasAttribute('data-quick-module-guided')) {
+        this._dailyChallengeActive = null;
+        this.setDailyChallengeFocus(false);
         if (this.quickPracticeGame?.timer) clearTimeout(this.quickPracticeGame.timer);
         if (this._quickPracticeWordAudio) {
           this._quickPracticeWordAudio.pause();
@@ -1958,6 +2107,8 @@ class PageHome extends HTMLElement {
         } else {
           liveGame.marks[index] = 'bad';
           liveGame.missed = true;
+          const missedWord = liveGame.words[target];
+          if (missedWord && !liveGame.missedWords.includes(missedWord)) liveGame.missedWords.push(missedWord);
           liveGame.phase = 'wrong';
           refreshGame();
           liveGame.timer = setTimeout(beginRoundAudio, 600);
@@ -1973,6 +2124,10 @@ class PageHome extends HTMLElement {
       }
     });
     syncImageFallbacks();
+    if (this._dailyChallengeAutoStart) {
+      this._dailyChallengeAutoStart = false;
+      if (this.quickPracticeModuleMode === 'play' && this.quickPracticeGame?.phase === 'preview') startQuickGame();
+    }
   }
 
   _renderSync(options = {}) {
@@ -2205,7 +2360,10 @@ class PageHome extends HTMLElement {
       module: activeModule,
       session: activeSession
     } = resolveSelection(getSelection());
-    if (!activeRoute || !activeModule || !activeSession) return;
+    if (!activeRoute || !activeModule || !activeSession) {
+      this.setDailyChallengeFocus(false);
+      return;
+    }
     if (this.quickPracticeModuleView) {
       const moduleRoute = routes.find((route) => route.id === this.quickPracticeModuleView.routeId);
       if (!moduleRoute || (moduleRoute.disponible === false && !isPremiumPlanUser())) {
@@ -2215,6 +2373,7 @@ class PageHome extends HTMLElement {
         return;
       }
     }
+    this.setDailyChallengeFocus(false);
 
     const DEFAULT_TONE_SCALE = [
       { min: 80, tone: 'good' },
@@ -2631,8 +2790,53 @@ class PageHome extends HTMLElement {
     });
     const resumeTarget = getLastResumeTarget();
 
+    const dailyCandidates = isDailyChallengeEnabled() ? routes.flatMap((route, routeIndex) => {
+      if ((routeIndex > 0 && routeUnlockList[routeIndex] !== true) || (route.disponible === false && !premiumPlanUser)) return [];
+      return (route.modules || []).flatMap((module, moduleIndex) =>
+        (module.sessions || []).flatMap((session, sessionIndex) =>
+          Array.isArray(session?.speak?.spelling?.words) && session.speak.spelling.words.length
+            ? [{ route, module, session, moduleIndex, sessionIndex,
+              progress: this.quickPracticeProgress[`${route.id}:${session.id}`] }]
+            : []));
+    }) : [];
+    const dailyState = getDailyChallengeState();
+    const pendingCandidate = dailyState.pending && dailyCandidates.find((item) =>
+      item.route.id === dailyState.pending.routeId &&
+      item.module.id === dailyState.pending.moduleId &&
+      item.session.id === dailyState.pending.sessionId);
+    const assignedCandidate = dailyState.assigned && dailyCandidates.find((item) =>
+      item.route.id === dailyState.assigned.routeId &&
+      item.module.id === dailyState.assigned.moduleId &&
+      item.session.id === dailyState.assigned.sessionId);
+    const dailyCandidate = pendingCandidate || assignedCandidate || dailyCandidates.find((item) => !item.progress?.completed)
+      || dailyCandidates.reduce((weakest, item) => {
+        if (!weakest) return item;
+        const ratio = (Number(item.progress?.firstTry) || 0) / Math.min(4, item.session.speak.spelling.words.length);
+        const previousRatio = (Number(weakest.progress?.firstTry) || 0) / Math.min(4, weakest.session.speak.spelling.words.length);
+        return ratio < previousRatio ? item : weakest;
+      }, null);
+    const dailyCompleted = dailyState.completedToday;
+    const dailyCardMarkup = dailyCandidate ? `
+      <div class="dc-entry-card${dailyCompleted ? ' is-done' : ''}">
+        <ion-icon class="dc-entry-icon" name="${dailyCompleted ? 'checkmark-circle' : 'flash'}" aria-hidden="true"></ion-icon>
+        <div class="dc-entry-body">
+          <div class="dc-entry-title">${uiLocale === 'es' ? 'Reto de hoy' : "Today's challenge"}</div>
+          <div class="dc-entry-sub">${dailyCompleted
+            ? (uiLocale === 'es' ? 'Completado hoy · puedes repetirlo' : 'Completed today · replay it anytime')
+            : pendingCandidate
+              ? `${uiLocale === 'es' ? 'Queda pronunciar' : 'Now say'} · ${escapeHtml(dailyState.pending.word)}`
+            : `${uiLocale === 'es' ? 'Escucha, elige y pronuncia ·' : 'Listen, choose and say ·'} ${escapeHtml(getSessionTitle(dailyCandidate.session))}`}</div>
+        </div>
+        <button class="dc-entry-btn" type="button" data-daily-practice-start>${dailyCompleted
+          ? (uiLocale === 'es' ? 'Repetir reto' : 'Replay challenge')
+          : pendingCandidate
+            ? (uiLocale === 'es' ? 'Continuar' : 'Continue')
+          : (uiLocale === 'es' ? 'Empezar' : 'Start')}</button>
+      </div>` : '';
+
     const quickRoutesMarkup = `
       <section class="quick-practice-routes" aria-label="${modeLabels.routes}">
+        ${dailyCardMarkup}
         <div class="quick-practice-route-list">
           ${routes.map((route, routeIndex) => {
             const routeUnlocked = routeIndex === 0 || routeUnlockList[routeIndex] === true;
@@ -2764,6 +2968,26 @@ class PageHome extends HTMLElement {
     };
 
     const bindQuickPracticeRouteInteractions = () => {
+      this.querySelector('[data-daily-practice-start]')?.addEventListener('click', () => {
+        if (!isDailyChallengeEnabled() || !dailyCandidate) return;
+        const { route, module, session, moduleIndex, sessionIndex } = dailyCandidate;
+        if (pendingCandidate) {
+          this.startDailyPracticeVoice(dailyState.pending, route, module, session);
+          return;
+        }
+        setDailyChallengeAssignment({ routeId: route.id, moduleId: module.id, sessionId: session.id });
+        const gameKey = `${route.id}:${module.id}:${session.id}`;
+        this._dailyChallengeActive = { gameKey, startedAt: Date.now() };
+        this._dailyChallengeAutoStart = true;
+        this._quickPracticeForceReplayKey = gameKey;
+        if (this.quickPracticeGame?.key === gameKey) this.quickPracticeGame.key = '';
+        this.quickPracticeModuleView = { routeId: route.id, moduleIndex, sessionIndex };
+        this.quickPracticeModuleMode = 'play';
+        trackAnalyticsEvent('daily_practice_start', { route_id: route.id, session_id: session.id });
+        this._suppressNextHomeSelectionRender = true;
+        setSelection({ routeId: route.id, moduleId: module.id, sessionId: session.id });
+        this.render();
+      });
       this.querySelectorAll('.quick-practice-route-header').forEach((button) => {
         button.addEventListener('click', () => {
           const routeIndex = routes.findIndex((item) => item.id === button.dataset.routeId);

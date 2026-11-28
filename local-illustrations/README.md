@@ -233,6 +233,13 @@ ni convierte las imágenes pendientes en aprobadas. Los recursos de iOS y Androi
 se incluyen en la siguiente compilación nativa; actualizar la web no modifica los
 binarios ya instalados.
 
+La web servida por PM2 necesita el tipo `image/webp` para los nuevos recursos.
+`docs/pictograms-apache.conf` contiene la corrección limitada a
+`/assets/pictograms/*.webp`, incluida únicamente en el VirtualHost HTTPS de
+`speakapp.curso-ingles.com`. Debe validarse con `apache2ctl configtest` antes de
+recargar Apache. El código y los estilos de arranque se han actualizado a la
+versión de recursos 17 para renovar la caché del navegador.
+
 ## Documentación técnica
 
 - https://github.com/mflux-community/mflux

@@ -1769,7 +1769,7 @@ class PageHome extends HTMLElement {
     this.classList.add('home-quick-mode');
     this.innerHTML = `
       ${renderAppHeader({ title: getHomeCopy(uiLocale).planTitle, rewardBadgesId: 'home-reward-badges', locale: uiLocale })}
-      <ion-content fullscreen class="quick-practice-module-content">
+      <ion-content class="quick-practice-module-content">
         <div class="quick-practice-module-screen${isDailyChallengeFlow ? ' is-daily-challenge' : ''}" data-mode="${this.quickPracticeModuleMode}" data-phase="${game.phase}" data-content-key="${escapeHtml(contentKey)}">
           <header class="quick-practice-module-toolbar">
             <button class="quick-module-back" type="button" data-quick-module-back aria-label="${isDailyChallengeFlow ? (isSpanish ? 'Salir del reto' : 'Leave challenge') : (isSpanish ? 'Volver a las rutas' : 'Back to routes')}">

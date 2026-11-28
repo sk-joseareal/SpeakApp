@@ -3186,8 +3186,8 @@ ion-modal.notifications-modal ion-content {
 ion-modal.diagnostics-modal::part(content) {
   width: 100vw;
   max-width: 100vw;
-  height: 100vh;
-  max-height: 100vh;
+  height: var(--app-viewport-height, 100dvh);
+  max-height: var(--app-viewport-height, 100dvh);
   border-radius: 0;
   margin: 0;
   inset: 0;

@@ -16,6 +16,7 @@ import {
 import { goToSpeak } from '../nav.js';
 import { getSpeakSessionAudioPayload } from '../data/speak-audio.js';
 import { getPictogramAsset } from '../data/pictogram-images.js?v=3bf8a42d3cff';
+import { QuickPracticeFlow } from '../quick-practice-flow.js?v=9';
 import {
   getAppCopyNarrationPayload,
   getHomeCopy,
@@ -449,6 +450,10 @@ class PageHome extends HTMLElement {
 
   disconnectedCallback() {
     this.setDailyChallengeFocus(false);
+    this._quickPracticeFlow?.destroy();
+    this._quickPracticeFlow = null;
+    this.classList.remove('qp7-active');
+    this.closest('tabs-page')?.classList.remove('quick-practice-focus');
     if (this._dailyChallengeEnabledHandler) window.removeEventListener(DAILY_CHALLENGE_ENABLED_CHANGE_EVENT, this._dailyChallengeEnabledHandler);
     if (this._dailyChallengeResetHandler) window.removeEventListener(DAILY_CHALLENGE_RESET_EVENT, this._dailyChallengeResetHandler);
     if (this._dailyPracticeReturnHandler) window.removeEventListener('app:daily-practice-return', this._dailyPracticeReturnHandler);
@@ -2165,8 +2170,8 @@ class PageHome extends HTMLElement {
     const routes = getRoutes();
     this.classList.toggle('home-quick-mode', this.trainingMode === 'quick');
     const modeLabels = uiLocale === 'es'
-      ? { quick: 'Práctica rápida', guided: 'Modo guiado', description: 'Entrena tu oído: escucha una palabra y elige cuál has oído.', routes: 'Rutas de entrenamiento', modules: 'módulos', premium: 'Premium' }
-      : { quick: 'Quick practice', guided: 'Guided mode', description: 'Train your ear: listen to a word and choose what you heard.', routes: 'Training routes', modules: 'modules', premium: 'Premium' };
+      ? { quick: 'Práctica rápida', guided: 'Modo guiado', description: 'Entrena tu oído: escucha una palabra y elige cuál has oído.', routes: 'Rutas de entrenamiento', modules: 'secuencias', premium: 'Premium' }
+      : { quick: 'Quick practice', guided: 'Guided mode', description: 'Train your ear: listen to a word and choose what you heard.', routes: 'Training routes', modules: 'sequences', premium: 'Premium' };
     this.currentPlanMessage = this.trainingMode === 'quick' ? modeLabels.description : (copy.planMessage || '');
     const planBubbleHtml = this.trainingMode === 'quick' ? modeLabels.description : planRestHtml;
     const modeSelectorMarkup = `
@@ -2375,12 +2380,27 @@ class PageHome extends HTMLElement {
     if (this.quickPracticeModuleView) {
       const moduleRoute = routes.find((route) => route.id === this.quickPracticeModuleView.routeId);
       if (!moduleRoute || (moduleRoute.disponible === false && !isPremiumPlanUser())) {
+        this._quickPracticeFlow?.destroy();
+        this._quickPracticeFlow = null;
+        this.classList.remove('qp7-active');
+        this.closest('tabs-page')?.classList.remove('quick-practice-focus');
         this.quickPracticeModuleView = null;
       } else {
+        if (this.quickPracticeModuleView.v7 && !this._dailyChallengeActive) {
+          if (!this._quickPracticeFlow || this._quickPracticeFlow.route.id !== moduleRoute.id) {
+            this._quickPracticeFlow?.destroy();
+            this._quickPracticeFlow = new QuickPracticeFlow(this, moduleRoute, uiLocale);
+          }
+          this._quickPracticeFlow.locale = uiLocale;
+          this._quickPracticeFlow.render();
+          return;
+        }
         this.renderQuickPracticeModuleScreen(moduleRoute, uiLocale);
         return;
       }
     }
+    this.closest('tabs-page')?.classList.remove('quick-practice-focus');
+    this.classList.remove('qp7-active');
     this.setDailyChallengeFocus(false);
 
     const DEFAULT_TONE_SCALE = [
@@ -2867,8 +2887,10 @@ class PageHome extends HTMLElement {
               const sessions = Array.isArray(module.sessions) ? module.sessions : [];
               const isComplete = sessions.length > 0 && sessions.every((session) => Boolean(this.quickPracticeProgress[`${route.id}:${session.id}`]?.completed));
               const isStarted = sessions.some((session) => Boolean(this.quickPracticeProgress[`${route.id}:${session.id}`]));
+              const totalWords = sessions.reduce((sum, session) => sum + Math.min(4, session?.speak?.spelling?.words?.length || 0), 0);
+              const firstTry = sessions.reduce((sum, session) => sum + (Number(this.quickPracticeProgress[`${route.id}:${session.id}`]?.firstTry) || 0), 0);
               const state = isComplete
-                ? 'complete'
+                ? (totalWords > 0 && firstTry / totalWords >= 0.75 ? 'complete' : 'needs-practice')
                 : !isStarted
                   ? 'unstarted'
                   : 'in-progress';
@@ -3017,8 +3039,9 @@ class PageHome extends HTMLElement {
           const module = Array.isArray(route.modules) ? route.modules[0] : null;
           const session = module && Array.isArray(module.sessions) ? module.sessions[0] : null;
           if (!module || !session) return;
-          this.quickPracticeModuleView = { routeId: route.id, moduleIndex: 0, sessionIndex: 0 };
-          this.quickPracticeModuleMode = 'listen';
+          this._quickPracticeFlow?.destroy();
+          this._quickPracticeFlow = null;
+          this.quickPracticeModuleView = { routeId: route.id, moduleIndex: 0, sessionIndex: 0, v7: true };
           this._suppressNextHomeSelectionRender = true;
           setSelection({ routeId: route.id, moduleId: module.id, sessionId: session.id });
           this.render();

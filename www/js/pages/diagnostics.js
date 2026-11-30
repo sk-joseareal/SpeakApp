@@ -726,6 +726,13 @@ class PageDiagnostics extends HTMLElement {
               </div>
               <ion-toggle id="diag-daily-challenge-toggle" aria-label="Reto de hoy (piloto)" ${isDailyChallengeEnabled() ? 'checked' : ''}></ion-toggle>
             </div>
+            <div class="diag-debug-toggle" style="margin-top: 10px;">
+              <div class="diag-debug-text">
+                <div class="diag-debug-title">Presentación de Práctica rápida</div>
+                <div class="diag-debug-sub">Omitir la presentación inicial en este dispositivo.</div>
+              </div>
+              <ion-toggle id="diag-quick-practice-intro-toggle" aria-label="Omitir presentación de Práctica rápida" ${localStorage.getItem('appv5:quick-practice-intro-hidden') === '1' ? 'checked' : ''}></ion-toggle>
+            </div>
             <div class="diag-actions" style="margin-top: 4px;">
               <ion-button size="small" fill="outline" id="diag-daily-challenge-reset">Reiniciar reto de hoy</ion-button>
             </div>
@@ -5027,6 +5034,13 @@ class PageDiagnostics extends HTMLElement {
     this.querySelector('#diag-daily-challenge-toggle')?.addEventListener('ionChange', (event) => {
       const checked = event && event.detail ? event.detail.checked : false;
       setDailyChallengeEnabled(checked);
+    });
+    this.querySelector('#diag-quick-practice-intro-toggle')?.addEventListener('ionChange', (event) => {
+      const checked = event?.detail?.checked ?? false;
+      try {
+        if (checked) localStorage.setItem('appv5:quick-practice-intro-hidden', '1');
+        else localStorage.removeItem('appv5:quick-practice-intro-hidden');
+      } catch (_) {}
     });
     this.querySelector('#diag-daily-challenge-reset')?.addEventListener('click', () => {
       resetDailyChallenge();

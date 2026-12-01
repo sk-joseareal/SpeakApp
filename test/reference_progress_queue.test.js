@@ -25,3 +25,4 @@ test('first zero score is queued; confirmed progress clears only its owner queue
  const p=h.subject.flushReferenceProgressQueue();h.context.window.user={id:13,token:'other'};h.respond({ok:true,data:{error:''}});await p;
  assert.deepEqual(h.queue(),{lessons:[],tests:{}});assert.equal(h.timers.length,0);
 });
+test('authentication rejection keeps progress without automatic retry loops',async()=>{const h=fixture();h.subject.enqueueReferenceLessonSync('a');const p=h.subject.flushReferenceProgressQueue();h.respond({ok:false,status:401});await p;assert.deepEqual(h.queue(),{lessons:['a'],tests:{}});assert.equal(h.timers.length,0);});

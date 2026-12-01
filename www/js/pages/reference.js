@@ -4559,8 +4559,12 @@ class PageReference extends HTMLElement {
     clearTimeout(this.referenceProgressRetryTimer);
     this.referenceProgressRetryTimer = null;
     let acknowledged = false;
+    let retryable = true;
     try {
       const result = await window.doPost('/v4/recordProgress', user, payload);
+      const status = Number(result && result.status || 0);
+      if ((status >= 400 && status < 500 && ![408, 429].includes(status)) ||
+          (result && result.ok && result.data && result.data.error)) retryable = false;
       if (result && result.ok && result.data && typeof result.data === 'object' && result.data.error === '') {
         const remaining = this.readReferenceProgressQueue(user);
         const sentLessons = new Set(queue.lessons);
@@ -4583,7 +4587,7 @@ class PageReference extends HTMLElement {
     } finally {
       this.referenceProgressSyncInFlight = false;
       const pending = this.readReferenceProgressQueue(user);
-      if (this.isConnected && String(window.user?.id) === String(user.id) &&
+      if ((acknowledged || retryable) && this.isConnected && String(window.user?.id) === String(user.id) &&
           (pending.lessons.length || Object.keys(pending.tests).length)) {
         const delay = acknowledged ? 1000 : Math.min(60000, 5000 * 2 ** Math.min(this.referenceProgressRetryCount || 0, 4));
         if (!acknowledged) this.referenceProgressRetryCount = (this.referenceProgressRetryCount || 0) + 1;

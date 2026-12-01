@@ -4785,6 +4785,7 @@ class PageDiagnostics extends HTMLElement {
         `Consentimiento analytics_storage: ${state.consent}`,
         `Recopilación habilitada: ${state.collectionEnabled === null ? 'desconocido' : state.collectionEnabled ? 'sí' : 'no'}`,
         `Valores UMP: ${state.umpValues || 'no leídos'}`,
+        `Eventos pendientes: ${state.pendingEvents} · descartados: ${state.droppedEvents} · actualizando consentimiento: ${state.consentUpdatePending ? 'sí' : 'no'}`,
         `Última actualización del consentimiento: ${formatTime(state.consentUpdatedAt)}`,
         `Llamadas aceptadas por SDK nativo: ${state.nativeCallsSucceeded}`,
         `Cambios de pantalla enviados: ${state.screenEventsRequested} · duplicados consecutivos omitidos: ${state.duplicateScreenViewsSkipped} · eventos personalizados: ${state.customEventsRequested}`,

@@ -5,6 +5,7 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '../www/js/interstitial-ads.js'), 'utf8')
   .replace("import { onboardingDone } from './state.js';", '')
+  .replace("import { initializeAnalytics, refreshAnalyticsConsent } from './analytics.js';", '')
   .replace('export function setupInterstitialAds()', 'function setupInterstitialAds()');
 
 async function runScenario({ premium = false, consent = true, consentError = null,
@@ -38,6 +39,8 @@ async function runScenario({ premium = false, consent = true, consentError = nul
   };
   const context = vm.createContext({
     window,
+    initializeAnalytics: async () => {},
+    refreshAnalyticsConsent: async () => {},
     onboardingDone: () => true,
     CustomEvent: class { constructor(type) { this.type = type; } },
     Date: class extends Date { static now() { return now; } },

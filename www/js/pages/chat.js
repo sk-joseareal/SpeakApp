@@ -7447,6 +7447,8 @@ class PageChat extends HTMLElement {
       const payload = {
         channel: pusherChannelName,
         event: 'user_message',
+        user_id: String(lastUserId),
+        token: window.user && typeof window.user.token === 'string' ? window.user.token : '',
         data: {
           text,
           user_id: lastUserId,

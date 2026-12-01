@@ -1317,12 +1317,20 @@ async function PushNotificationsInit()
       const campaignName = typeof notification?.data?.campaign_name === 'string'
         ? notification.data.campaign_name.trim().slice(0, 100)
         : '';
-      window.trackAnalyticsEvent?.('push_notification_open', {
+      const analyticsParams = {
         source: 'fcm_tap',
         platform,
         action_id: typeof action?.actionId === 'string' ? action.actionId : 'unknown',
         ...(campaignName ? { campaign_name: campaignName } : {})
-      });
+      };
+      if (typeof window.trackAnalyticsEvent === 'function') {
+        window.trackAnalyticsEvent('push_notification_open', analyticsParams);
+      } else {
+        // The retained native callback may arrive before app.js imports Analytics.
+        const pending = window.__pendingPushAnalytics = window.__pendingPushAnalytics || [];
+        if (pending.length >= 50) pending.shift();
+        pending.push({ name: 'push_notification_open', params: analyticsParams, at: Date.now() });
+      }
       dispatchPushNotificationDestination(notification, 'notification-action');
       queuePushInboxNotification(notification, 'pushNotificationActionPerformed')
     });

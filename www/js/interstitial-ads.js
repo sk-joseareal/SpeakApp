@@ -1,5 +1,5 @@
 import { onboardingDone } from './state.js';
-import { refreshAnalyticsConsent } from './analytics.js';
+import { initializeAnalytics, refreshAnalyticsConsent } from './analytics.js';
 
 const FIRST_AD_DELAY_MS = 2 * 60 * 1000;
 const BETWEEN_ADS_MS = 5 * 60 * 1000;
@@ -174,6 +174,7 @@ export function setupInterstitialAds() {
     lastInitPhase = 'initialize';
     emit();
     initializing = (async () => {
+      await initializeAnalytics();
       await adMob.initialize({ requestTrackingAuthorization: true, initializeForTesting: false });
       lastInitPhase = 'requestConsentInfo';
       emit();

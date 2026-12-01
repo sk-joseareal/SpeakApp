@@ -415,6 +415,8 @@ class PageReference extends HTMLElement {
   }
 
   disconnectedCallback() {
+    clearTimeout(this.referenceProgressRetryTimer);
+    this.referenceProgressRetryTimer = null;
     this.disconnectFloatingHintsObserver();
     if (this._selectionHandler) {
       window.removeEventListener('reference:selection-change', this._selectionHandler);
@@ -4507,7 +4509,7 @@ class PageReference extends HTMLElement {
     const normalizedScore = Math.max(0, Math.min(100, Math.round(Number(scorePercent) || 0)));
     const queue = this.readReferenceProgressQueue(user);
     const previousScore = Math.max(0, Math.min(100, Math.round(Number(queue.tests[normalizedCode]) || 0)));
-    if (normalizedScore > previousScore) {
+    if (!Object.hasOwn(queue.tests, normalizedCode) || normalizedScore > previousScore) {
       queue.tests[normalizedCode] = normalizedScore;
       this.writeReferenceProgressQueue(queue, user);
     }
@@ -4554,10 +4556,21 @@ class PageReference extends HTMLElement {
     }
 
     this.referenceProgressSyncInFlight = true;
+    clearTimeout(this.referenceProgressRetryTimer);
+    this.referenceProgressRetryTimer = null;
+    let acknowledged = false;
     try {
       const result = await window.doPost('/v4/recordProgress', user, payload);
-      if (result && result.ok && !(result.data && result.data.error)) {
-        this.writeReferenceProgressQueue({ lessons: [], tests: {} }, user);
+      if (result && result.ok && result.data && typeof result.data === 'object' && result.data.error === '') {
+        const remaining = this.readReferenceProgressQueue(user);
+        const sentLessons = new Set(queue.lessons);
+        remaining.lessons = remaining.lessons.filter(code => !sentLessons.has(code));
+        for (const [code, score] of Object.entries(queue.tests)) {
+          if (Object.hasOwn(remaining.tests, code) && remaining.tests[code] <= score) delete remaining.tests[code];
+        }
+        this.writeReferenceProgressQueue(remaining, user);
+        acknowledged = true;
+        this.referenceProgressRetryCount = 0;
         return { ok: true, result, reason: options.reason || '' };
       }
       return {
@@ -4569,6 +4582,16 @@ class PageReference extends HTMLElement {
       return { ok: false, error: err && err.message ? err.message : String(err || '') };
     } finally {
       this.referenceProgressSyncInFlight = false;
+      const pending = this.readReferenceProgressQueue(user);
+      if (this.isConnected && String(window.user?.id) === String(user.id) &&
+          (pending.lessons.length || Object.keys(pending.tests).length)) {
+        const delay = acknowledged ? 1000 : Math.min(60000, 5000 * 2 ** Math.min(this.referenceProgressRetryCount || 0, 4));
+        if (!acknowledged) this.referenceProgressRetryCount = (this.referenceProgressRetryCount || 0) + 1;
+        this.referenceProgressRetryTimer = setTimeout(() => {
+          if (this.isConnected && String(window.user?.id) === String(user.id))
+            this.flushReferenceProgressQueue({ reason: 'retry' }).catch(() => {});
+        }, delay);
+      }
     }
   }
 

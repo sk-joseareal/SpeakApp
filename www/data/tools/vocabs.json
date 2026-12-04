@@ -1104,7 +1104,7 @@
               "id": 685,
               "name": "fig",
               "translation": "higo",
-              "image_url": "https://s3.amazonaws.com/sk.CursoIngles/vocabimages/vocab685.png"
+              "image_url": "assets/vocabulary/vocab-0685-cd9f4d15468a.webp"
             },
             {
               "id": 690,
@@ -1272,7 +1272,7 @@
               "id": 717,
               "name": "turnip",
               "translation": "nabo",
-              "image_url": "https://s3.amazonaws.com/sk.CursoIngles/vocabimages/vocab717.png"
+              "image_url": "assets/vocabulary/vocab-0717-fa2dd2fc7b36.webp"
             },
             {
               "id": 718,
@@ -1959,7 +1959,8 @@
             {
               "id": 423,
               "name": "bathroom",
-              "translation": "baño"
+              "translation": "baño",
+              "image_url": "assets/vocabulary/vocab-0423-098f18149c56.webp"
             },
             {
               "id": 424,
@@ -2006,7 +2007,8 @@
             {
               "id": 431,
               "name": "floor",
-              "translation": "suelo/planta"
+              "translation": "suelo/planta",
+              "image_url": "assets/vocabulary/vocab-0431-76b361926100.webp"
             },
             {
               "id": 432,

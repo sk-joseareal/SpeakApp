@@ -7,10 +7,11 @@ reutilizar una imagen antigua de la caché. Los archivos conservan exactamente l
 bytes, la transparencia y la sombra aprobados. Se incluyen en el `webDir` de
 Capacitor, por lo que las versiones nativas los llevan en su siguiente compilación.
 
-La primera incorporación contiene 666 imágenes aprobadas, incluidas las diez de
-la tercera revisión. Bathroom (423), floor (431), fig (685) y turnip (717) conservan
-sus recursos anteriores porque siguen pendientes. Los veinte colores mantienen
-sus muestras de color. No se modifican nombres, traducciones, temas, orden ni audio.
+La colección instalada contiene las 670 imágenes aprobadas. Bathroom (423),
+floor (431), fig (685) y turnip (717) se incorporaron tras aprobar la cuarta
+revisión, conservando las otras 666 imágenes y sus URLs. Los veinte colores
+mantienen sus muestras de color. No se modifican nombres, traducciones, temas,
+orden ni audio.
 
 Para incorporar futuras aprobaciones, exportar las decisiones actuales del
 dashboard (con `collections`, `folder`, `catalog_sha256` y `decisions`) y ejecutar:

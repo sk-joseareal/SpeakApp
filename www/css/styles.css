@@ -11490,7 +11490,11 @@ page-home.qp7-active > ion-content.qp7-content { flex: 1 1 0; height: 0; min-hei
 .qp7-screen.is-intro .qp7-header-center { top: 50%; max-width: calc(100% - 260px); transform: translate(-50%, -50%); }
 .qp7-screen.is-intro .qp7-module-nav { position: absolute; top: 50%; right: 0; margin-top: 0; transform: translateY(-50%); }
 .qp7-screen.is-intro .qp7-chip { min-width: 32px; height: 25px; font-size: 12px; }
-.qp7-screen.is-intro .qp7-chip.is-active { background: #668fe7; color: #fff; border-color: #668fe7; }
+.qp7-screen.is-intro .qp7-chip:not(.is-perfect):not(.is-attempted):not(.is-failed) { background: #e6eaf2; color: #59667e; }
+.qp7-screen.is-intro .qp7-chip.is-perfect { background: #e4f5d9; color: #397522; }
+.qp7-screen.is-intro .qp7-chip.is-attempted { background: #fff0df; color: #a94e00; }
+.qp7-screen.is-intro .qp7-chip.is-failed { background: #fff0ee; color: #bf3227; }
+.qp7-screen.is-intro .qp7-chip.is-active { border: 2px solid #294f9b; padding-inline: 5px; }
 .qp7-intro-center { width: min(100%, 360px); display: flex; flex-direction: column; align-items: center; gap: 18px; }
 .qp7-intro-center .qp7-avatar { width: clamp(110px, 18vh, 150px); height: clamp(100px, 16vh, 135px); mix-blend-mode: multiply; }
 .qp7-avatar { width: clamp(80px, 16vh, 130px); height: clamp(80px, 16vh, 130px); object-fit: contain; }

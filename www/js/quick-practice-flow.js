@@ -278,6 +278,10 @@ export class QuickPracticeFlow {
     this.clearTimer();
     this.stopAudio();
     this.sessionIndex = index;
+    if (this.phase === 'intro') {
+      this.render();
+      return;
+    }
     this.startSession('session-selected');
   }
 
@@ -288,6 +292,10 @@ export class QuickPracticeFlow {
     this.moduleIndex = index;
     const firstIncomplete = this.sessions.findIndex((session) => !this.isPerfect(session));
     this.sessionIndex = firstIncomplete >= 0 ? firstIncomplete : 0;
+    if (this.phase === 'intro') {
+      this.render();
+      return;
+    }
     this.startSession('module-selected');
   }
 

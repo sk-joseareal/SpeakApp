@@ -1,0 +1,429 @@
+From github.com:sokinternet/content
+   29dbbe4..ee5f704  main       -> origin/main
+Updating 29dbbe4..ee5f704
+Fast-forward
+ README.md                                          |   14 +
+ data/image-review-vocabulary-photos/LEEME.txt      |    2 +-
+ .../catalogo-revision.json                         | 2191 ++++++++++++--------
+ data/image-review-vocabulary-photos/index.html     |    2 +-
+ .../media/vocab-0011-r2-cutout.webp                |  Bin 0 -> 213722 bytes
+ .../media/vocab-0011-r2-main.webp                  |  Bin 0 -> 213722 bytes
+ .../media/vocab-0011-r2-original.webp              |  Bin 0 -> 701664 bytes
+ .../media/vocab-0035-r2-cutout.webp                |  Bin 0 -> 110722 bytes
+ .../media/vocab-0035-r2-main.webp                  |  Bin 0 -> 110722 bytes
+ .../media/vocab-0035-r2-original.webp              |  Bin 0 -> 590072 bytes
+ .../media/vocab-0037-r2-cutout.webp                |  Bin 0 -> 71848 bytes
+ .../media/vocab-0037-r2-main.webp                  |  Bin 0 -> 71848 bytes
+ .../media/vocab-0037-r2-original.webp              |  Bin 0 -> 508748 bytes
+ .../media/vocab-0039-r2-cutout.webp                |  Bin 0 -> 76830 bytes
+ .../media/vocab-0039-r2-main.webp                  |  Bin 0 -> 76830 bytes
+ .../media/vocab-0039-r2-original.webp              |  Bin 0 -> 620902 bytes
+ .../media/vocab-0045-r2-cutout.webp                |  Bin 0 -> 147672 bytes
+ .../media/vocab-0045-r2-main.webp                  |  Bin 0 -> 147672 bytes
+ .../media/vocab-0045-r2-original.webp              |  Bin 0 -> 640960 bytes
+ .../media/vocab-0047-r2-cutout.webp                |  Bin 0 -> 51460 bytes
+ .../media/vocab-0047-r2-main.webp                  |  Bin 0 -> 51460 bytes
+ .../media/vocab-0047-r2-original.webp              |  Bin 0 -> 492384 bytes
+ .../media/vocab-0048-r2-cutout.webp                |  Bin 0 -> 109764 bytes
+ .../media/vocab-0048-r2-main.webp                  |  Bin 0 -> 109764 bytes
+ .../media/vocab-0048-r2-original.webp              |  Bin 0 -> 641798 bytes
+ .../media/vocab-0050-r2-cutout.webp                |  Bin 0 -> 50108 bytes
+ .../media/vocab-0050-r2-main.webp                  |  Bin 0 -> 50108 bytes
+ .../media/vocab-0050-r2-original.webp              |  Bin 0 -> 438176 bytes
+ .../media/vocab-0051-r2-cutout.webp                |  Bin 0 -> 112910 bytes
+ .../media/vocab-0051-r2-main.webp                  |  Bin 0 -> 112910 bytes
+ .../media/vocab-0051-r2-original.webp              |  Bin 0 -> 663166 bytes
+ .../media/vocab-0052-r2-cutout.webp                |  Bin 0 -> 43578 bytes
+ .../media/vocab-0052-r2-main.webp                  |  Bin 0 -> 43578 bytes
+ .../media/vocab-0052-r2-original.webp              |  Bin 0 -> 465990 bytes
+ .../media/vocab-0054-r2-cutout.webp                |  Bin 0 -> 123814 bytes
+ .../media/vocab-0054-r2-main.webp                  |  Bin 0 -> 123814 bytes
+ .../media/vocab-0054-r2-original.webp              |  Bin 0 -> 660444 bytes
+ .../media/vocab-0055-r2-cutout.webp                |  Bin 0 -> 80092 bytes
+ .../media/vocab-0055-r2-main.webp                  |  Bin 0 -> 80092 bytes
+ .../media/vocab-0055-r2-original.webp              |  Bin 0 -> 556204 bytes
+ .../media/vocab-0056-r2-cutout.webp                |  Bin 0 -> 96416 bytes
+ .../media/vocab-0056-r2-main.webp                  |  Bin 0 -> 96416 bytes
+ .../media/vocab-0056-r2-original.webp              |  Bin 0 -> 649884 bytes
+ .../media/vocab-0058-r2-cutout.webp                |  Bin 0 -> 27304 bytes
+ .../media/vocab-0058-r2-main.webp                  |  Bin 0 -> 34228 bytes
+ .../media/vocab-0058-r2-original.webp              |  Bin 0 -> 281890 bytes
+ .../media/vocab-0063-r2-cutout.webp                |  Bin 0 -> 68982 bytes
+ .../media/vocab-0063-r2-main.webp                  |  Bin 0 -> 68982 bytes
+ .../media/vocab-0063-r2-original.webp              |  Bin 0 -> 481184 bytes
+ .../media/vocab-0109-r2-cutout.webp                |  Bin 0 -> 104436 bytes
+ .../media/vocab-0109-r2-main.webp                  |  Bin 0 -> 108682 bytes
+ .../media/vocab-0109-r2-original.webp              |  Bin 0 -> 362360 bytes
+ .../media/vocab-0114-r2-cutout.webp                |  Bin 0 -> 39120 bytes
+ .../media/vocab-0114-r2-main.webp                  |  Bin 0 -> 44198 bytes
+ .../media/vocab-0114-r2-original.webp              |  Bin 0 -> 311902 bytes
+ .../media/vocab-0122-r2-cutout.webp                |  Bin 0 -> 55990 bytes
+ .../media/vocab-0122-r2-main.webp                  |  Bin 0 -> 58408 bytes
+ .../media/vocab-0122-r2-original.webp              |  Bin 0 -> 246478 bytes
+ .../media/vocab-0182-r2-cutout.webp                |  Bin 0 -> 61398 bytes
+ .../media/vocab-0182-r2-main.webp                  |  Bin 0 -> 71396 bytes
+ .../media/vocab-0182-r2-original.webp              |  Bin 0 -> 426604 bytes
+ .../media/vocab-0183-r2-cutout.webp                |  Bin 0 -> 86458 bytes
+ .../media/vocab-0183-r2-main.webp                  |  Bin 0 -> 94366 bytes
+ .../media/vocab-0183-r2-original.webp              |  Bin 0 -> 471708 bytes
+ .../media/vocab-0186-r2-cutout.webp                |  Bin 0 -> 34926 bytes
+ .../media/vocab-0186-r2-main.webp                  |  Bin 0 -> 35452 bytes
+ .../media/vocab-0186-r2-original.webp              |  Bin 0 -> 309954 bytes
+ .../media/vocab-0224-r2-cutout.webp                |  Bin 0 -> 27076 bytes
+ .../media/vocab-0224-r2-main.webp                  |  Bin 0 -> 34618 bytes
+ .../media/vocab-0224-r2-original.webp              |  Bin 0 -> 321798 bytes
+ .../media/vocab-0225-r2-cutout.webp                |  Bin 0 -> 51648 bytes
+ .../media/vocab-0225-r2-main.webp                  |  Bin 0 -> 60684 bytes
+ .../media/vocab-0225-r2-original.webp              |  Bin 0 -> 343558 bytes
+ .../media/vocab-0268-r2-cutout.webp                |  Bin 0 -> 26128 bytes
+ .../media/vocab-0268-r2-main.webp                  |  Bin 0 -> 31552 bytes
+ .../media/vocab-0268-r2-original.webp              |  Bin 0 -> 260106 bytes
+ .../media/vocab-0276-r2-cutout.webp                |  Bin 0 -> 47076 bytes
+ .../media/vocab-0276-r2-main.webp                  |  Bin 0 -> 55396 bytes
+ .../media/vocab-0276-r2-original.webp              |  Bin 0 -> 419722 bytes
+ .../media/vocab-0338-r2-cutout.webp                |  Bin 0 -> 96312 bytes
+ .../media/vocab-0338-r2-main.webp                  |  Bin 0 -> 96312 bytes
+ .../media/vocab-0338-r2-original.webp              |  Bin 0 -> 613456 bytes
+ .../media/vocab-0347-r2-cutout.webp                |  Bin 0 -> 62066 bytes
+ .../media/vocab-0347-r2-main.webp                  |  Bin 0 -> 62066 bytes
+ .../media/vocab-0347-r2-original.webp              |  Bin 0 -> 530392 bytes
+ .../media/vocab-0349-r2-cutout.webp                |  Bin 0 -> 93170 bytes
+ .../media/vocab-0349-r2-main.webp                  |  Bin 0 -> 93170 bytes
+ .../media/vocab-0349-r2-original.webp              |  Bin 0 -> 664796 bytes
+ .../media/vocab-0350-r2-cutout.webp                |  Bin 0 -> 74796 bytes
+ .../media/vocab-0350-r2-main.webp                  |  Bin 0 -> 74796 bytes
+ .../media/vocab-0350-r2-original.webp              |  Bin 0 -> 574648 bytes
+ .../media/vocab-0355-r2-cutout.webp                |  Bin 0 -> 87206 bytes
+ .../media/vocab-0355-r2-main.webp                  |  Bin 0 -> 87206 bytes
+ .../media/vocab-0355-r2-original.webp              |  Bin 0 -> 506712 bytes
+ .../media/vocab-0356-r2-cutout.webp                |  Bin 0 -> 42416 bytes
+ .../media/vocab-0356-r2-main.webp                  |  Bin 0 -> 42416 bytes
+ .../media/vocab-0356-r2-original.webp              |  Bin 0 -> 505504 bytes
+ .../media/vocab-0376-r2-cutout.webp                |  Bin 0 -> 92546 bytes
+ .../media/vocab-0376-r2-main.webp                  |  Bin 0 -> 92546 bytes
+ .../media/vocab-0376-r2-original.webp              |  Bin 0 -> 681822 bytes
+ .../media/vocab-0402-r2-cutout.webp                |  Bin 0 -> 83344 bytes
+ .../media/vocab-0402-r2-main.webp                  |  Bin 0 -> 88308 bytes
+ .../media/vocab-0402-r2-original.webp              |  Bin 0 -> 448902 bytes
+ .../media/vocab-0408-r2-cutout.webp                |  Bin 0 -> 45150 bytes
+ .../media/vocab-0408-r2-main.webp                  |  Bin 0 -> 47062 bytes
+ .../media/vocab-0408-r2-original.webp              |  Bin 0 -> 258886 bytes
+ .../media/vocab-0409-r2-cutout.webp                |  Bin 0 -> 55428 bytes
+ .../media/vocab-0409-r2-main.webp                  |  Bin 0 -> 60264 bytes
+ .../media/vocab-0409-r2-original.webp              |  Bin 0 -> 418418 bytes
+ .../media/vocab-0417-r2-cutout.webp                |  Bin 0 -> 47946 bytes
+ .../media/vocab-0417-r2-main.webp                  |  Bin 0 -> 54948 bytes
+ .../media/vocab-0417-r2-original.webp              |  Bin 0 -> 362444 bytes
+ .../media/vocab-0449-r2-cutout.webp                |  Bin 0 -> 27602 bytes
+ .../media/vocab-0449-r2-main.webp                  |  Bin 0 -> 27602 bytes
+ .../media/vocab-0449-r2-original.webp              |  Bin 0 -> 263990 bytes
+ .../media/vocab-0467-r2-cutout.webp                |  Bin 0 -> 20710 bytes
+ .../media/vocab-0467-r2-main.webp                  |  Bin 0 -> 22624 bytes
+ .../media/vocab-0467-r2-original.webp              |  Bin 0 -> 211292 bytes
+ .../media/vocab-0519-r2-cutout.webp                |  Bin 0 -> 31722 bytes
+ .../media/vocab-0519-r2-main.webp                  |  Bin 0 -> 36588 bytes
+ .../media/vocab-0519-r2-original.webp              |  Bin 0 -> 284394 bytes
+ .../media/vocab-0548-r2-cutout.webp                |  Bin 0 -> 43202 bytes
+ .../media/vocab-0548-r2-main.webp                  |  Bin 0 -> 57478 bytes
+ .../media/vocab-0548-r2-original.webp              |  Bin 0 -> 439618 bytes
+ .../media/vocab-0568-r2-cutout.webp                |  Bin 0 -> 55916 bytes
+ .../media/vocab-0568-r2-main.webp                  |  Bin 0 -> 59294 bytes
+ .../media/vocab-0568-r2-original.webp              |  Bin 0 -> 348738 bytes
+ .../media/vocab-0578-r2-cutout.webp                |  Bin 0 -> 95796 bytes
+ .../media/vocab-0578-r2-main.webp                  |  Bin 0 -> 95796 bytes
+ .../media/vocab-0578-r2-original.webp              |  Bin 0 -> 677814 bytes
+ .../media/vocab-0579-r2-cutout.webp                |  Bin 0 -> 82256 bytes
+ .../media/vocab-0579-r2-main.webp                  |  Bin 0 -> 82256 bytes
+ .../media/vocab-0579-r2-original.webp              |  Bin 0 -> 660480 bytes
+ .../media/vocab-0581-r2-cutout.webp                |  Bin 0 -> 71086 bytes
+ .../media/vocab-0581-r2-main.webp                  |  Bin 0 -> 71086 bytes
+ .../media/vocab-0581-r2-original.webp              |  Bin 0 -> 561856 bytes
+ .../media/vocab-0583-r2-cutout.webp                |  Bin 0 -> 102012 bytes
+ .../media/vocab-0583-r2-main.webp                  |  Bin 0 -> 102012 bytes
+ .../media/vocab-0583-r2-original.webp              |  Bin 0 -> 626564 bytes
+ .../media/vocab-0585-r2-cutout.webp                |  Bin 0 -> 74864 bytes
+ .../media/vocab-0585-r2-main.webp                  |  Bin 0 -> 74864 bytes
+ .../media/vocab-0585-r2-original.webp              |  Bin 0 -> 499344 bytes
+ .../media/vocab-0586-r2-cutout.webp                |  Bin 0 -> 75308 bytes
+ .../media/vocab-0586-r2-main.webp                  |  Bin 0 -> 75308 bytes
+ .../media/vocab-0586-r2-original.webp              |  Bin 0 -> 642024 bytes
+ .../media/vocab-0587-r2-cutout.webp                |  Bin 0 -> 66674 bytes
+ .../media/vocab-0587-r2-main.webp                  |  Bin 0 -> 66674 bytes
+ .../media/vocab-0587-r2-original.webp              |  Bin 0 -> 591226 bytes
+ .../media/vocab-0588-r2-cutout.webp                |  Bin 0 -> 129034 bytes
+ .../media/vocab-0588-r2-main.webp                  |  Bin 0 -> 129034 bytes
+ .../media/vocab-0588-r2-original.webp              |  Bin 0 -> 650600 bytes
+ .../media/vocab-0589-r2-cutout.webp                |  Bin 0 -> 75608 bytes
+ .../media/vocab-0589-r2-main.webp                  |  Bin 0 -> 75608 bytes
+ .../media/vocab-0589-r2-original.webp              |  Bin 0 -> 645542 bytes
+ .../media/vocab-0590-r2-cutout.webp                |  Bin 0 -> 89982 bytes
+ .../media/vocab-0590-r2-main.webp                  |  Bin 0 -> 89982 bytes
+ .../media/vocab-0590-r2-original.webp              |  Bin 0 -> 686590 bytes
+ .../media/vocab-0591-r2-cutout.webp                |  Bin 0 -> 68324 bytes
+ .../media/vocab-0591-r2-main.webp                  |  Bin 0 -> 68324 bytes
+ .../media/vocab-0591-r2-original.webp              |  Bin 0 -> 433414 bytes
+ .../media/vocab-0609-r2-cutout.webp                |  Bin 0 -> 75532 bytes
+ .../media/vocab-0609-r2-main.webp                  |  Bin 0 -> 75532 bytes
+ .../media/vocab-0609-r2-original.webp              |  Bin 0 -> 466074 bytes
+ .../media/vocab-0610-r2-cutout.webp                |  Bin 0 -> 55038 bytes
+ .../media/vocab-0610-r2-main.webp                  |  Bin 0 -> 55038 bytes
+ .../media/vocab-0610-r2-original.webp              |  Bin 0 -> 522572 bytes
+ .../media/vocab-0614-r2-cutout.webp                |  Bin 0 -> 87050 bytes
+ .../media/vocab-0614-r2-main.webp                  |  Bin 0 -> 87050 bytes
+ .../media/vocab-0614-r2-original.webp              |  Bin 0 -> 600068 bytes
+ .../media/vocab-0617-r2-cutout.webp                |  Bin 0 -> 85296 bytes
+ .../media/vocab-0617-r2-main.webp                  |  Bin 0 -> 85296 bytes
+ .../media/vocab-0617-r2-original.webp              |  Bin 0 -> 605324 bytes
+ .../media/vocab-0643-r2-cutout.webp                |  Bin 0 -> 105662 bytes
+ .../media/vocab-0643-r2-main.webp                  |  Bin 0 -> 105662 bytes
+ .../media/vocab-0643-r2-original.webp              |  Bin 0 -> 647914 bytes
+ .../media/vocab-0656-r2-cutout.webp                |  Bin 0 -> 183408 bytes
+ .../media/vocab-0656-r2-main.webp                  |  Bin 0 -> 183408 bytes
+ .../media/vocab-0656-r2-original.webp              |  Bin 0 -> 724388 bytes
+ .../media/vocab-0697-r2-cutout.webp                |  Bin 0 -> 84176 bytes
+ .../media/vocab-0697-r2-main.webp                  |  Bin 0 -> 93040 bytes
+ .../media/vocab-0697-r2-original.webp              |  Bin 0 -> 454350 bytes
+ .../media/vocab-0705-r2-cutout.webp                |  Bin 0 -> 84310 bytes
+ .../media/vocab-0705-r2-main.webp                  |  Bin 0 -> 90890 bytes
+ .../media/vocab-0705-r2-original.webp              |  Bin 0 -> 393262 bytes
+ .../media/vocab-0744-r2-cutout.webp                |  Bin 0 -> 57248 bytes
+ .../media/vocab-0744-r2-main.webp                  |  Bin 0 -> 57248 bytes
+ .../media/vocab-0744-r2-original.webp              |  Bin 0 -> 543908 bytes
+ .../revision-companera.zip                         |  Bin 55946421 -> 60725384 bytes
+ data/image-review-vocabulary-photos/vista-web.html |    2 +-
+ public/image-review.html                           |   12 +-
+ scripts/photographic_review_artifacts.py           |   36 +
+ scripts/prepare-full-photographic-review.py        |    2 +
+ scripts/prepare-reviewed-photographic.py           |   60 +
+ test/image_review.test.js                          |   10 +-
+ 194 files changed, 1474 insertions(+), 857 deletions(-)
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0011-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0011-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0011-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0035-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0035-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0035-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0037-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0037-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0037-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0039-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0039-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0039-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0045-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0045-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0045-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0047-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0047-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0047-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0048-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0048-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0048-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0050-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0050-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0050-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0051-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0051-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0051-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0052-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0052-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0052-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0054-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0054-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0054-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0055-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0055-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0055-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0056-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0056-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0056-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0058-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0058-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0058-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0063-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0063-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0063-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0109-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0109-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0109-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0114-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0114-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0114-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0122-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0122-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0122-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0182-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0182-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0182-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0183-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0183-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0183-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0186-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0186-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0186-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0224-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0224-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0224-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0225-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0225-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0225-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0268-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0268-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0268-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0276-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0276-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0276-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0338-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0338-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0338-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0347-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0347-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0347-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0349-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0349-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0349-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0350-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0350-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0350-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0355-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0355-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0355-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0356-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0356-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0356-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0376-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0376-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0376-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0402-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0402-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0402-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0408-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0408-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0408-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0409-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0409-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0409-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0417-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0417-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0417-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0449-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0449-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0449-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0467-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0467-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0467-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0519-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0519-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0519-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0548-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0548-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0548-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0568-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0568-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0568-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0578-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0578-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0578-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0579-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0579-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0579-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0581-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0581-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0581-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0583-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0583-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0583-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0585-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0585-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0585-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0586-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0586-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0586-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0587-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0587-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0587-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0588-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0588-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0588-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0589-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0589-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0589-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0590-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0590-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0590-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0591-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0591-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0591-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0609-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0609-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0609-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0610-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0610-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0610-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0614-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0614-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0614-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0617-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0617-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0617-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0643-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0643-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0643-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0656-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0656-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0656-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0697-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0697-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0697-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0705-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0705-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0705-r2-original.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0744-r2-cutout.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0744-r2-main.webp
+ create mode 100644 data/image-review-vocabulary-photos/media/vocab-0744-r2-original.webp
+ create mode 100644 scripts/photographic_review_artifacts.py
+ create mode 100644 scripts/prepare-reviewed-photographic.py
+TAP version 13
+# Subtest: catalog updates preserve unchanged reviews and keep changed-image history without approving replacements
+ok 1 - catalog updates preserve unchanged reviews and keep changed-image history without approving replacements
+  ---
+  duration_ms: 40.29159
+  ...
+# Subtest: image review shares decisions, protects approved images and rejects stale writes
+ok 2 - image review shares decisions, protects approved images and rejects stale writes
+  ---
+  duration_ms: 217.149018
+  ...
+# Subtest: transparent samples keep collections and revisions isolated and protect all media variants
+ok 3 - transparent samples keep collections and revisions isolated and protect all media variants
+  ---
+  duration_ms: 94.001756
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 697.490631
+Use --update-env to update environment variables
+[PM2] Applying action restartProcessId on app [content](ids: [ 4 ])
+[PM2] [content](4) ✓
+┌────┬──────────────────┬─────────────┬─────────┬─────────┬──────────┬────────┬──────┬───────────┬──────────┬──────────┬──────────┬──────────┐
+│ id │ name             │ namespace   │ version │ mode    │ pid      │ uptime │ ↺    │ status    │ cpu      │ mem      │ user     │ watching │
+├────┼──────────────────┼─────────────┼─────────┼─────────┼──────────┼────────┼──────┼───────────┼──────────┼──────────┼──────────┼──────────┤
+│ 4  │ content          │ default     │ 0.1.0   │ fork    │ 3443226  │ 0s     │ 13   │ online    │ 0%       │ 43.0mb   │ ubuntu   │ disabled │
+│ 5  │ realtime         │ default     │ 0.1.0   │ fork    │ 2766509  │ 2D     │ 2    │ online    │ 0%       │ 32.7mb   │ ubuntu   │ disabled │
+│ 3  │ speakapp         │ default     │ 5.4.3   │ fork    │ 1934274  │ 31D    │ 0    │ online    │ 0%       │ 17.2mb   │ ubuntu   │ disabled │
+│ 12 │ webV4            │ default     │ 1.0.0   │ fork    │ 3117967  │ 24h    │ 0    │ online    │ 0%       │ 156.7mb  │ ubuntu   │ disabled │
+│ 2  │ webapp           │ default     │ 0.39.4  │ fork    │ 1015031  │ 34D    │ 0    │ online    │ 0%       │ 30.9mb   │ ubuntu   │ disabled │
+└────┴──────────────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
+Module
+┌────┬──────────────────────────────┬───────────────┬──────────┬──────────┬──────┬──────────┬──────────┬──────────┐
+│ id │ module                       │ version       │ pid      │ status   │ ↺    │ cpu      │ mem      │ user     │
+├────┼──────────────────────────────┼───────────────┼──────────┼──────────┼──────┼──────────┼──────────┼──────────┤
+│ 0  │ pm2-logrotate                │ 2.7.0         │ 1015018  │ online   │ 0    │ 0%       │ 33.6mb   │ ubuntu   │
+└────┴──────────────────────────────┴───────────────┴──────────┴──────────┴──────┴──────────┴──────────┴──────────┘
+{"copied":608,"changed":["vocab-0182","vocab-0183","vocab-0186","vocab-0224","vocab-0225","vocab-0268","vocab-0276","vocab-0697","vocab-0705","vocab-0011","vocab-0109","vocab-0035","vocab-0037","vocab-0039","vocab-0744","vocab-0045","vocab-0047","vocab-0048","vocab-0050","vocab-0051","vocab-0052","vocab-0054","vocab-0055","vocab-0056","vocab-0058","vocab-0063","vocab-0449","vocab-0467","vocab-0519","vocab-0347","vocab-0349","vocab-0350","vocab-0355","vocab-0356","vocab-0376","vocab-0643","vocab-0338","vocab-0656","vocab-0114","vocab-0548","vocab-0122","vocab-0578","vocab-0579","vocab-0581","vocab-0583","vocab-0585","vocab-0586","vocab-0587","vocab-0588","vocab-0589","vocab-0590","vocab-0591","vocab-0609","vocab-0610","vocab-0614","vocab-0617","vocab-0568","vocab-0402","vocab-0408","vocab-0409","vocab-0417"]}
+ee5f704c443cb6bc72478d19e8c76dc07aff855e

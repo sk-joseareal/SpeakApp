@@ -1,0 +1,335 @@
+{
+  "ready_for_review": true,
+  "needs_regeneration": [],
+  "notes": {
+    "vocab-0182": "Plato blanco restaurado tras el recorte; comprobar su borde sobre fondo oscuro.",
+    "vocab-0578": "Comprobar que la postura y la expresión transmiten dificultad para respirar.",
+    "vocab-0614": "Escena contextual de rehabilitación; comprobar si representa el significado con suficiente claridad.",
+    "vocab-0058": "Modelo anatómico físico generado con una guía de forma; comprobar reconocimiento del órgano.",
+    "vocab-0548": "Comprobar el canal y la geometría de la cuchilla del sacapuntas en ampliación."
+  },
+  "checked_keys": [
+    "vocab-0011",
+    "vocab-0035",
+    "vocab-0037",
+    "vocab-0039",
+    "vocab-0045",
+    "vocab-0047",
+    "vocab-0048",
+    "vocab-0050",
+    "vocab-0051",
+    "vocab-0052",
+    "vocab-0054",
+    "vocab-0055",
+    "vocab-0056",
+    "vocab-0058",
+    "vocab-0063",
+    "vocab-0109",
+    "vocab-0114",
+    "vocab-0122",
+    "vocab-0182",
+    "vocab-0183",
+    "vocab-0186",
+    "vocab-0224",
+    "vocab-0225",
+    "vocab-0268",
+    "vocab-0276",
+    "vocab-0338",
+    "vocab-0347",
+    "vocab-0349",
+    "vocab-0350",
+    "vocab-0355",
+    "vocab-0356",
+    "vocab-0376",
+    "vocab-0402",
+    "vocab-0408",
+    "vocab-0409",
+    "vocab-0417",
+    "vocab-0449",
+    "vocab-0467",
+    "vocab-0519",
+    "vocab-0548",
+    "vocab-0568",
+    "vocab-0578",
+    "vocab-0579",
+    "vocab-0581",
+    "vocab-0583",
+    "vocab-0585",
+    "vocab-0586",
+    "vocab-0587",
+    "vocab-0588",
+    "vocab-0589",
+    "vocab-0590",
+    "vocab-0591",
+    "vocab-0609",
+    "vocab-0610",
+    "vocab-0614",
+    "vocab-0617",
+    "vocab-0643",
+    "vocab-0656",
+    "vocab-0697",
+    "vocab-0705",
+    "vocab-0744"
+  ],
+  "anatomy_reference": "https://www.niddk.nih.gov/news/media-library/17951",
+  "checked_images": {
+    "vocab-0035": {
+      "source_sha256": "f34e6222af9b1e47da9f67b6d388114ee5fb4358c989c6946d9802c19f817895",
+      "main_sha256": "7fb1a4b4affe06ce39916f70ce230870bd33dfb7fd04b1613ac4e3bde590c9cf"
+    },
+    "vocab-0037": {
+      "source_sha256": "d4cefd0c44f80f2f11c6280fca7adfe5d97ff5d54e04f2ae2b732af7b264a857",
+      "main_sha256": "c7ebe19f486a9fef25e1d1115f2468f9424f84ed23469e6d03aa2c88c105c1d5"
+    },
+    "vocab-0039": {
+      "source_sha256": "a0f19ae95c05ce2e8c6d824cdc1db4e3bfd54de360e2e4623a9f4ba523d40c55",
+      "main_sha256": "e2ad37f9a378293f56f48d949ce131d04578856c89202ecdce8334a0a3b0537c"
+    },
+    "vocab-0045": {
+      "source_sha256": "acf547d2be6c1f5d849de15c6f03eb63178b897dd60128fa1dc236022174b79c",
+      "main_sha256": "05e396e369c1de7ac587581bb7e7505221c8e6f4466670bd27bd0d5ac273ddf7"
+    },
+    "vocab-0047": {
+      "source_sha256": "4aad54f36737c905b5bb7901fb6c8397e2e4074b470bf23553a56140c5d734ba",
+      "main_sha256": "6ec8c06662a8adcbc7fe25ab95d4e7f5794060b680a8c34e2448e36bd70fd284"
+    },
+    "vocab-0048": {
+      "source_sha256": "2629ff8c10e05f91abf28af337aafab6cabb905483ffe29b8950138a0b8c781c",
+      "main_sha256": "1f8b6a219e282f2ad89518ca0a534db76d090f0dccd6120d208def5e6010ab6c"
+    },
+    "vocab-0050": {
+      "source_sha256": "5b4a4dbda1d6700ab3e023f3912881a6ad05d623c96598a49da7f97d904a263c",
+      "main_sha256": "ae3c84bf620fcac831fce8c79e640c59f6ef5f10d22774a80680439e709614d5"
+    },
+    "vocab-0051": {
+      "source_sha256": "63a887b4593ee49342ba4869f3dcd7a5233655727a83de2455649f30b9c2bf50",
+      "main_sha256": "f9ba380179f5b071f2b4c425dee443b16a5bf4e0163434b210f718c89e2a3c6f"
+    },
+    "vocab-0052": {
+      "source_sha256": "84aeb28d1d52288b3392c5710e12e0fd464bcaad3fec71d0e51816af42825f08",
+      "main_sha256": "13326dc1acefc0ddc3e0b6b2a967f7fefb12459f3722ff86c2db2ecb0b35c187"
+    },
+    "vocab-0054": {
+      "source_sha256": "5eff93658a5e2fec87060b4de055596b7f83aae014e17dbfdcdacedac83e86d3",
+      "main_sha256": "ff357827e08a96e920f150c5bec05c59d22c6c8d09e0f7bd2776176f0de686b9"
+    },
+    "vocab-0055": {
+      "source_sha256": "bfba2d77f93465bbf230fa3ce52a08d3a2668a1ab31027a71cf09dea3e51e06c",
+      "main_sha256": "45dfae1264385d39c90457fa8794662d45e3f87f3cc6e8024a4aa384623a6988"
+    },
+    "vocab-0056": {
+      "source_sha256": "d6f85979c5e918e4cd373278049d562e976d9078e3258791a09949e6573d1bc6",
+      "main_sha256": "7ba0a0eac7cb805e0716a6f5512864fd5603f31f7332416e82ac4f0fe9412d40"
+    },
+    "vocab-0058": {
+      "source_sha256": "c11ff15595ab49bed8175fa91ea9a276a40a5b08995511085c318a3e912e41f4",
+      "main_sha256": "5937f82894fa38966fbbd4129ba3a2ce3667f5002b0523910a789988674a6689"
+    },
+    "vocab-0063": {
+      "source_sha256": "fa332b5d56b84a09bf0f1c4f5d89a79c76fac167bd5542882736ac2d09726d32",
+      "main_sha256": "5e845e45d454cb7c510f8df22f5ed569d9281d2f30ab301ebd2b836c207e9ae2"
+    },
+    "vocab-0744": {
+      "source_sha256": "9654f8ab4ba551d8161bb3daff44e5f4b8330711ae6c648f62de67256c304a31",
+      "main_sha256": "4b442e63b0c46efbb2abcff03563a97e1d91eb88fce7c5c8f9051e77bc081f94"
+    },
+    "vocab-0011": {
+      "source_sha256": "59670ca96b0d938cd29e520120ad09ddd1e54e5e46c84a73d25ee07998648230",
+      "main_sha256": "f6897e8d77ea04513e6f1607a915db452ac93df49a12eb88d92486b823498754"
+    },
+    "vocab-0109": {
+      "source_sha256": "f4bf2b0f1efe176626064fbeec10c43eee967ab5ddfb0968f582e96372dfd46b",
+      "main_sha256": "4011e97958fde5de8130b72daeb755f37797f1d1181342b0c14ce8add2cc5a37"
+    },
+    "vocab-0114": {
+      "source_sha256": "a638324d5de780fe9a5954f096b859f263ea1bbb8e5d3fbd1f830304f6b4009d",
+      "main_sha256": "24f0f221f67e6dacabe17456c5a43240b0e6d12c2c3f82079c1d5e52eb29ee38"
+    },
+    "vocab-0122": {
+      "source_sha256": "ee8fcda20e720141f59faeaff1c053e0ca744fc70f73bfdd3bfe20da0579586f",
+      "main_sha256": "331b78f07dafef8f81ed6c4271549d5d8a49cbbf2e022c9c423a7e2cbdd14384"
+    },
+    "vocab-0182": {
+      "source_sha256": "b221e3272ac0145efb60eb4497e999f2a317cba04de830569ba926379704be0c",
+      "main_sha256": "22a25d5e3f62f89975fedf53e6693c5579d136564c79141dbbc9b085dcd2e13c"
+    },
+    "vocab-0183": {
+      "source_sha256": "6b5f51bfff70cb076e824110a5ef884e3af098cc2201980d2b5d091a8ab8feb6",
+      "main_sha256": "84088337635bc73dbcb1ac410de772e6ba5f432465d5391f62208333336a8576"
+    },
+    "vocab-0186": {
+      "source_sha256": "758bca5ea0a2e232deb296dc549ecb433f349cca51af91890c793907524f18eb",
+      "main_sha256": "aab191ed37309d2c41b74a9bd6459fa9fd9e6194a852dd0169cb59b5285f3ffe"
+    },
+    "vocab-0224": {
+      "source_sha256": "b0c0eab77d8a1d3c5189c1f7030151d41b909921cada96855a9b80f497fe76a7",
+      "main_sha256": "ac73fb91315e99164831c8c4985e264ecc1e3cf94d4f27a56b8d86cce2d48b69"
+    },
+    "vocab-0225": {
+      "source_sha256": "086e964a645402df522659cfefb82983db5c1375fe34d0c73f9a69bb7bb9d3e6",
+      "main_sha256": "d8435b45d287c397e50b959308a1d4ca2755d094d41b29e64a5eb440f31fd4fe"
+    },
+    "vocab-0268": {
+      "source_sha256": "d66512c0d882684ed3833ad3bc9603169b848da92a53fb6e1f4e02695eb8aadf",
+      "main_sha256": "ae391ef271308c13bcbb961fc73ca48b97594c1045ed2141f4e896977658d6c1"
+    },
+    "vocab-0276": {
+      "source_sha256": "2a952023ad8c0bbb3def36506af5864c386b981b7c687a59aacf58c1888fdb79",
+      "main_sha256": "ee6353bffed690e4ab12b42dcb15eba1bd773bef5ccd0e481a6ef2b3b57fd21f"
+    },
+    "vocab-0338": {
+      "source_sha256": "dbbbc063c25acf10cac53faec257053fe14b3fd82bc92f1cbfa1474d8ecfeb84",
+      "main_sha256": "822152fdd5496ac23be06e2c2924eecef5ee19a0fd9ccc439aabfb80cd003d67"
+    },
+    "vocab-0347": {
+      "source_sha256": "f2af98d95983dd802dbe1384b9ce78e4efb996d622ce77a40376891b99068e6b",
+      "main_sha256": "ee76a59f6bae42e713ce4a17a4d4a77a2e1469bde83a2e5f71d7580d26b29624"
+    },
+    "vocab-0349": {
+      "source_sha256": "70c6a8f8a6ff550db1976fd71b264dc2d31286afeb7da344f47764e8c0a7bed2",
+      "main_sha256": "3f12fa30b4186f47c4ae8b4b68848bf64ecb939b672d5eb5417606a5ed06fbd8"
+    },
+    "vocab-0350": {
+      "source_sha256": "768d5b734247e8e14888f43978c39f69934f1dd562e6961a637755b23d9831d7",
+      "main_sha256": "bda390945d0b756630800925e87ae1100fc51eadec1a226efdb39df57e2d62b4"
+    },
+    "vocab-0355": {
+      "source_sha256": "e7ae481abcd05e8de12deec573a94d264ef0bca5565eb547821bed66405aaf37",
+      "main_sha256": "8cbb7698b0325ceeaee4afb218b9ce821645152fbca94ab8f8814eb7d40819a7"
+    },
+    "vocab-0356": {
+      "source_sha256": "1c5eb9b5b6cec5e4e0ed0936e44ac0bceb219823216075ea0b2dae1847af2def",
+      "main_sha256": "855d69c152bd745004a97f40bad6cca6854cc38c8e5fd09dcc50339ad4dc2cb5"
+    },
+    "vocab-0376": {
+      "source_sha256": "a5a885ee2c783ce04ba19d194d8befb42cd185a3bd4befb35e172e6e0779868a",
+      "main_sha256": "ecf3b2b0d29853bc566e6c5521f4cc129107258f22f6bfd5faba574ad954bd36"
+    },
+    "vocab-0402": {
+      "source_sha256": "c61796f2fe52b4ca088a073f04f933460afaf543ab239667652c3eb16dff64d6",
+      "main_sha256": "2084f4331ead9fdea61926677fe3bfd4d8f5a2b12b74130df1427810c6a449f5"
+    },
+    "vocab-0408": {
+      "source_sha256": "dfee6a6754c4f23a0035b7f91075d55bc179c51e407572e95bf2cf88f401ba0d",
+      "main_sha256": "3e06ef25e3719b5c046730e35acbf52375a142897c4dc9f677858e88b15a28e0"
+    },
+    "vocab-0409": {
+      "source_sha256": "1e54ca7bd3872f65d0c7283371ed345736317f06cd39b375fe8c8e9d841cec02",
+      "main_sha256": "268bca806839f69fd11746eb2d0dafffae410d0a512149710ad980c15105efe8"
+    },
+    "vocab-0417": {
+      "source_sha256": "76f8bbab023c4d13c85d06e4419fb43874fc39e77cec7bcf84615269916da7a1",
+      "main_sha256": "6b742271623bc02d4d94d26a5893eac6d58db299c0950b04bf5b05c042ab4ade"
+    },
+    "vocab-0449": {
+      "source_sha256": "ef96bebb19a4811286b0bb77ae31aed75382923e5e52ddb6286c3441b4079e7c",
+      "main_sha256": "539a9eded6f7c07f3a54095db0e1bbe19c0abd1ea7ab3ef15f019499f0b2f6a7"
+    },
+    "vocab-0467": {
+      "source_sha256": "12d4375d03114481c7c10c18e869065728373cd3be71b4109042a0276ddb8251",
+      "main_sha256": "37f9a29c9950b34d438b235bc230a3adcbefb8c281626cc99d4fc71a42102f63"
+    },
+    "vocab-0519": {
+      "source_sha256": "7a453c330a93d29e14df52fa1960488fd280f6fdacbc68ff79be6181ca6a9162",
+      "main_sha256": "e418566b51e36abddc49d6edb1bc0c0ba31b98ae5a9f2395aef127d3ed2ba828"
+    },
+    "vocab-0548": {
+      "source_sha256": "2f72451cb20df3335daa9dedae833c53533b7711965a3a71d73a1ef270a9d2df",
+      "main_sha256": "3555c710fbfb77d9819b941c2f589ff8db236ac91c35ff34d342251c28055400"
+    },
+    "vocab-0568": {
+      "source_sha256": "f0e696e34b5ca775f7747b82c39c2ac0c7333d7ebfd69e029b7c64fbab155f2e",
+      "main_sha256": "2da10ebb18af43d338ad137a907269bc46c6f5806a9127ffbe21b8ea43c87e96"
+    },
+    "vocab-0578": {
+      "source_sha256": "e316c8a35a48be78d92832fe8702ea00cc793a2a2f296527f9e2cd01c022afd6",
+      "main_sha256": "1c0e533531ff13cdb53aa4ddd905b44d451b1be37d32500ca87e9c0316aa609a"
+    },
+    "vocab-0579": {
+      "source_sha256": "88443541e534e9f6ca64c258b88192faf7bba573a614d4ec4d1fe10e6882c28b",
+      "main_sha256": "22710baa6b455dc99430ccb6dde08f89074dcb54d77297ac3ffb194db2eacb25"
+    },
+    "vocab-0581": {
+      "source_sha256": "b8bc27f05b6c55e60fed6e29135a55b3279e81ee5602355ccb1548879f180d5a",
+      "main_sha256": "9b5583c6876ba96f015fc5d0d151b72f96cd580305c4cffed2b34e40e916177e"
+    },
+    "vocab-0583": {
+      "source_sha256": "114d49e59d92bd028c416e6722ec443eb23afbee68a9cf6620447c5344f18b79",
+      "main_sha256": "31b5a0a54ec4b1c543985b499fa2e71395f6508b5e919944dee9c6c93daf2ee3"
+    },
+    "vocab-0585": {
+      "source_sha256": "24f1b2e856ac2ff9794bf9ef177dbdca07b84767c73e5a0584c9ca2a18f2a810",
+      "main_sha256": "0808e0fedd977c3c0332cef1f8f728707989a4509bdb97a17d4f62ead0a05454"
+    },
+    "vocab-0586": {
+      "source_sha256": "6de0318b878f670da4005b500a44a365300ca8e0a01f77aac93033d952718eb1",
+      "main_sha256": "fecb404b62cfcde15c07fa43e5f604595f7349d77f3b9f58d9e765aee6889469"
+    },
+    "vocab-0587": {
+      "source_sha256": "c63f0d5697392029f0ba8011fefd2ebf6eb1cd455c1c0b72178b8ccadbd75347",
+      "main_sha256": "0f070d95d8ce3835626efb39dfdfa394939fec99ef7334ed8acf8cb4f8c54107"
+    },
+    "vocab-0588": {
+      "source_sha256": "f845ad63be6dd7869c0090f7e5dd538298c790ac7cb46e6c76d6561b57e8c4ac",
+      "main_sha256": "c018fe61b518a69e927c734f7ecb9b4fae4f6c12eeec8a458ae6960bbfeee62a"
+    },
+    "vocab-0589": {
+      "source_sha256": "35a4b88872488fe181bd1e1d203040b70bac345105777d55987f21f02846248f",
+      "main_sha256": "83c5b29c27254fa03ca22505c2733eb18967343ac0434d38be2723181783e1b9"
+    },
+    "vocab-0590": {
+      "source_sha256": "67543e0b6e4f4bf1ea1adb37fbd5925b568aa4042af4e8eacb03fc7f0e97feec",
+      "main_sha256": "07d69053a87f2fb5ecc5b0cba2d84d33f34acd6037fd5a8b2984e8662fdc0bf7"
+    },
+    "vocab-0591": {
+      "source_sha256": "94d623bdfe60affa51de17bc7fe59a97ddcd74d845aa9632ebb0729944a25e5a",
+      "main_sha256": "054f440e04e119d4508e2b8023ca9365865a69ea699d3b40c0412dea41ce99df"
+    },
+    "vocab-0609": {
+      "source_sha256": "b40697078d836660431933357eef804b903bccdaedf96a9ff99a3f0fed5ae136",
+      "main_sha256": "77a49958f1f6339891c098980eaa72e4747b8efcb7678a91574c1dd8c23875d5"
+    },
+    "vocab-0610": {
+      "source_sha256": "ff5ff19d3367c4e3591f1344f9c726454f39733dfcc0f1b41a81ba11722a32ff",
+      "main_sha256": "aa32f0db41a5cd282ddeb9bb0155b77ae1f934a7378463d3de3d5706e8d85793"
+    },
+    "vocab-0614": {
+      "source_sha256": "503f7a007ff428e5eedc962d8bb0da7833eb1661491f3157e54a7d4b7887c4c1",
+      "main_sha256": "c88d3840c6c843d65b24ea151804578967048de2c32f3600522cf4b7ca7d6a66"
+    },
+    "vocab-0617": {
+      "source_sha256": "feea35de2dad5b0516260a62d872938aac80e179550ffc10671801fb1f218983",
+      "main_sha256": "6cd4e282f93f84d11c47aed333e3c7b5b068598a20a5efbda749ed24db633a93"
+    },
+    "vocab-0643": {
+      "source_sha256": "5c3734c8593d53bfa769dd107d8ba44d348c79dd30bd4637d6a0d0cf3cce1683",
+      "main_sha256": "8aefb1d8f7e4e8ae99adc59fc68974a8473af46edee4348b60eb89048163fe42"
+    },
+    "vocab-0656": {
+      "source_sha256": "6012bfbb3d08258baba40f2c1db25bae0fb9e1935e7bb2a4147bc5d5b48dcb69",
+      "main_sha256": "c4da3b1acf6e7e92ababf21fa4087a67a29ab581d735ee954229f7b43a1ffc37"
+    },
+    "vocab-0697": {
+      "source_sha256": "9e3eb5c5ad09634da58ae5115d9a380137ee0f8686418f7052710f9d73b42aa5",
+      "main_sha256": "1f16ece936d1d324d90b94e76dbe360e6adce7026aa85118832318a516dd78d5"
+    },
+    "vocab-0705": {
+      "source_sha256": "f9e8e9102023eed3f8c53ab1fac5910b4e8bec66ad8fe33cba5f0ddb5b27a9c9",
+      "main_sha256": "d14a20e0f511547de51d9acddbf376dc554fddcc53f48b36770201a28dacd6f0"
+    }
+  },
+  "checked_at": "2026-12-03T10:59:33.994715+00:00",
+  "review_status": "Ready for human review; no automatic approvals",
+  "publication_commit": "ee5f704",
+  "published_catalog_sha256": "2a81ee77444501dd5ebcc326594390d6c114b1f175bc15c3dafb46695595f1a2",
+  "production_verified_at": "2026-12-03T11:04:14.868429+00:00",
+  "production_audit": {
+    "updated": 61,
+    "unchanged": 609,
+    "approved_preserved": 608,
+    "old_history_retained": 1164,
+    "other_collection_files_unchanged": 2177,
+    "backup": "/opt/content/backups/photographic-round2-20261203T105820Z",
+    "https": "dashboard and health 200; private catalog and preview 401"
+  }
+}

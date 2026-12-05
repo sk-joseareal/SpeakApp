@@ -1,0 +1,70 @@
+{
+  "approved": 670,
+  "revision": "9e860f5d9fb7",
+  "pages": [
+    {
+      "path": "/recursos/vocabulario",
+      "status": 200,
+      "photo_images": 37,
+      "required_id": null,
+      "age": "0",
+      "cache": "MISS"
+    },
+    {
+      "path": "/en/resources/vocabulary",
+      "status": 200,
+      "photo_images": 37,
+      "required_id": null,
+      "age": "0",
+      "cache": "MISS"
+    },
+    {
+      "path": "/recursos/vocabulario/sports",
+      "status": 200,
+      "photo_images": 35,
+      "required_id": 348,
+      "age": "0",
+      "cache": "MISS"
+    },
+    {
+      "path": "/en/resources/vocabulary/sports",
+      "status": 200,
+      "photo_images": 35,
+      "required_id": 348,
+      "age": "0",
+      "cache": "MISS"
+    },
+    {
+      "path": "/recursos/vocabulario/health-&-illness",
+      "status": 200,
+      "photo_images": 44,
+      "required_id": 590,
+      "age": "0",
+      "cache": "MISS"
+    },
+    {
+      "path": "/en/resources/vocabulary/parts-of-the-body",
+      "status": 200,
+      "photo_images": 35,
+      "required_id": 57,
+      "age": "0",
+      "cache": "MISS"
+    },
+    {
+      "path": "/recursos/vocabulario/materials",
+      "status": 200,
+      "photo_images": 10,
+      "required_id": 123,
+      "age": "0",
+      "cache": "MISS"
+    },
+    {
+      "path": "/recursos/vocabulario/colors",
+      "status": 200,
+      "photo_images": 0,
+      "required_id": null,
+      "age": "0",
+      "cache": "MISS"
+    }
+  ]
+}

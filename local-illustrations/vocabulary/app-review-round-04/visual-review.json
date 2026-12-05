@@ -1,0 +1,47 @@
+{
+  "ready_for_review": true,
+  "checked_images": {
+    "vocab-0423": {
+      "source_sha256": "179cb8bd053fefb4a6e4e2895da5b9d7306d85cf51b39e0664759487b2714afa",
+      "main_sha256": "098f18149c5669aafa0c9f867ad98cac0eec51cfbeffa27713e877589f3f5ff6",
+      "reviewed_on": [
+        "white",
+        "navy"
+      ],
+      "status": "ready-for-human-review"
+    },
+    "vocab-0431": {
+      "source_sha256": "cd84d0abcae8c885f07ed2013b35bc23358ecf1e2e3449312bd8db10659662c6",
+      "main_sha256": "76b3619261003a8a46d82340c2192d86419a9aeea8bd9890835ce3f0adb96a02",
+      "reviewed_on": [
+        "white",
+        "navy"
+      ],
+      "status": "ready-for-human-review"
+    },
+    "vocab-0685": {
+      "source_sha256": "5e0681353ce6577d86d5efd9011ad4d6d4644f7a9d3be8c4b5f8f83cc36e483b",
+      "main_sha256": "cd9f4d15468a25a29c8f4802175ecade24f552df7a7b99e75da13a5ae1a9eeea",
+      "reviewed_on": [
+        "white",
+        "navy"
+      ],
+      "status": "ready-for-human-review"
+    },
+    "vocab-0717": {
+      "source_sha256": "bfeac32848c573ee7b30e52f301a56c86215fed1475c4e32cac58a0eca1053f6",
+      "main_sha256": "fa2dd2fc7b360ca3112395d08f11131049b3d6790ef6d82829d679623b0ded70",
+      "reviewed_on": [
+        "white",
+        "navy"
+      ],
+      "status": "ready-for-human-review"
+    }
+  },
+  "notes": {
+    "vocab-0423": "Cuarto de baño con bañera, lavabo e inodoro separados; paredes y sanitarios blancos opacos.",
+    "vocab-0431": "Suelo de madera dentro de una estancia vacía, con juntas alargadas y una flecha que señala la superficie.",
+    "vocab-0685": "Piel del higo en marrón rojizo; interior, semillas, sombras y transparencia conservados.",
+    "vocab-0717": "Parte superior rojiza; hojas verdes, raíz blanca, sombras y transparencia conservadas."
+  }
+}

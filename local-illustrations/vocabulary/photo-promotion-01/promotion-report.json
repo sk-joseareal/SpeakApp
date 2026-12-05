@@ -1,0 +1,104 @@
+{
+  "git_commit": "c9c4d14da73546268ec1fab67472ec11277cccc5",
+  "s3_approved_images": 670,
+  "s3_objects_verified": 670,
+  "tests_passed": 84,
+  "main_deployment": {
+    "host": "v4-00",
+    "phase": "complete",
+    "evidence": "/home/ubuntu/.local/state/service-deploy/webV4/20261204T100751Z-fa3cd8f0"
+  },
+  "auxiliary_deployment": {
+    "host": "adm.00",
+    "phase": "complete",
+    "evidence": "/home/ubuntu/.local/state/service-deploy/webV4/20261204T100532Z-45323ad5"
+  },
+  "source_catalog_sha256": "2a81ee77444501dd5ebcc326594390d6c114b1f175bc15c3dafb46695595f1a2",
+  "revision": "9e860f5d9fb7",
+  "hosts": [
+    {
+      "host": "adm.00",
+      "head": "c9c4d14da73546268ec1fab67472ec11277cccc5",
+      "dirty": "",
+      "photos": 670
+    },
+    {
+      "host": "v4-00",
+      "head": "c9c4d14da73546268ec1fab67472ec11277cccc5",
+      "dirty": "",
+      "photos": 670
+    }
+  ],
+  "public_web": {
+    "approved": 670,
+    "revision": "9e860f5d9fb7",
+    "pages": [
+      {
+        "path": "/recursos/vocabulario",
+        "status": 200,
+        "photo_images": 37,
+        "required_id": null,
+        "age": "0",
+        "cache": "MISS"
+      },
+      {
+        "path": "/en/resources/vocabulary",
+        "status": 200,
+        "photo_images": 37,
+        "required_id": null,
+        "age": "0",
+        "cache": "MISS"
+      },
+      {
+        "path": "/recursos/vocabulario/sports",
+        "status": 200,
+        "photo_images": 35,
+        "required_id": 348,
+        "age": "0",
+        "cache": "MISS"
+      },
+      {
+        "path": "/en/resources/vocabulary/sports",
+        "status": 200,
+        "photo_images": 35,
+        "required_id": 348,
+        "age": "0",
+        "cache": "MISS"
+      },
+      {
+        "path": "/recursos/vocabulario/health-&-illness",
+        "status": 200,
+        "photo_images": 44,
+        "required_id": 590,
+        "age": "0",
+        "cache": "MISS"
+      },
+      {
+        "path": "/en/resources/vocabulary/parts-of-the-body",
+        "status": 200,
+        "photo_images": 35,
+        "required_id": 57,
+        "age": "0",
+        "cache": "MISS"
+      },
+      {
+        "path": "/recursos/vocabulario/materials",
+        "status": 200,
+        "photo_images": 10,
+        "required_id": 123,
+        "age": "0",
+        "cache": "MISS"
+      },
+      {
+        "path": "/recursos/vocabulario/colors",
+        "status": 200,
+        "photo_images": 0,
+        "required_id": null,
+        "age": "0",
+        "cache": "MISS"
+      }
+    ]
+  },
+  "boxing_browser_verified": true,
+  "complete": true
+}

@@ -1,0 +1,104 @@
+{
+  "validation": {
+    "approved_images_installed": 666,
+    "latest_ten_present": true,
+    "pending_preserved": [
+      423,
+      431,
+      685,
+      717
+    ],
+    "colors_preserved": 20,
+    "only_image_urls_changed": true,
+    "exact_approved_bytes": true,
+    "total_bytes": 54779554
+  },
+  "production-audit": {
+    "approved_images": 666,
+    "unrelated_www_files_unchanged": 6357,
+    "vocabulary_content_preserved": true,
+    "existing_server_changes_preserved": true,
+    "live_target": "/opt/speakapp/www",
+    "commit": "ba641d7c9bcd1f539e930422ea3f4395bc53523b",
+    "backup": "/opt/speakapp/var/vocabulary-images-backup-20261203T191534Z"
+  },
+  "https-validation": {
+    "vocabulary_json_exact_match": true,
+    "approved_images_referenced": 666,
+    "images_checked": [
+      {
+        "id": 57,
+        "status": 200,
+        "approved_bytes_match": true
+      },
+      {
+        "id": 152,
+        "status": 200,
+        "approved_bytes_match": true
+      },
+      {
+        "id": 186,
+        "status": 200,
+        "approved_bytes_match": true
+      },
+      {
+        "id": 192,
+        "status": 200,
+        "approved_bytes_match": true
+      },
+      {
+        "id": 315,
+        "status": 200,
+        "approved_bytes_match": true
+      },
+      {
+        "id": 429,
+        "status": 200,
+        "approved_bytes_match": true
+      },
+      {
+        "id": 430,
+        "status": 200,
+        "approved_bytes_match": true
+      },
+      {
+        "id": 580,
+        "status": 200,
+        "approved_bytes_match": true
+      },
+      {
+        "id": 614,
+        "status": 200,
+        "approved_bytes_match": true
+      },
+      {
+        "id": 644,
+        "status": 200,
+        "approved_bytes_match": true
+      },
+      {
+        "id": 722,
+        "status": 200,
+        "approved_bytes_match": true
+      },
+      {
+        "id": 40,
+        "status": 200,
+        "approved_bytes_match": true
+      },
+      {
+        "id": 1,
+        "status": 200,
+        "approved_bytes_match": true
+      },
+      {
+        "id": 744,
+        "status": 200,
+        "approved_bytes_match": true
+      }
+    ]
+  },
+  "commit": "ba641d7c9bcd1f539e930422ea3f4395bc53523b",
+  "web_deployed": true,
+  "native_distribution": "Included in www for next native build; no store release performed"
+}

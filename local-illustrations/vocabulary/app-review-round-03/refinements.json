@@ -1,0 +1,28 @@
+{
+  "vocab-0057": {
+    "references": [
+      "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp"
+    ],
+    "prompt": "A small educational toy-like rounded 3D bust of a young adult with naturally proportioned head, neck, bare shoulders and upper chest. Both shoulders clearly visible and anatomically connected. The bust ends in a smooth rounded base just below the chest; short upper arms end smoothly at the same height as the chest. No hands, no forearms. No clothing covering the shoulders, no ring, no jewelry, no wound. Warm peach skin and brown hair. Match the polished rounded 3D cartoon rendering style of image 1 only, smooth gradients and gentle studio lighting. Centered entire bust, all edges visible with large pure white margin on every side, nothing cropped. No text, logo or symbols."
+  },
+  "vocab-0192": {
+    "references": [],
+    "prompt": "A delicious rack of barbecued pork ribs. Caramelized reddish brown meat with roasted texture and grill marks, a row of six short white rib bone tips along the front edge. The ribs are connected together by the meat, lying flat on a small white plate. Three quarter overhead view. Polished stylized 3D illustration for a vocabulary app, rounded shapes, warm natural colors, soft studio lighting, plain white background, centered with generous margin. No text."
+  },
+  "vocab-0429": {
+    "references": [
+      "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp"
+    ]
+  },
+  "vocab-0430": {
+    "references": [
+      "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp"
+    ]
+  },
+  "vocab-0644": {
+    "references": [
+      "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp",
+      "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-photos/media/vocab-0644-original.webp"
+    ]
+  }
+}

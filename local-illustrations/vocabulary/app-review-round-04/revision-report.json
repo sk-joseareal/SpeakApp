@@ -1,0 +1,83 @@
+{
+  "updated": 4,
+  "approved_preserved": 666,
+  "unchanged_rows": 666,
+  "old_referenced_media_preserved": 2105,
+  "offline_files_checked": 772,
+  "catalog_sha256": "73f2e25842179d95df1e1a97b6475e595c146bb2b16fb8e400dcb0caa8eb3d7c",
+  "mode": "local MLX / MFLUX; no remote image generation",
+  "generation_manifest": "generation-plan.json; refinements.json; outputs/*.run.json",
+  "ready_for_human_review": true,
+  "prompts": [
+    "generation-plan.json",
+    "refinements.json",
+    "outputs/*.run.json"
+  ],
+  "assets": {
+    "vocab-0423": "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/vocabulary/app-review-round-04/outputs/prepared/vocab-0423-main.webp",
+    "vocab-0431": "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/vocabulary/app-review-round-04/outputs/prepared/vocab-0431-main.webp",
+    "vocab-0685": "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/vocabulary/app-review-round-04/outputs/prepared/vocab-0685-main.webp",
+    "vocab-0717": "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/vocabulary/app-review-round-04/outputs/prepared/vocab-0717-main.webp"
+  },
+  "local_color_recipe": "colors.py",
+  "generation_mode": "local MLX / MFLUX; no remote image generation",
+  "tests": "3 image-review tests passed",
+  "local_dashboard": {
+    "corrected": 4,
+    "approved": 666,
+    "pending": 4,
+    "all_current_and_previous_media": 200
+  },
+  "offline_reviewer": {
+    "visible_corrected": 4,
+    "previous_images": 4
+  },
+  "git_commit": "a7700ee8ca632dcff19b3ee17f42f77e1dc794d0",
+  "published_assets": {
+    "vocab-0423": "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0423-r4-main.webp",
+    "vocab-0431": "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0431-r4-main.webp",
+    "vocab-0685": "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0685-r4-main.webp",
+    "vocab-0717": "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0717-r4-main.webp"
+  },
+  "final_prompts": {
+    "vocab-0423": "Polished rounded 3D cartoon educational vocabulary illustration for the existing app. Image 1 is ONLY the approved rendering-style reference; do not copy the apple. Smooth soft toy-like volume, natural material colors, gentle studio light and smooth gradients. Subject: A small clearly recognizable BATHROOM shown as a tidy open-front isometric room. A flat light beige tiled floor and two short cream walls define the room. Three SEPARATE normal bathroom fixtures: a small white bathtub along the back wall, a freestanding white pedestal washbasin against the side wall with a simple mirror above it, and one white toilet on the floor. Every fixture stands independently in its own space. The washbasin is NOT in the bathtub; there are no merged fixtures. Realistic spatial arrangement and plumbing shapes, simplified into soft rounded 3D cartoon forms. No people. Entire subject visible with generous white margin on every side, centered square composition on pure white background. Keep white ceramic fixtures and white walls opaque. No text, logo or watermark.",
+    "vocab-0431": "Edit this rounded 3D cartoon miniature room into a clear illustration of FLOOR. Preserve the entire open-front isometric room silhouette, the two short ivory walls, the white background and generous margins around the whole miniature. Remove ALL bathroom fixtures: no bathtub, no sink, no toilet, no mirror, no plumbing. The room must be completely empty. Replace the floor with a flat flush honey-colored oak parquet floor with long narrow staggered wooden planks and subtle natural wood grain. The main subject is the wide clear floor area, not objects. One small orange downward arrow on the floor points at a wooden plank. Polished rounded 3D volume, gentle studio light and smooth gradients, same rendering style as the reference. All room edges completely visible surrounded by pure white background. No text, logo or watermark.",
+    "vocab-0685": "Purple skin becomes reddish brown; interior, seeds, shading and alpha retained",
+    "vocab-0717": "Purple top becomes reddish; white root, green leaves, shading and alpha retained"
+  },
+  "production": {
+    "updated": 4,
+    "unchanged_rows": 666,
+    "approved_preserved": 666,
+    "old_media_unchanged": 2323,
+    "other_collection_files_unchanged": 2361,
+    "old_history_retained": 3438,
+    "active": [
+      {
+        "status": "aprobar",
+        "total": 666
+      }
+    ],
+    "backup": "/opt/content/backups/app-illustrations-round4-20261204T102208Z",
+    "catalog_sha256": "73f2e25842179d95df1e1a97b6475e595c146bb2b16fb8e400dcb0caa8eb3d7c"
+  },
+  "https": [
+    {
+      "path": "/?tab=image-review&collection=vocabulary-samples",
+      "status": 200
+    },
+    {
+      "path": "/content/health",
+      "status": 200
+    },
+    {
+      "path": "/content/admin/image-review/collections/vocabulary-samples/catalog",
+      "status": 401
+    },
+    {
+      "path": "/content/admin/image-review/collections/vocabulary-samples/package",
+      "status": 401
+    }
+  ],
+  "deployed": true
+}

@@ -1,0 +1,78 @@
+{
+  "mode": "natural-colors-by-subject",
+  "updated": [
+    "vocab-0152",
+    "vocab-0158",
+    "vocab-0186",
+    "vocab-0195",
+    "vocab-0200",
+    "vocab-0201",
+    "vocab-0250",
+    "vocab-0258",
+    "vocab-0669",
+    "vocab-0676",
+    "vocab-0675",
+    "vocab-0692",
+    "vocab-0001",
+    "vocab-0002",
+    "vocab-0003",
+    "vocab-0004",
+    "vocab-0005",
+    "vocab-0006",
+    "vocab-0008",
+    "vocab-0026",
+    "vocab-0077",
+    "vocab-0078",
+    "vocab-0079",
+    "vocab-0082",
+    "vocab-0085",
+    "vocab-0088",
+    "vocab-0108",
+    "vocab-0109",
+    "vocab-0038",
+    "vocab-0039",
+    "vocab-0041",
+    "vocab-0745",
+    "vocab-0420",
+    "vocab-0421",
+    "vocab-0422",
+    "vocab-0424",
+    "vocab-0425",
+    "vocab-0426",
+    "vocab-0427",
+    "vocab-0428",
+    "vocab-0429",
+    "vocab-0430",
+    "vocab-0432",
+    "vocab-0433",
+    "vocab-0434",
+    "vocab-0435",
+    "vocab-0436",
+    "vocab-0437",
+    "vocab-0438",
+    "vocab-0439",
+    "vocab-0440",
+    "vocab-0466",
+    "vocab-0315",
+    "vocab-0131"
+  ],
+  "unchanged": [
+    {
+      "key": "vocab-0685",
+      "reason": "La piel morada del higo es natural; no convertirla indiscriminadamente."
+    },
+    {
+      "key": "vocab-0717",
+      "reason": "El cuello morado del nabo es natural; no convertirlo indiscriminadamente."
+    },
+    {
+      "key": "vocab-0423",
+      "reason": "Reflejos azules suaves propios del espejo; no hay superficie azul oscura incorrecta."
+    },
+    {
+      "key": "vocab-0431",
+      "reason": "Suelo de baldosas ya en tonos rojizos; no requiere cambio cromático."
+    }
+  ],
+  "pending_count": 58
+}

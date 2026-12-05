@@ -1,0 +1,46 @@
+{
+  "count": 2,
+  "style_reference": "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp",
+  "entries": [
+    {
+      "id": 423,
+      "key": "vocab-0423",
+      "name": "bathroom",
+      "topic_id": 22,
+      "production_gate": "visual-review",
+      "editorial_note": "",
+      "kind": "regenerated",
+      "review_request": {
+        "word": "vocab-0423",
+        "image_sha256": "9c8d3b8df045e62e251384a127988fc0f33a6fff7fc940e2155a292f32fc29fe",
+        "status": "texto",
+        "comment": "Eso no es un cuarto de baño, es una bañera con un lavabo incrustado en el interior",
+        "revision": 12,
+        "updated_at": "2026-12-04T10:19:11.850Z"
+      },
+      "guide": "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp",
+      "subject": "A small clearly recognizable BATHROOM shown as a tidy open-front isometric room. A flat light beige tiled floor and two short cream walls define the room. Three SEPARATE normal bathroom fixtures: a small white bathtub along the back wall, a freestanding white pedestal washbasin against the side wall with a simple mirror above it, and one white toilet on the floor. Every fixture stands independently in its own space. The washbasin is NOT in the bathtub; there are no merged fixtures. Realistic spatial arrangement and plumbing shapes, simplified into soft rounded 3D cartoon forms. No people.",
+      "prompt": "Polished rounded 3D cartoon educational vocabulary illustration for the existing app. Image 1 is ONLY the approved rendering-style reference; do not copy the apple. Smooth soft toy-like volume, natural material colors, gentle studio light and smooth gradients. Subject: A small clearly recognizable BATHROOM shown as a tidy open-front isometric room. A flat light beige tiled floor and two short cream walls define the room. Three SEPARATE normal bathroom fixtures: a small white bathtub along the back wall, a freestanding white pedestal washbasin against the side wall with a simple mirror above it, and one white toilet on the floor. Every fixture stands independently in its own space. The washbasin is NOT in the bathtub; there are no merged fixtures. Realistic spatial arrangement and plumbing shapes, simplified into soft rounded 3D cartoon forms. No people. Entire subject visible with generous white margin on every side, centered square composition on pure white background. Keep white ceramic fixtures and white walls opaque. No text, logo or watermark."
+    },
+    {
+      "id": 431,
+      "key": "vocab-0431",
+      "name": "floor",
+      "topic_id": 22,
+      "production_gate": "review-with-text",
+      "editorial_note": "",
+      "kind": "regenerated",
+      "review_request": {
+        "word": "vocab-0431",
+        "image_sha256": "361ace152b599584c500a167bf804ecc3cc9b3c4230e954003b1de169cc5a2b9",
+        "status": "texto",
+        "comment": "Eso no parece un suelo, parece una tableta de chocolate.",
+        "revision": 3,
+        "updated_at": "2026-12-04T10:19:37.313Z"
+      },
+      "guide": "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp",
+      "subject": "An empty simple corner of a normal room, focusing on the wide flat wooden FLOOR. Warm light honey oak planks with subtle natural wood grain and long narrow staggered joints, smooth flush surface with no raised blocks. Two plain ivory walls and slim white skirting boards meet behind the floor to establish the floor as part of a room. Most of the image is the wide floor surface receding in perspective. A small red-orange arrow points downward at one floor plank. No furniture, no chocolate, no food, no thick square tiles, no floating blocks.",
+      "prompt": "Polished rounded 3D cartoon educational vocabulary illustration for the existing app. Image 1 is ONLY the approved rendering-style reference; do not copy the apple. Smooth soft toy-like volume, natural material colors, gentle studio light and smooth gradients. Subject: An empty simple corner of a normal room, focusing on the wide flat wooden FLOOR. Warm light honey oak planks with subtle natural wood grain and long narrow staggered joints, smooth flush surface with no raised blocks. Two plain ivory walls and slim white skirting boards meet behind the floor to establish the floor as part of a room. Most of the image is the wide floor surface receding in perspective. A small red-orange arrow points downward at one floor plank. No furniture, no chocolate, no food, no thick square tiles, no floating blocks. Entire subject visible with generous white margin on every side, centered square composition on pure white background. Keep white ceramic fixtures and white walls opaque. No text, logo or watermark."
+    }
+  ]
+}

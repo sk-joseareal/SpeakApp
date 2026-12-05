@@ -1,0 +1,13 @@
+{
+  "vocab-0423": {
+    "references": [
+      "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp"
+    ]
+  },
+  "vocab-0431": {
+    "references": [
+      "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/vocabulary/app-review-round-04/outputs/vocab-0423.png"
+    ],
+    "prompt": "Edit this rounded 3D cartoon miniature room into a clear illustration of FLOOR. Preserve the entire open-front isometric room silhouette, the two short ivory walls, the white background and generous margins around the whole miniature. Remove ALL bathroom fixtures: no bathtub, no sink, no toilet, no mirror, no plumbing. The room must be completely empty. Replace the floor with a flat flush honey-colored oak parquet floor with long narrow staggered wooden planks and subtle natural wood grain. The main subject is the wide clear floor area, not objects. One small orange downward arrow on the floor points at a wooden plank. Polished rounded 3D volume, gentle studio light and smooth gradients, same rendering style as the reference. All room edges completely visible surrounded by pure white background. No text, logo or watermark."
+  }
+}

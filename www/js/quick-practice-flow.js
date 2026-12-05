@@ -24,12 +24,13 @@ export class QuickPracticeFlow {
     this.home = home;
     this.route = route;
     this.locale = locale;
-    this.phase = localStorage.getItem(INTRO_HIDDEN_KEY) === '1' ? 'game' : 'intro';
+    this.phase = 'intro';
     this.moduleIndex = 0;
     this.sessionIndex = 0;
     this.order = [];
     this.round = 0;
     this.firstTry = 0;
+    this.moduleJustCompleted = false;
     this.attempt = 0;
     this.replays = 0;
     this.wrong = new Set();
@@ -40,7 +41,11 @@ export class QuickPracticeFlow {
     this.audioToken = 0;
     this.reviewPaused = false;
     this.pickResumePoint();
-    trackAnalyticsEvent('quick_session_start_shown', { session_id: this.session?.id || '' });
+    if (localStorage.getItem(INTRO_HIDDEN_KEY) === '1') {
+      this.startSession('intro-skipped');
+    } else {
+      trackAnalyticsEvent('quick_session_start_shown', { session_id: this.session?.id || '' });
+    }
   }
 
   get isSpanish() { return this.locale === 'es'; }
@@ -52,6 +57,11 @@ export class QuickPracticeFlow {
   copy(es, en) { return this.isSpanish ? es : en; }
   localized(item, field) { return getLocalizedContentField(item, field, this.locale) || ''; }
   progress(session = this.session) { return this.home.quickPracticeProgress[`${this.route.id}:${session?.id}`]; }
+  isPerfect(session) {
+    const total = Math.min(4, session?.speak?.spelling?.words?.length || 0);
+    const result = this.progress(session);
+    return total > 0 && Boolean(result?.completed) && Number(result.firstTry) >= total;
+  }
   soundLabel(session = this.session) {
     const focus = String(session?.speak?.focus || '').trim().toUpperCase();
     const anchor = String(session?.speak?.sound?.expected || '').trim().toUpperCase();
@@ -59,16 +69,42 @@ export class QuickPracticeFlow {
   }
 
   pickResumePoint() {
-    for (let moduleIndex = 0; moduleIndex < this.modules.length; moduleIndex += 1) {
-      const sessions = this.modules[moduleIndex]?.sessions || [];
-      for (let sessionIndex = 0; sessionIndex < sessions.length; sessionIndex += 1) {
-        if (!this.progress(sessions[sessionIndex])?.completed) {
-          this.moduleIndex = moduleIndex;
-          this.sessionIndex = sessionIndex;
-          return;
-        }
-      }
-    }
+    const sessionsFor = (module) => Array.isArray(module?.sessions) ? module.sessions : [];
+    const firstIncompleteModule = this.modules.findIndex((module) => {
+      const sessions = sessionsFor(module);
+      return sessions.length > 0 && sessions.some((session) => !this.isPerfect(session));
+    });
+    const moduleIndex = firstIncompleteModule >= 0 ? firstIncompleteModule : 0;
+    const sessions = sessionsFor(this.modules[moduleIndex]);
+    const firstIncompleteSession = sessions.findIndex((session) => !this.isPerfect(session));
+    this.moduleIndex = moduleIndex;
+    this.sessionIndex = firstIncompleteSession >= 0 ? firstIncompleteSession : 0;
+  }
+
+  nextIncompleteSessionIndex() {
+    const candidates = [
+      ...this.sessions.map((_, index) => index).filter((index) => index > this.sessionIndex),
+      ...this.sessions.map((_, index) => index).filter((index) => index < this.sessionIndex)
+    ];
+    return candidates.find((index) => !this.isPerfect(this.sessions[index])) ?? -1;
+  }
+
+  nextIncompleteModuleIndex() {
+    const candidates = [
+      ...this.modules.map((_, index) => index).filter((index) => index > this.moduleIndex),
+      ...this.modules.map((_, index) => index).filter((index) => index < this.moduleIndex)
+    ];
+    return candidates.find((index) =>
+      (this.modules[index]?.sessions || []).some((session) => !this.isPerfect(session))
+    ) ?? -1;
+  }
+
+  getReviewDestination() {
+    const sessionIndex = this.nextIncompleteSessionIndex();
+    if (sessionIndex >= 0) return { type: 'session', sessionIndex };
+    if (this.moduleJustCompleted) return { type: 'result' };
+    const moduleIndex = this.nextIncompleteModuleIndex();
+    return moduleIndex >= 0 ? { type: 'module', moduleIndex } : { type: 'routes' };
   }
 
   stopAudio() {
@@ -107,7 +143,14 @@ export class QuickPracticeFlow {
   startSession(from = 'start') {
     this.clearTimer();
     this.stopAudio();
+    if (!this.session || !this.words.length) {
+      this.phase = 'intro';
+      this.render();
+      console.warn('[quick-practice] no valid target words for session', this.session?.id || 'missing-session');
+      return;
+    }
     this.order = shuffle(this.words.length);
+    this.moduleJustCompleted = false;
     this.round = 0;
     this.firstTry = 0;
     this.attempt = 0;
@@ -122,7 +165,14 @@ export class QuickPracticeFlow {
 
   playRound() {
     if (this.phase !== 'game') return;
-    const word = this.words[this.order[this.round]];
+    const wordIndex = this.order[this.round];
+    const word = Number.isInteger(wordIndex) ? this.words[wordIndex] : '';
+    if (!word) {
+      this.phase = 'intro';
+      this.render();
+      console.error('[quick-practice] missing target word', { sessionId: this.session?.id, round: this.round, order: this.order });
+      return;
+    }
     this.playWord(word, () => this.render(), true);
   }
 
@@ -162,9 +212,12 @@ export class QuickPracticeFlow {
       this.timer = setTimeout(() => this.playRound(), 280);
       return;
     }
+    const moduleWasComplete = this.sessions.length > 0 && this.sessions.every((session) => this.isPerfect(session));
     this.home.quickPracticeProgress[`${this.route.id}:${this.session.id}`] = {
       completed: true, firstTry: this.firstTry, lastPlayedAt: Date.now()
     };
+    this.moduleJustCompleted = !moduleWasComplete && this.sessions.length > 0 &&
+      this.sessions.every((session) => this.isPerfect(session));
     try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(this.home.quickPracticeProgress)); } catch (_) {}
     this.home.syncQuickPracticeProgressToBackend();
     trackAnalyticsEvent('quick_session_completed', { session_id: this.session.id, first_try: this.firstTry });
@@ -178,29 +231,64 @@ export class QuickPracticeFlow {
   nextSound() {
     this.clearTimer();
     this.stopAudio();
-    if (this.sessionIndex + 1 < this.sessions.length) {
-      this.sessionIndex += 1;
+    const destination = this.getReviewDestination();
+    if (destination.type === 'session') {
+      this.sessionIndex = destination.sessionIndex;
       this.startSession('auto');
       return;
     }
-    this.phase = 'summary';
-    const total = this.sessions.reduce((sum, item) => sum + (Number(this.progress(item)?.firstTry) || 0), 0);
-    trackAnalyticsEvent('quick_module_completed', { module_id: this.module.id, first_try_total: total });
-    this.render();
+    if (destination.type === 'result') {
+      this.phase = 'summary';
+      const total = this.sessions.reduce((sum, item) => sum + (Number(this.progress(item)?.firstTry) || 0), 0);
+      trackAnalyticsEvent('quick_module_completed', { module_id: this.module.id, first_try_total: total });
+      this.render();
+      return;
+    }
+    if (destination.type === 'module') {
+      this.moduleIndex = destination.moduleIndex;
+      const sessions = this.modules[this.moduleIndex]?.sessions || [];
+      const firstIncomplete = sessions.findIndex((session) => !this.isPerfect(session));
+      this.sessionIndex = firstIncomplete >= 0 ? firstIncomplete : 0;
+      this.startSession('auto');
+      return;
+    }
+    this.exit();
   }
 
   nextModule(repeat = false) {
     this.clearTimer();
     this.stopAudio();
     if (repeat) this.sessionIndex = 0;
-    else if (this.moduleIndex + 1 < this.modules.length) {
-      this.moduleIndex += 1;
-      this.sessionIndex = 0;
-    } else {
-      this.exit();
-      return;
+    else {
+      const nextIncomplete = this.nextIncompleteModuleIndex();
+      if (nextIncomplete < 0) {
+        this.exit();
+        return;
+      }
+      this.moduleIndex = nextIncomplete;
+      const sessions = this.modules[this.moduleIndex]?.sessions || [];
+      const firstIncomplete = sessions.findIndex((session) => !this.isPerfect(session));
+      this.sessionIndex = firstIncomplete >= 0 ? firstIncomplete : 0;
     }
     this.startSession(repeat ? 'start' : 'auto');
+  }
+
+  selectSession(index) {
+    if (!Number.isInteger(index) || index < 0 || index >= this.sessions.length || index === this.sessionIndex) return;
+    this.clearTimer();
+    this.stopAudio();
+    this.sessionIndex = index;
+    this.startSession('session-selected');
+  }
+
+  selectModule(index) {
+    if (!Number.isInteger(index) || index < 0 || index >= this.modules.length || index === this.moduleIndex) return;
+    this.clearTimer();
+    this.stopAudio();
+    this.moduleIndex = index;
+    const firstIncomplete = this.sessions.findIndex((session) => !this.isPerfect(session));
+    this.sessionIndex = firstIncomplete >= 0 ? firstIncomplete : 0;
+    this.startSession('module-selected');
   }
 
   exit() {
@@ -264,13 +352,19 @@ export class QuickPracticeFlow {
     if (appTitle) appTitle.textContent = getHomeCopy(this.locale).planTitle;
     const name = this.localized(this.module, 'title');
     const chips = this.sessions.map((session, index) => {
-      const completed = index < this.sessionIndex || this.phase === 'summary';
-      const progress = completed ? 1 : index === this.sessionIndex && this.phase !== 'intro'
-        ? (this.phase === 'review' ? 1 : (this.round + (this.activeMark?.correct ? 1 : 0)) / Math.max(1, this.order.length)) : 0;
+      const sessionProgress = this.progress(session);
+      const completed = Boolean(sessionProgress?.completed);
+      const total = Math.min(4, session?.speak?.spelling?.words?.length || 0);
+      const isLiveSession = index === this.sessionIndex && this.phase === 'game';
+      const tone = completed && !isLiveSession ? (Number(sessionProgress.firstTry) >= total ? 'is-perfect' : Number(sessionProgress.firstTry) > 0 ? 'is-attempted' : 'is-failed') : '';
+      const progress = isLiveSession
+        ? (this.round + (this.activeMark?.correct ? 1 : 0)) / Math.max(1, this.order.length)
+        : completed ? 1 : index === this.sessionIndex && this.phase === 'review' ? 1 : 0;
       const focus = String(session?.speak?.focus || index + 1).toUpperCase();
-      return `<span class="qp7-chip${completed ? ' is-done' : index === this.sessionIndex ? ' is-active' : ''}" style="--qp7-progress:${progress * 100}%">${escapeHtml(focus)}${completed ? ' ✓' : ''}</span>`;
+      return `<button type="button" class="qp7-chip${tone ? ` ${tone}` : ''}${index === this.sessionIndex ? ' is-active' : ''}" data-qp7="session" data-index="${index}" aria-pressed="${index === this.sessionIndex}" style="--qp7-progress:${progress * 100}%">${escapeHtml(focus)}${completed ? ' ✓' : ''}</button>`;
     }).join('');
-    const header = `<header class="qp7-header"><button type="button" data-qp7="exit" aria-label="${this.copy('Salir', 'Exit')}"><ion-icon name="close"></ion-icon></button><div class="qp7-header-center"><strong>${escapeHtml(name)}</strong><div class="qp7-chips">${chips}</div></div><span class="qp7-counter">${this.sessionIndex + 1}/${this.sessions.length}</span></header>`;
+    const routeName = this.localized(this.route, 'title');
+    const header = `<header class="qp7-header"><button type="button" data-qp7="exit" aria-label="${this.copy('Salir', 'Exit')}"><ion-icon name="close"></ion-icon></button><div class="qp7-header-center"><small class="qp7-route-title">${escapeHtml(routeName)}</small><strong>${escapeHtml(name)}</strong><div class="qp7-chips">${chips}</div></div><div class="qp7-module-nav"><button type="button" data-qp7="module" data-index="${this.moduleIndex - 1}" aria-label="${this.copy('Módulo anterior', 'Previous module')}"${this.moduleIndex === 0 ? ' disabled' : ''}><ion-icon name="chevron-back"></ion-icon></button><span class="qp7-module-count">${this.moduleIndex + 1}/${this.modules.length}</span><button type="button" data-qp7="module" data-index="${this.moduleIndex + 1}" aria-label="${this.copy('Módulo siguiente', 'Next module')}"${this.moduleIndex >= this.modules.length - 1 ? ' disabled' : ''}><ion-icon name="chevron-forward"></ion-icon></button></div></header>`;
     let body = '';
     if (this.phase === 'intro') {
       body = `<main class="qp7-panel qp7-intro"><div class="qp7-intro-center"><img class="qp7-avatar" src="assets/quick-practice/avatar-vamos.png" alt=""><h1>${this.copy('¡Vamos a practicar los sonidos!', "Let's practise the sounds!")}</h1><p class="qp7-intro-start"><span>${this.copy('Empiezas por', 'Starting with')}</span><strong>${escapeHtml(this.soundLabel())}</strong></p><div class="qp7-steps"><span><span class="qp7-step-icon is-listen"><ion-icon name="volume-high"></ion-icon></span>${this.copy('Escucha', 'Listen')}</span><ion-icon class="qp7-step-arrow" name="arrow-forward"></ion-icon><span><span class="qp7-step-icon is-touch"><ion-icon name="hand-left"></ion-icon></span>${this.copy('Toca', 'Tap')}</span><ion-icon class="qp7-step-arrow" name="arrow-forward"></ion-icon><span><span class="qp7-step-icon is-correct"><ion-icon name="checkmark-circle-outline"></ion-icon></span>${this.copy('Acierta', 'Get it right')}</span></div><button type="button" class="qp7-primary" data-qp7="start">${this.copy('Empezar', 'Start')}</button><label class="qp7-intro-skip"><input type="checkbox" data-qp7="skip-intro">${this.copy('No volver a mostrar esta pantalla', 'Don’t show this screen again')}</label></div></main>`;
@@ -288,15 +382,28 @@ export class QuickPracticeFlow {
         : `<ion-icon name="${status === 'correct' ? 'checkmark' : status === 'wrong' ? 'close' : 'volume-high'}" aria-hidden="true"></ion-icon>`;
       body = `<main class="qp7-panel qp7-game"><button class="qp7-anchor" type="button" data-qp7="anchor" aria-label="${this.copy('Escuchar sonido', 'Listen to sound')} ${escapeHtml(this.soundLabel())}"${this.playing ? ' disabled' : ''}><span class="qp7-anchor-icon"><ion-icon name="volume-high" aria-hidden="true"></ion-icon></span><span class="qp7-anchor-label">${this.copy('Sonido', 'Sound')}</span><strong>${soundName}</strong></button><div class="qp7-grid">${this.words.map((word, index) => this.tile(word, index)).join('')}</div><button class="qp7-listen${this.playing ? ' is-playing' : ''}" type="button" data-qp7="listen" aria-label="${this.copy('Oír otra vez', 'Listen again')}"${this.playing || this.activeMark?.correct ? ' disabled' : ''}><span class="qp7-listen-disc"><ion-icon name="volume-high" aria-hidden="true"></ion-icon></span><span>${this.copy('Escuchar', 'Listen')}</span></button><div class="qp7-status is-${status}" role="status" aria-live="polite"><span class="qp7-status-icon">${statusIcon}</span><strong>${escapeHtml(message)}</strong></div></main>`;
     } else if (this.phase === 'review') {
-      const next = this.sessions[this.sessionIndex + 1];
-      body = `<main class="qp7-panel qp7-review"><div class="qp7-review-heading"><span class="qp7-review-audio"><ion-icon name="volume-high" aria-hidden="true"></ion-icon></span><h1>${escapeHtml(this.soundLabel())}</h1></div><p class="qp7-review-score">${this.firstTry} ${this.copy('de', 'of')} ${this.order.length} ${this.copy('a la primera', 'on the first try')}</p><p class="qp7-hint">${this.copy('Toca para repasar', 'Tap to review')}</p><div class="qp7-grid">${this.words.map((word, index) => this.tile(word, index, true)).join('')}</div><button type="button" class="qp7-primary${this.reviewPaused ? '' : ' is-counting'}" data-qp7="next"><span>${next ? `${this.copy('Siguiente:', 'Next:')} ${escapeHtml(this.soundLabel(next))}` : this.copy('Ver resultados', 'See results')}</span></button></main>`;
+      const destination = this.getReviewDestination();
+      const nextLabel = destination.type === 'session'
+        ? `${this.copy('Siguiente:', 'Next:')} ${this.soundLabel(this.sessions[destination.sessionIndex])}`
+        : destination.type === 'result'
+          ? this.copy('Ver resultados', 'See results')
+          : destination.type === 'module'
+            ? `${this.copy('Siguiente módulo:', 'Next module:')} ${this.localized(this.modules[destination.moduleIndex], 'title')}`
+            : this.copy('Volver a las rutas', 'Back to routes');
+      body = `<main class="qp7-panel qp7-review"><div class="qp7-review-heading"><span class="qp7-review-audio"><ion-icon name="volume-high" aria-hidden="true"></ion-icon></span><h1>${escapeHtml(this.soundLabel())}</h1></div><p class="qp7-review-score">${this.firstTry} ${this.copy('de', 'of')} ${this.order.length} ${this.copy('a la primera', 'on the first try')}</p><p class="qp7-hint">${this.copy('Toca para repasar', 'Tap to review')}</p><div class="qp7-grid">${this.words.map((word, index) => this.tile(word, index, true)).join('')}</div><button type="button" class="qp7-primary${this.reviewPaused ? '' : ' is-counting'}" data-qp7="next"><span>${escapeHtml(nextLabel)}</span></button></main>`;
     } else {
       const total = this.sessions.reduce((sum, session) => sum + (Number(this.progress(session)?.firstTry) || 0), 0);
       const max = this.sessions.reduce((sum, session) => sum + Math.min(4, session?.speak?.spelling?.words?.length || 0), 0);
-      body = `<main class="qp7-panel qp7-summary"><img class="qp7-avatar" src="assets/quick-practice/avatar-trofeo.png" alt=""><h1>${this.copy('¡Secuencia completada!', 'Sequence complete!')}</h1><h2>${escapeHtml(name)}</h2><div class="qp7-total${max && total / max >= .75 ? ' is-good' : ' is-okay'}"><strong>${total} ${this.copy('de', 'of')} ${max}</strong><span>${this.copy('aciertos a la primera', 'first-try answers')}</span></div><div class="qp7-results">${this.sessions.map((session) => {
+      const allPerfect = this.sessions.length > 0 && this.sessions.every((session) => this.isPerfect(session));
+      const hasNextModule = this.modules.some((module, index) => index !== this.moduleIndex &&
+        (module.sessions || []).some((session) => !this.isPerfect(session))
+      );
+      body = `<main class="qp7-panel qp7-summary"><img class="qp7-avatar" src="assets/quick-practice/avatar-trofeo.png" alt=""><h1>${this.copy('¡Módulo completado!', 'Module complete!')}</h1><h2>${escapeHtml(name)}</h2><div class="qp7-total${allPerfect ? ' is-good' : ' is-okay'}"><strong>${total} ${this.copy('de', 'of')} ${max}</strong><span>${this.copy('aciertos a la primera', 'first-try answers')}</span></div><div class="qp7-results">${this.sessions.map((session) => {
         const score = Number(this.progress(session)?.firstTry) || 0;
-        return `<div class="qp7-result${score >= 3 ? ' is-good' : ' is-okay'}"><ion-icon name="${score >= 3 ? 'checkmark-circle' : 'alert-circle'}"></ion-icon><span>${escapeHtml(this.soundLabel(session))}</span><strong>${score}/4</strong></div>`;
-      }).join('')}</div><div class="qp7-actions"><button type="button" class="qp7-primary" data-qp7="next-module">${this.moduleIndex + 1 < this.modules.length ? this.copy('Siguiente secuencia', 'Next sequence') : this.copy('Volver a las rutas', 'Back to routes')}</button><button type="button" class="qp7-secondary" data-qp7="repeat">${this.copy('Repetir secuencia', 'Repeat sequence')}</button></div></main>`;
+        const scoreTotal = Math.min(4, session?.speak?.spelling?.words?.length || 0);
+        const perfect = scoreTotal > 0 && score >= scoreTotal;
+        return `<div class="qp7-result${perfect ? ' is-good' : ' is-okay'}"><ion-icon name="${perfect ? 'checkmark-circle' : 'alert-circle'}"></ion-icon><span>${escapeHtml(this.soundLabel(session))}</span><strong>${score}/${scoreTotal}</strong></div>`;
+      }).join('')}</div><div class="qp7-actions"><button type="button" class="qp7-primary" data-qp7="next-module">${hasNextModule ? this.copy('Siguiente módulo', 'Next module') : this.copy('Volver a las rutas', 'Back to routes')}</button><button type="button" class="qp7-secondary" data-qp7="repeat">${this.copy('Repetir módulo', 'Repeat module')}</button></div></main>`;
     }
     screen.classList.toggle('is-intro', this.phase === 'intro');
     screen.classList.toggle('is-game', this.phase === 'game');
@@ -326,6 +433,8 @@ export class QuickPracticeFlow {
     const action = button.dataset.qp7;
     const index = Number(button.dataset.index);
     if (action === 'exit') this.exit();
+    else if (action === 'session') this.selectSession(index);
+    else if (action === 'module') this.selectModule(index);
     else if (action === 'start') this.startSession();
     else if (action === 'skip-intro') {
       try {

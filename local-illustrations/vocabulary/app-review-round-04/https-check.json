@@ -1,0 +1,18 @@
+[
+  {
+    "path": "/?tab=image-review&collection=vocabulary-samples",
+    "status": 200
+  },
+  {
+    "path": "/content/health",
+    "status": 200
+  },
+  {
+    "path": "/content/admin/image-review/collections/vocabulary-samples/catalog",
+    "status": 401
+  },
+  {
+    "path": "/content/admin/image-review/collections/vocabulary-samples/package",
+    "status": 401
+  }
+]

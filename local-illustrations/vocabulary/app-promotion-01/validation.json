@@ -1,0 +1,14 @@
+{
+  "approved_images_installed": 666,
+  "latest_ten_present": true,
+  "pending_preserved": [
+    423,
+    431,
+    685,
+    717
+  ],
+  "colors_preserved": 20,
+  "only_image_urls_changed": true,
+  "exact_approved_bytes": true,
+  "total_bytes": 54779554
+}

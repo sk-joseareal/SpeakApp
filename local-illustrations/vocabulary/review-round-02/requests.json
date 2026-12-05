@@ -1,0 +1,3258 @@
+{
+  "catalog_sha256": "162781d1abb6fce3cb16374aa9b68861374db81cc50df53cc4f8c223df23a1bc",
+  "entries": [
+    {
+      "word": "vocab-0182",
+      "label": "duck",
+      "meaning": "pato",
+      "topic": "Meat & poultry",
+      "group": "Food",
+      "approved_previous": false,
+      "image": "media/vocab-0182-main.webp",
+      "image_sha256": "d2cbd8891f0547cfd54d69822968a5dc807fe21b09bf200b103ec1ebf6abbd03",
+      "variants": {
+        "cutout": "media/vocab-0182-cutout.webp",
+        "original": "media/vocab-0182-original.webp"
+      },
+      "variant_sha256": {
+        "main": "d2cbd8891f0547cfd54d69822968a5dc807fe21b09bf200b103ec1ebf6abbd03",
+        "cutout": "e7224493cd62b6349a1ba2285cab29bf49f8018e5930fedca442ceeb54455981",
+        "original": "c565f4680555c242edaa24e9b6ab588e32e59c5ec373b5eb63892f916231f616"
+      },
+      "priority": "media",
+      "doubtful": false,
+      "reasons": [
+        "Partes opacas protegidas: revisar que no se hayan rellenado huecos reales.",
+        "Conservar la palabra escrita: esta fotografía no distingue por sí sola todos los materiales, cortes o bebidas del tema."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "duck",
+      "source_meanings": [
+        "pato"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "ec32b832ccf12333b97461916c7d34fe20e2a428e07bcd263dc508a23fce3768",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0182",
+        "image_sha256": "d2cbd8891f0547cfd54d69822968a5dc807fe21b09bf200b103ec1ebf6abbd03",
+        "status": "texto",
+        "comment": "Yo pondria un pato laqueado.",
+        "revision": 3,
+        "updated_at": "2026-12-03T09:30:58.586Z"
+      }
+    },
+    {
+      "word": "vocab-0183",
+      "label": "goat",
+      "meaning": "cabra",
+      "topic": "Meat & poultry",
+      "group": "Food",
+      "approved_previous": false,
+      "image": "media/vocab-0183-main.webp",
+      "image_sha256": "29fcaef512f3ffa0448b92090f22d488a3a5873de8a6b407b18d5f752fb578c5",
+      "variants": {
+        "cutout": "media/vocab-0183-cutout.webp",
+        "original": "media/vocab-0183-original.webp"
+      },
+      "variant_sha256": {
+        "main": "29fcaef512f3ffa0448b92090f22d488a3a5873de8a6b407b18d5f752fb578c5",
+        "cutout": "2c00a649eeba7b9ccddb4a8e2b0ed894c55c4c9c642578860dce2a1f895a9e64",
+        "original": "97cf107c4cd56f5e90af3becf1613b42ac0981a43262ef54c65025953ac27cb3"
+      },
+      "priority": "media",
+      "doubtful": false,
+      "reasons": [
+        "Partes opacas protegidas: revisar que no se hayan rellenado huecos reales.",
+        "Conservar la palabra escrita: esta fotografía no distingue por sí sola todos los materiales, cortes o bebidas del tema."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "goat",
+      "source_meanings": [
+        "cabra"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "9ad9f554b5b701c2766d580651ddfb8129e1424b4bf37f7ca1e08fd7387e0950",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0183",
+        "image_sha256": "29fcaef512f3ffa0448b92090f22d488a3a5873de8a6b407b18d5f752fb578c5",
+        "status": "texto",
+        "comment": "No se lo que representa, son unos tacos de algo oscuro.",
+        "revision": 7,
+        "updated_at": "2026-12-03T09:31:28.627Z"
+      }
+    },
+    {
+      "word": "vocab-0186",
+      "label": "kidney",
+      "meaning": "riñones",
+      "topic": "Meat & poultry",
+      "group": "Food",
+      "approved_previous": false,
+      "image": "media/vocab-0186-main.webp",
+      "image_sha256": "d11b8c68c0424119076aec92f9f9effbdfbaa4f7842d8641f4ae947cbb0e1cab",
+      "variants": {
+        "cutout": "media/vocab-0186-cutout.webp",
+        "original": "media/vocab-0186-original.webp"
+      },
+      "variant_sha256": {
+        "main": "d11b8c68c0424119076aec92f9f9effbdfbaa4f7842d8641f4ae947cbb0e1cab",
+        "cutout": "4e69c1fcd313278e2ca95ddad60171ae0e0c860a13d1d401cb0c8cef1bc7ef64",
+        "original": "385adb26c112a42dc7e195bc2cac4dacb631038f24ed77e6eb3656f665d058f8"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "No aprobar: el riñón generado parece una manzana o pera cortada, no una víscera comestible.",
+        "Partes opacas protegidas: revisar que no se hayan rellenado huecos reales.",
+        "Conservar la palabra escrita: esta fotografía no distingue por sí sola todos los materiales, cortes o bebidas del tema."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "kidney",
+      "source_meanings": [
+        "riñones"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "e4d60a3b44b4616839069154ad5b629b7229bfd154aec4b9128bb064077e0ce2",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0186",
+        "image_sha256": "d11b8c68c0424119076aec92f9f9effbdfbaa4f7842d8641f4ae947cbb0e1cab",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:32:08.369Z"
+      }
+    },
+    {
+      "word": "vocab-0224",
+      "label": "vinegar",
+      "meaning": "vinagre",
+      "topic": "Oils & sauces",
+      "group": "Food",
+      "approved_previous": false,
+      "image": "media/vocab-0224-main.webp",
+      "image_sha256": "969e812e402b848095d95fe98f717ba625a1ca1d345dee0e5ab5065fbac87198",
+      "variants": {
+        "cutout": "media/vocab-0224-cutout.webp",
+        "original": "media/vocab-0224-original.webp"
+      },
+      "variant_sha256": {
+        "main": "969e812e402b848095d95fe98f717ba625a1ca1d345dee0e5ab5065fbac87198",
+        "cutout": "fcf26420923e4ac26792b07dc9bb98b9ae4eeac1e14e20f396de6b617b6e85f7",
+        "original": "e3c4bdea00d925098e663ffb8f1bb937f3de94eb689829785bb038fc76a66b89"
+      },
+      "priority": "media",
+      "doubtful": false,
+      "reasons": [
+        "Conservar la palabra escrita: esta fotografía no distingue por sí sola todos los materiales, cortes o bebidas del tema."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "vinegar",
+      "source_meanings": [
+        "vinagre"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "7b0e2520f5d951b7cd01831274973776c3fb16fb1644f8ec3e4d6fb190ad2b3d",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0224",
+        "image_sha256": "969e812e402b848095d95fe98f717ba625a1ca1d345dee0e5ab5065fbac87198",
+        "status": "repetir",
+        "comment": "",
+        "revision": 2,
+        "updated_at": "2026-12-03T09:35:24.198Z"
+      }
+    },
+    {
+      "word": "vocab-0225",
+      "label": "sauce",
+      "meaning": "salsa",
+      "topic": "Oils & sauces",
+      "group": "Food",
+      "approved_previous": false,
+      "image": "media/vocab-0225-main.webp",
+      "image_sha256": "291877559e5739138b397289cfda7105d2a62c7576010bab8947c36fe6ffe7d2",
+      "variants": {
+        "cutout": "media/vocab-0225-cutout.webp",
+        "original": "media/vocab-0225-original.webp"
+      },
+      "variant_sha256": {
+        "main": "291877559e5739138b397289cfda7105d2a62c7576010bab8947c36fe6ffe7d2",
+        "cutout": "b66d7186ed47601dc7ef52483654072dbe763e3f6fe1d593179107a145ce58d9",
+        "original": "d120465eeda8072cb16ea1787856351acc1e8f6332292ad16e11a1714a399f64"
+      },
+      "priority": "media",
+      "doubtful": false,
+      "reasons": [
+        "Conservar la palabra escrita: esta fotografía no distingue por sí sola todos los materiales, cortes o bebidas del tema."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "sauce",
+      "source_meanings": [
+        "salsa"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "854acdf8a9813235e7331d0050a87ad1865237971a6da12f138932b0564e799d",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0225",
+        "image_sha256": "291877559e5739138b397289cfda7105d2a62c7576010bab8947c36fe6ffe7d2",
+        "status": "texto",
+        "comment": "el bol aparece roto.",
+        "revision": 4,
+        "updated_at": "2026-12-03T09:35:41.227Z"
+      }
+    },
+    {
+      "word": "vocab-0268",
+      "label": "cocoa",
+      "meaning": "cacao",
+      "topic": "Drinks",
+      "group": "Food",
+      "approved_previous": false,
+      "image": "media/vocab-0268-main.webp",
+      "image_sha256": "054a1eddbfdcfcead05eba82711c5ff3234ff94810aea7eb9d99b5772f0d7eb0",
+      "variants": {
+        "cutout": "media/vocab-0268-cutout.webp",
+        "original": "media/vocab-0268-original.webp"
+      },
+      "variant_sha256": {
+        "main": "054a1eddbfdcfcead05eba82711c5ff3234ff94810aea7eb9d99b5772f0d7eb0",
+        "cutout": "4483917521a36515a380e318fa3cee1becd0892542616c4458e12a28a7557cf9",
+        "original": "db56868d56561682c4a8850e364816d2561bfe5d023e7a756289e64d46f7ebb3"
+      },
+      "priority": "media",
+      "doubtful": false,
+      "reasons": [
+        "Conservar la palabra escrita: esta fotografía no distingue por sí sola todos los materiales, cortes o bebidas del tema."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "cocoa",
+      "source_meanings": [
+        "cacao"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "3156c0e19a6bd6fbb836846f350fa59cacd96f47f001edafa051d9323d01ff5d",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0268",
+        "image_sha256": "054a1eddbfdcfcead05eba82711c5ff3234ff94810aea7eb9d99b5772f0d7eb0",
+        "status": "texto",
+        "comment": "Aparece cacao en polvo en vez de una bebida.",
+        "revision": 6,
+        "updated_at": "2026-12-03T08:57:48.153Z"
+      }
+    },
+    {
+      "word": "vocab-0276",
+      "label": "hot chocolate",
+      "meaning": "chocolate caliente",
+      "topic": "Drinks",
+      "group": "Food",
+      "approved_previous": false,
+      "image": "media/vocab-0276-main.webp",
+      "image_sha256": "c8030d4ea05e330e9137962166e1f01934ffa7f69d0dca3cacf29624aef2ffe5",
+      "variants": {
+        "cutout": "media/vocab-0276-cutout.webp",
+        "original": "media/vocab-0276-original.webp"
+      },
+      "variant_sha256": {
+        "main": "c8030d4ea05e330e9137962166e1f01934ffa7f69d0dca3cacf29624aef2ffe5",
+        "cutout": "eae3804353e1c425be9c10bbd3ed79406c9f6a5a404d5620173b3f1d514082fa",
+        "original": "d0709e6d33d85811fbf6a127bfe47bf799ce0642f111da25ba6378193d3b2ed4"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar la taza de chocolate caliente: tiene dos asas, una a cada lado.",
+        "Conservar la palabra escrita: esta fotografía no distingue por sí sola todos los materiales, cortes o bebidas del tema."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "hot chocolate",
+      "source_meanings": [
+        "chocolate caliente"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "6a78bd97ce15c50d14c1e9776ba4e1da1252630806c38aa5eb433fa30458073c",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0276",
+        "image_sha256": "c8030d4ea05e330e9137962166e1f01934ffa7f69d0dca3cacf29624aef2ffe5",
+        "status": "texto",
+        "comment": "La taza tiene dos asas.",
+        "revision": 2,
+        "updated_at": "2026-12-03T08:56:50.058Z"
+      }
+    },
+    {
+      "word": "vocab-0697",
+      "label": "mango",
+      "meaning": "mango",
+      "topic": "Fruits & Vegetables",
+      "group": "Food",
+      "approved_previous": false,
+      "image": "media/vocab-0697-main.webp",
+      "image_sha256": "d4457f75d948ca25a760e7983c1951205429c3e9bdd2442336bd6acdb0d34c8b",
+      "variants": {
+        "cutout": "media/vocab-0697-cutout.webp",
+        "original": "media/vocab-0697-original.webp"
+      },
+      "variant_sha256": {
+        "main": "d4457f75d948ca25a760e7983c1951205429c3e9bdd2442336bd6acdb0d34c8b",
+        "cutout": "a8ac204404e290fe7c83af23af332e7b189b35f4b91348e02f4a96b30e94c9e3",
+        "original": "458805733f0358afdb98b2775fcf2ba8f0a2ea278e48ba6d4694688b3da8f3a7"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "No aprobar el corte del mango: aparecen gajos de cítrico en lugar de la pulpa de mango.",
+        "Partes opacas protegidas: revisar que no se hayan rellenado huecos reales.",
+        "Revisar identificación de especie, forma y colores naturales."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "mango",
+      "source_meanings": [
+        "mango"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "09d1611948ed0e97914072f75b5a0f77aaa2babec6df1a11b35ae44d852da552",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0697",
+        "image_sha256": "d4457f75d948ca25a760e7983c1951205429c3e9bdd2442336bd6acdb0d34c8b",
+        "status": "texto",
+        "comment": "El interior no corresponde.",
+        "revision": 3,
+        "updated_at": "2026-12-03T09:04:56.269Z"
+      }
+    },
+    {
+      "word": "vocab-0705",
+      "label": "pepper",
+      "meaning": "pimiento",
+      "topic": "Fruits & Vegetables",
+      "group": "Food",
+      "approved_previous": false,
+      "image": "media/vocab-0705-main.webp",
+      "image_sha256": "8ff339a74c0442afc00998e28ac4d3e649d6fe5595da6a1ad500047795491313",
+      "variants": {
+        "cutout": "media/vocab-0705-cutout.webp",
+        "original": "media/vocab-0705-original.webp"
+      },
+      "variant_sha256": {
+        "main": "8ff339a74c0442afc00998e28ac4d3e649d6fe5595da6a1ad500047795491313",
+        "cutout": "beed77603ebebe5afc2eb7508107d281c8c88b1a0e453591794f56fec344c945",
+        "original": "c7e015ad4534a775d39f6021a44384c6e655f457bb3438b02d38cc620388fbf1"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar el corte del pimiento: el interior tiene disposición radial parecida al tomate.",
+        "Partes opacas protegidas: revisar que no se hayan rellenado huecos reales.",
+        "Revisar identificación de especie, forma y colores naturales."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "pepper",
+      "source_meanings": [
+        "pimiento"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "53ecaf31c07e1fcafe5ae0c77ff216bbb44d8c442a19b02e0d997bb51ba2ec61",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0705",
+        "image_sha256": "8ff339a74c0442afc00998e28ac4d3e649d6fe5595da6a1ad500047795491313",
+        "status": "texto",
+        "comment": "la muestra del interior es de un tomate.",
+        "revision": 13,
+        "updated_at": "2026-12-03T09:06:19.163Z"
+      }
+    },
+    {
+      "word": "vocab-0011",
+      "label": "Redwood",
+      "meaning": "secoya",
+      "topic": "Trees",
+      "group": "Nature",
+      "approved_previous": false,
+      "image": "media/vocab-0011-main.webp",
+      "image_sha256": "393d06dd08c0e4927812f124f0d65c09a746f16b6e32ad99d7dac1ce0e3dcfb3",
+      "variants": {
+        "cutout": "media/vocab-0011-cutout.webp",
+        "original": "media/vocab-0011-original.webp"
+      },
+      "variant_sha256": {
+        "main": "393d06dd08c0e4927812f124f0d65c09a746f16b6e32ad99d7dac1ce0e3dcfb3",
+        "cutout": "70fb021661421f40f53c81f4372fd6d2705a976acd0f6dad15eab418008fc2b5",
+        "original": "5bae3986478b856fe9a4d72fe71b002437cd7d48e23ded6b9ca613abc84b1d73"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar proporciones y textura de la secuoya; el tronco y la copa tienen aspecto de maqueta.",
+        "Comprobar huecos, estructuras finas y reflejos sobre fondos claro y oscuro.",
+        "Revisar identificación de especie, forma y colores naturales."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "Redwood",
+      "source_meanings": [
+        "secoya"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "77e00545fd6912103155386feaba844da8b2cfbe87ef77d0a5188899342ccaa0",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0011",
+        "image_sha256": "393d06dd08c0e4927812f124f0d65c09a746f16b6e32ad99d7dac1ce0e3dcfb3",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:56:17.328Z"
+      }
+    },
+    {
+      "word": "vocab-0109",
+      "label": "zebra",
+      "meaning": "cebra",
+      "topic": "Animals",
+      "group": "Nature",
+      "approved_previous": false,
+      "image": "media/vocab-0109-main.webp",
+      "image_sha256": "23044a19342a7432699f48982cc98c48277773b043e423ecc98bc82939e263e1",
+      "variants": {
+        "cutout": "media/vocab-0109-cutout.webp",
+        "original": "media/vocab-0109-original.webp"
+      },
+      "variant_sha256": {
+        "main": "23044a19342a7432699f48982cc98c48277773b043e423ecc98bc82939e263e1",
+        "cutout": "6e81d084f062573494ca6dc21ccd5c057b8a10953a19529eb2b4a23acdb96f92",
+        "original": "4e12e9587ac75eb7c88d66a20871b52fb70f80fe456a7721f20b43d8075a0205"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "No aprobar: la cebra tiene dos cabezas, una en cada extremo del cuerpo. Requiere repetir la imagen.",
+        "Revisar identificación de especie, forma y colores naturales."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "zebra",
+      "source_meanings": [
+        "cebra"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "1080c6b1f5796f9a3d8139a967996f73902cfc5348972c86f62ac9cf7b1e8146",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0109",
+        "image_sha256": "23044a19342a7432699f48982cc98c48277773b043e423ecc98bc82939e263e1",
+        "status": "texto",
+        "comment": "Aparece con dos cabezas",
+        "revision": 4,
+        "updated_at": "2026-12-03T08:42:02.386Z"
+      }
+    },
+    {
+      "word": "vocab-0035",
+      "label": "cheek",
+      "meaning": "mejilla",
+      "topic": "Parts of the body",
+      "group": "Human Body",
+      "approved_previous": false,
+      "image": "media/vocab-0035-main.webp",
+      "image_sha256": "8e5c11515630a24592871c68b15fabadf4cc8b638b55355b68b0b348fb5c17f7",
+      "variants": {
+        "cutout": "media/vocab-0035-cutout.webp",
+        "original": "media/vocab-0035-original.webp"
+      },
+      "variant_sha256": {
+        "main": "8e5c11515630a24592871c68b15fabadf4cc8b638b55355b68b0b348fb5c17f7",
+        "cutout": "8e5c11515630a24592871c68b15fabadf4cc8b638b55355b68b0b348fb5c17f7",
+        "original": "cc121e7d4cb1368201a1970a404abee182843bd51a1d8a057a1a95058f2847b9"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar encuadre: aparece un retrato completo, no un detalle que identifique la mejilla.",
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "cheek",
+      "source_meanings": [
+        "mejilla"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "b010ede9502c1b40818d2c6906ebd1eb16f84514d01679221f7cc3c60ffd3310",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0035",
+        "image_sha256": "8e5c11515630a24592871c68b15fabadf4cc8b638b55355b68b0b348fb5c17f7",
+        "status": "texto",
+        "comment": "mostrar el detalle.",
+        "revision": 2,
+        "updated_at": "2026-12-03T09:38:23.112Z"
+      }
+    },
+    {
+      "word": "vocab-0037",
+      "label": "chin",
+      "meaning": "barbilla",
+      "topic": "Parts of the body",
+      "group": "Human Body",
+      "approved_previous": false,
+      "image": "media/vocab-0037-main.webp",
+      "image_sha256": "10952fefcd5a420be4be7c0efa9e40b79e164fba33204ff970edf97c017b6f25",
+      "variants": {
+        "cutout": "media/vocab-0037-cutout.webp",
+        "original": "media/vocab-0037-original.webp"
+      },
+      "variant_sha256": {
+        "main": "10952fefcd5a420be4be7c0efa9e40b79e164fba33204ff970edf97c017b6f25",
+        "cutout": "10952fefcd5a420be4be7c0efa9e40b79e164fba33204ff970edf97c017b6f25",
+        "original": "00c714ff69f290f4f48794d77823ce4f733e173af92d90625245574d9363717c"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar encuadre: el mentón no queda claramente distinguido del resto de la cara.",
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "chin",
+      "source_meanings": [
+        "barbilla"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "b86dc13734780eadc848fa16c7be2314c890fc41038922175ad488217863f634",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0037",
+        "image_sha256": "10952fefcd5a420be4be7c0efa9e40b79e164fba33204ff970edf97c017b6f25",
+        "status": "repetir",
+        "comment": "mostrar el detalle,",
+        "revision": 3,
+        "updated_at": "2026-12-03T09:38:47.332Z"
+      }
+    },
+    {
+      "word": "vocab-0039",
+      "label": "elbow",
+      "meaning": "codo",
+      "topic": "Parts of the body",
+      "group": "Human Body",
+      "approved_previous": false,
+      "image": "media/vocab-0039-main.webp",
+      "image_sha256": "1a322d1c02bce3891a7b54c20c86182e07f32abfc400b37591fa6f17f07ffb69",
+      "variants": {
+        "cutout": "media/vocab-0039-cutout.webp",
+        "original": "media/vocab-0039-original.webp"
+      },
+      "variant_sha256": {
+        "main": "1a322d1c02bce3891a7b54c20c86182e07f32abfc400b37591fa6f17f07ffb69",
+        "cutout": "1a322d1c02bce3891a7b54c20c86182e07f32abfc400b37591fa6f17f07ffb69",
+        "original": "51aec10456197632bfe101fe2506106006fcc5a20a3df03250e263d9723d193d"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "elbow",
+      "source_meanings": [
+        "codo"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "c7af8c83678fcbd3b622b7f21431cf45164527f51d41ab39db296bbad003fad8",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0039",
+        "image_sha256": "1a322d1c02bce3891a7b54c20c86182e07f32abfc400b37591fa6f17f07ffb69",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:38:58.246Z"
+      }
+    },
+    {
+      "word": "vocab-0744",
+      "label": "feet",
+      "meaning": "pies",
+      "topic": "Parts of the body",
+      "group": "Human Body",
+      "approved_previous": false,
+      "image": "media/vocab-0744-main.webp",
+      "image_sha256": "a790bd4ff756c24815e77fa0b85d9e70b13f11a2f11e43cc55da730c4ded0067",
+      "variants": {
+        "cutout": "media/vocab-0744-cutout.webp",
+        "original": "media/vocab-0744-original.webp"
+      },
+      "variant_sha256": {
+        "main": "a790bd4ff756c24815e77fa0b85d9e70b13f11a2f11e43cc55da730c4ded0067",
+        "cutout": "a790bd4ff756c24815e77fa0b85d9e70b13f11a2f11e43cc55da730c4ded0067",
+        "original": "35c4870bd4ce1690a0ed12f4172de70adab8d40415f3123eee2cd9e6583fba17"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "feet",
+      "source_meanings": [
+        "pies"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "8bffb038f5f93ef7262899482242bb98de2d25a2a84ac009d983328df408fd76",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0744",
+        "image_sha256": "a790bd4ff756c24815e77fa0b85d9e70b13f11a2f11e43cc55da730c4ded0067",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:39:46.157Z"
+      }
+    },
+    {
+      "word": "vocab-0045",
+      "label": "forehead",
+      "meaning": "frente",
+      "topic": "Parts of the body",
+      "group": "Human Body",
+      "approved_previous": false,
+      "image": "media/vocab-0045-main.webp",
+      "image_sha256": "db53efdabe79959053b99ff09bc4121136825d564e9c617b4c47ad83ced51268",
+      "variants": {
+        "cutout": "media/vocab-0045-cutout.webp",
+        "original": "media/vocab-0045-original.webp"
+      },
+      "variant_sha256": {
+        "main": "db53efdabe79959053b99ff09bc4121136825d564e9c617b4c47ad83ced51268",
+        "cutout": "db53efdabe79959053b99ff09bc4121136825d564e9c617b4c47ad83ced51268",
+        "original": "db31b183b6faeb3ac0dd8f708679bbe484049068de059a26af7c11a7433614c4"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar encuadre de frente: se repite un retrato completo sin destacar esa zona.",
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "forehead",
+      "source_meanings": [
+        "frente"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "3acd8c5c1a870b88ce9a3e32f77a6b9bc99fec3949bf44d921d95b6f579ddd72",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0045",
+        "image_sha256": "db53efdabe79959053b99ff09bc4121136825d564e9c617b4c47ad83ced51268",
+        "status": "texto",
+        "comment": "mostrar el detalle.",
+        "revision": 3,
+        "updated_at": "2026-12-03T09:40:01.156Z"
+      }
+    },
+    {
+      "word": "vocab-0047",
+      "label": "hand",
+      "meaning": "mano",
+      "topic": "Parts of the body",
+      "group": "Human Body",
+      "approved_previous": false,
+      "image": "media/vocab-0047-main.webp",
+      "image_sha256": "213fff2727467384d4c4674f55615f7f4e211a0ae9b0c2e7b966f9d6b780c7b1",
+      "variants": {
+        "cutout": "media/vocab-0047-cutout.webp",
+        "original": "media/vocab-0047-original.webp"
+      },
+      "variant_sha256": {
+        "main": "213fff2727467384d4c4674f55615f7f4e211a0ae9b0c2e7b966f9d6b780c7b1",
+        "cutout": "213fff2727467384d4c4674f55615f7f4e211a0ae9b0c2e7b966f9d6b780c7b1",
+        "original": "4560bf3f7c72e6323f07f9e9c439e59f2646df2327aed9913332af37cce9fab6"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "hand",
+      "source_meanings": [
+        "mano"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "7024a40e1ae955196743ed0f5fb83754147bdac75b326ea6a49adca296e4eae2",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0047",
+        "image_sha256": "213fff2727467384d4c4674f55615f7f4e211a0ae9b0c2e7b966f9d6b780c7b1",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:40:11.003Z"
+      }
+    },
+    {
+      "word": "vocab-0048",
+      "label": "head",
+      "meaning": "cabeza",
+      "topic": "Parts of the body",
+      "group": "Human Body",
+      "approved_previous": false,
+      "image": "media/vocab-0048-main.webp",
+      "image_sha256": "985d04e8618e0454d3b81d458e6bca755af198d156a96bc136590d0127c4398b",
+      "variants": {
+        "cutout": "media/vocab-0048-cutout.webp",
+        "original": "media/vocab-0048-original.webp"
+      },
+      "variant_sha256": {
+        "main": "985d04e8618e0454d3b81d458e6bca755af198d156a96bc136590d0127c4398b",
+        "cutout": "985d04e8618e0454d3b81d458e6bca755af198d156a96bc136590d0127c4398b",
+        "original": "781d7fb58ae32b3e74c6886838bb9fff2836c0b552adee5d70fad2de12401552"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "No aprobar como cabeza: el rostro incorpora una zona de cráneo y dientes expuestos. Repetir con un retrato natural sin anatomía visible.",
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "head",
+      "source_meanings": [
+        "cabeza"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "6131d043a7232fe64f5c478b6f34506f530f5f74a72bf5d30c9eeda61437431c",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0048",
+        "image_sha256": "985d04e8618e0454d3b81d458e6bca755af198d156a96bc136590d0127c4398b",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:40:33.335Z"
+      }
+    },
+    {
+      "word": "vocab-0050",
+      "label": "hip",
+      "meaning": "cadera",
+      "topic": "Parts of the body",
+      "group": "Human Body",
+      "approved_previous": false,
+      "image": "media/vocab-0050-main.webp",
+      "image_sha256": "17623e89bfb2770e88c23f9b84393ac5212b4a2cfe4289af98b0aa9fe050206e",
+      "variants": {
+        "cutout": "media/vocab-0050-cutout.webp",
+        "original": "media/vocab-0050-original.webp"
+      },
+      "variant_sha256": {
+        "main": "17623e89bfb2770e88c23f9b84393ac5212b4a2cfe4289af98b0aa9fe050206e",
+        "cutout": "17623e89bfb2770e88c23f9b84393ac5212b4a2cfe4289af98b0aa9fe050206e",
+        "original": "6b28c43b8dde7ca3a3fb8979dfcafd72a75bab48075a3d4f8d9c6af8960ab1cf"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar encuadre y reconocimiento de la cadera; la fotografía muestra sobre todo los pantalones.",
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "hip",
+      "source_meanings": [
+        "cadera"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "ea430db319a65d573ed2b0c8c5de513351036767521afdd3308b79784bf50f19",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0050",
+        "image_sha256": "17623e89bfb2770e88c23f9b84393ac5212b4a2cfe4289af98b0aa9fe050206e",
+        "status": "texto",
+        "comment": "mostrar el detalle.",
+        "revision": 3,
+        "updated_at": "2026-12-03T09:41:00.126Z"
+      }
+    },
+    {
+      "word": "vocab-0051",
+      "label": "jaw",
+      "meaning": "mandíbula",
+      "topic": "Parts of the body",
+      "group": "Human Body",
+      "approved_previous": false,
+      "image": "media/vocab-0051-main.webp",
+      "image_sha256": "57a2f2c6a6b7c25cc396743f743abe44cecda0af41b2cc25753243a84cc64a1b",
+      "variants": {
+        "cutout": "media/vocab-0051-cutout.webp",
+        "original": "media/vocab-0051-original.webp"
+      },
+      "variant_sha256": {
+        "main": "57a2f2c6a6b7c25cc396743f743abe44cecda0af41b2cc25753243a84cc64a1b",
+        "cutout": "57a2f2c6a6b7c25cc396743f743abe44cecda0af41b2cc25753243a84cc64a1b",
+        "original": "ca110ab493fa0a79c1bfb8c584952c3cf35dcf126713d980794dfa69ce2b0806"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "jaw",
+      "source_meanings": [
+        "mandíbula"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "292231cc4839f22d732149c629e02459ebee152fbe5fa707a5c4bd12834ac0ac",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0051",
+        "image_sha256": "57a2f2c6a6b7c25cc396743f743abe44cecda0af41b2cc25753243a84cc64a1b",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:41:07.840Z"
+      }
+    },
+    {
+      "word": "vocab-0052",
+      "label": "leg",
+      "meaning": "pierna",
+      "topic": "Parts of the body",
+      "group": "Human Body",
+      "approved_previous": false,
+      "image": "media/vocab-0052-main.webp",
+      "image_sha256": "54f938259996f4f592c5b1b8162168553f4e515194438c3d77707e065aa59f5b",
+      "variants": {
+        "cutout": "media/vocab-0052-cutout.webp",
+        "original": "media/vocab-0052-original.webp"
+      },
+      "variant_sha256": {
+        "main": "54f938259996f4f592c5b1b8162168553f4e515194438c3d77707e065aa59f5b",
+        "cutout": "54f938259996f4f592c5b1b8162168553f4e515194438c3d77707e065aa59f5b",
+        "original": "a196cbedecf1d7cc6949f833364889303f1b67d94b86dac290e054e35cd71d9f"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "leg",
+      "source_meanings": [
+        "pierna"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "d2c5b8dc310d44dbf9647882cdd516dab93d5b594d365c2c33f347c63397f38c",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0052",
+        "image_sha256": "54f938259996f4f592c5b1b8162168553f4e515194438c3d77707e065aa59f5b",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:41:20.059Z"
+      }
+    },
+    {
+      "word": "vocab-0054",
+      "label": "mouth",
+      "meaning": "boca",
+      "topic": "Parts of the body",
+      "group": "Human Body",
+      "approved_previous": false,
+      "image": "media/vocab-0054-main.webp",
+      "image_sha256": "1bca9f74c1bda0c6f5df00733d808cfebfb6fef3e4cb94a8657eb2d404c3aeae",
+      "variants": {
+        "cutout": "media/vocab-0054-cutout.webp",
+        "original": "media/vocab-0054-original.webp"
+      },
+      "variant_sha256": {
+        "main": "1bca9f74c1bda0c6f5df00733d808cfebfb6fef3e4cb94a8657eb2d404c3aeae",
+        "cutout": "1bca9f74c1bda0c6f5df00733d808cfebfb6fef3e4cb94a8657eb2d404c3aeae",
+        "original": "98601b1b279c564cc7b4e1b895cd55754350a1b254c3642c95f423dfc9a08cd5"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar boca: aparece un retrato de busto, demasiado general para identificar la boca a tamaño de miniatura.",
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "mouth",
+      "source_meanings": [
+        "boca"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "b5c69c054b974027bca86399e87dc4aa9a8cf2bb1631e435c9b21b8a9ddcda8b",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0054",
+        "image_sha256": "1bca9f74c1bda0c6f5df00733d808cfebfb6fef3e4cb94a8657eb2d404c3aeae",
+        "status": "repetir",
+        "comment": "mostrar el detalle",
+        "revision": 2,
+        "updated_at": "2026-12-03T09:41:31.324Z"
+      }
+    },
+    {
+      "word": "vocab-0055",
+      "label": "nose",
+      "meaning": "nariz",
+      "topic": "Parts of the body",
+      "group": "Human Body",
+      "approved_previous": false,
+      "image": "media/vocab-0055-main.webp",
+      "image_sha256": "55e2d95434a16e52eadeae2fe08f41a9a1c8b22e57fc496d2c0de24ef6f4614a",
+      "variants": {
+        "cutout": "media/vocab-0055-cutout.webp",
+        "original": "media/vocab-0055-original.webp"
+      },
+      "variant_sha256": {
+        "main": "55e2d95434a16e52eadeae2fe08f41a9a1c8b22e57fc496d2c0de24ef6f4614a",
+        "cutout": "55e2d95434a16e52eadeae2fe08f41a9a1c8b22e57fc496d2c0de24ef6f4614a",
+        "original": "5e8fd3b196e562bacba2ba1d09daed81347ccdacbb9024f70affdd4d8bd71994"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar encuadre de nariz: aparece casi toda la cara y el detalle se pierde al reducir.",
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "nose",
+      "source_meanings": [
+        "nariz"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "24b34a6373a0a163752a88689d28d18fd61b54b062f59837b28fb1278ce50610",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0055",
+        "image_sha256": "55e2d95434a16e52eadeae2fe08f41a9a1c8b22e57fc496d2c0de24ef6f4614a",
+        "status": "texto",
+        "comment": "mostrar el detalle",
+        "revision": 2,
+        "updated_at": "2026-12-03T09:41:47.858Z"
+      }
+    },
+    {
+      "word": "vocab-0056",
+      "label": "neck",
+      "meaning": "cuello",
+      "topic": "Parts of the body",
+      "group": "Human Body",
+      "approved_previous": false,
+      "image": "media/vocab-0056-main.webp",
+      "image_sha256": "7b6e67e953e432d49a93d236e6b0bdf552c327b5b328ce8137768d4cd7e7b067",
+      "variants": {
+        "cutout": "media/vocab-0056-cutout.webp",
+        "original": "media/vocab-0056-original.webp"
+      },
+      "variant_sha256": {
+        "main": "7b6e67e953e432d49a93d236e6b0bdf552c327b5b328ce8137768d4cd7e7b067",
+        "cutout": "7b6e67e953e432d49a93d236e6b0bdf552c327b5b328ce8137768d4cd7e7b067",
+        "original": "45f1358fccac0f5ba43ad6feb375fc071ab856de0aba77248e09c98c0194c3f7"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar cuello: el retrato y el cuello de la camisa dificultan identificar la zona.",
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "neck",
+      "source_meanings": [
+        "cuello"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "100a0fe3ab3e5a49dbbd064854772d22ebddb25378e8e229a5af27fad21c09a3",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0056",
+        "image_sha256": "7b6e67e953e432d49a93d236e6b0bdf552c327b5b328ce8137768d4cd7e7b067",
+        "status": "repetir",
+        "comment": "mostrar el detalle",
+        "revision": 2,
+        "updated_at": "2026-12-03T09:42:02.980Z"
+      }
+    },
+    {
+      "word": "vocab-0058",
+      "label": "stomach",
+      "meaning": "estómago",
+      "topic": "Parts of the body",
+      "group": "Human Body",
+      "approved_previous": false,
+      "image": "media/vocab-0058-main.webp",
+      "image_sha256": "7a8c8cddf2b4db13c0a707cc20734503ceb2130cd16b8ef1a1d5a296deab85d3",
+      "variants": {
+        "cutout": "media/vocab-0058-cutout.webp",
+        "original": "media/vocab-0058-original.webp"
+      },
+      "variant_sha256": {
+        "main": "7a8c8cddf2b4db13c0a707cc20734503ceb2130cd16b8ef1a1d5a296deab85d3",
+        "cutout": "05385be64ce91729aac73159ae1d10620b74e81bef324f3ae843518cb63b7870",
+        "original": "d380bbdd4ee126f176f077d9b9bca04404efca894e190f56fd12e4db75fec14c"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "stomach",
+      "source_meanings": [
+        "estómago"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "5ce8429861c4ec1866a94a1194bdd458ba184361de6384f2735dab07dbc351c4",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0058",
+        "image_sha256": "7a8c8cddf2b4db13c0a707cc20734503ceb2130cd16b8ef1a1d5a296deab85d3",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:42:13.055Z"
+      }
+    },
+    {
+      "word": "vocab-0063",
+      "label": "wrist",
+      "meaning": "muñeca",
+      "topic": "Parts of the body",
+      "group": "Human Body",
+      "approved_previous": false,
+      "image": "media/vocab-0063-main.webp",
+      "image_sha256": "03b2e9b0a7cacf8596e247af2484c4d30680549dff0fc96a4ecd7effe913dc3f",
+      "variants": {
+        "cutout": "media/vocab-0063-cutout.webp",
+        "original": "media/vocab-0063-original.webp"
+      },
+      "variant_sha256": {
+        "main": "03b2e9b0a7cacf8596e247af2484c4d30680549dff0fc96a4ecd7effe913dc3f",
+        "cutout": "03b2e9b0a7cacf8596e247af2484c4d30680549dff0fc96a4ecd7effe913dc3f",
+        "original": "ced46d7e9f5e6e3c4c6da03427fe8c8f3a5d7bd5e4e908c74bf16af3cfa3fb18"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar muñeca: el encuadre muestra sobre todo un puño cerrado.",
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "wrist",
+      "source_meanings": [
+        "muñeca"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "4dd1c97513104c4b46946b0dd8bc1818623e093c1604c11a10e6f82878be76a6",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0063",
+        "image_sha256": "03b2e9b0a7cacf8596e247af2484c4d30680549dff0fc96a4ecd7effe913dc3f",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:42:35.138Z"
+      }
+    },
+    {
+      "word": "vocab-0449",
+      "label": "counter",
+      "meaning": "encimera",
+      "topic": "In the kitchen",
+      "group": "The Home",
+      "approved_previous": false,
+      "image": "media/vocab-0449-main.webp",
+      "image_sha256": "f6eb52c8f41cbe4a03311f12803631b6fc41d299c7f3e2f3854e8b5e5e77efc0",
+      "variants": {
+        "cutout": "media/vocab-0449-cutout.webp",
+        "original": "media/vocab-0449-original.webp"
+      },
+      "variant_sha256": {
+        "main": "f6eb52c8f41cbe4a03311f12803631b6fc41d299c7f3e2f3854e8b5e5e77efc0",
+        "cutout": "8f83fe440de45a517b82ee8b5390cad6bfc8c06a5e8bd48dbe8a6553cf45f7e5",
+        "original": "c5f26cd2073026c96e715d2d2ae917ce45bb915caedfcffbdda16ddef46ca248"
+      },
+      "priority": "media",
+      "doubtful": false,
+      "reasons": [],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "counter",
+      "source_meanings": [
+        "encimera"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "9dde3280dd97412563dc4f38236245e818d61ff295d4afa2558f7804a679af4b",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0449",
+        "image_sha256": "f6eb52c8f41cbe4a03311f12803631b6fc41d299c7f3e2f3854e8b5e5e77efc0",
+        "status": "repetir",
+        "comment": "",
+        "revision": 2,
+        "updated_at": "2026-12-03T09:20:04.472Z"
+      }
+    },
+    {
+      "word": "vocab-0467",
+      "label": "tap UK/faucet  US",
+      "meaning": "grifo",
+      "topic": "In the kitchen",
+      "group": "The Home",
+      "approved_previous": false,
+      "image": "media/vocab-0467-main.webp",
+      "image_sha256": "f012efa889023fc281efe0eb51d9830885a19eacdc4b8ff9d2847d72b3c63356",
+      "variants": {
+        "cutout": "media/vocab-0467-cutout.webp",
+        "original": "media/vocab-0467-original.webp"
+      },
+      "variant_sha256": {
+        "main": "f012efa889023fc281efe0eb51d9830885a19eacdc4b8ff9d2847d72b3c63356",
+        "cutout": "20ab989715e85549c1061982f07962a6b8a0174993c793d1983cbff5f4bad7bf",
+        "original": "e27e3377034e2c24ecccf27aaa3a37c45c87c876559e88f91cea9cd424fca102"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar grifo: la pieza termina en dos salidas simétricas y puede no corresponder al objeto previsto."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "tap UK/faucet  US",
+      "source_meanings": [
+        "grifo"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "0c3db7f40d98d2e912c6f900001ac1f8ced3af0e4de70a6a9fc519572dfe33ea",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0467",
+        "image_sha256": "f012efa889023fc281efe0eb51d9830885a19eacdc4b8ff9d2847d72b3c63356",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:21:11.549Z"
+      }
+    },
+    {
+      "word": "vocab-0519",
+      "label": "toothpaste",
+      "meaning": "pasta de dientes",
+      "topic": "In the bathroom",
+      "group": "The Home",
+      "approved_previous": false,
+      "image": "media/vocab-0519-main.webp",
+      "image_sha256": "b1436aece7c3752b8c53871520ffd87482d73137648f5fd8baeb7b9a55703f71",
+      "variants": {
+        "cutout": "media/vocab-0519-cutout.webp",
+        "original": "media/vocab-0519-original.webp"
+      },
+      "variant_sha256": {
+        "main": "b1436aece7c3752b8c53871520ffd87482d73137648f5fd8baeb7b9a55703f71",
+        "cutout": "118169d4c328487ff797fd14be142b7bec1549f0cb766169fbd1cf7b9d87cba3",
+        "original": "ae0c80ff61cf88673d040a48fdec68dba53dcc0ecdc39416ea70fbfb0874b5ff"
+      },
+      "priority": "media",
+      "doubtful": false,
+      "reasons": [],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "toothpaste",
+      "source_meanings": [
+        "pasta de dientes"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "3f91bcda74a3cf80f51d80e6b3bfff7106e35e9cd8f1f4a67d7e7de7f48c87b8",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0519",
+        "image_sha256": "b1436aece7c3752b8c53871520ffd87482d73137648f5fd8baeb7b9a55703f71",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:17:45.861Z"
+      }
+    },
+    {
+      "word": "vocab-0347",
+      "label": "billiards",
+      "meaning": "billar",
+      "topic": "Sports",
+      "group": "Leisure Activities",
+      "approved_previous": false,
+      "image": "media/vocab-0347-main.webp",
+      "image_sha256": "d3fb122ec07597cd9ccbbff698cf09bb420713b5824b809c37051e7af8c38fc1",
+      "variants": {
+        "cutout": "media/vocab-0347-cutout.webp",
+        "original": "media/vocab-0347-original.webp"
+      },
+      "variant_sha256": {
+        "main": "d3fb122ec07597cd9ccbbff698cf09bb420713b5824b809c37051e7af8c38fc1",
+        "cutout": "d3fb122ec07597cd9ccbbff698cf09bb420713b5824b809c37051e7af8c38fc1",
+        "original": "659a9e85a611f8961374b4488672bf08984125023d2f8d5cd88e14b3179ecddb"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar el taco de billar y la relación de manos y brazos: aparecen varillas y ángulos poco naturales.",
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "billiards",
+      "source_meanings": [
+        "billar"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "3bed4fce5013d85f0d39d0aa9c7b52a1d266af8d30813c1e1cce12eb4aa3b022",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0347",
+        "image_sha256": "d3fb122ec07597cd9ccbbff698cf09bb420713b5824b809c37051e7af8c38fc1",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:51:57.830Z"
+      }
+    },
+    {
+      "word": "vocab-0349",
+      "label": "bowling",
+      "meaning": "bolos",
+      "topic": "Sports",
+      "group": "Leisure Activities",
+      "approved_previous": false,
+      "image": "media/vocab-0349-main.webp",
+      "image_sha256": "939af6b3037f51e21af30bc58554967065e71522b2169883e62038e131a211b3",
+      "variants": {
+        "cutout": "media/vocab-0349-cutout.webp",
+        "original": "media/vocab-0349-original.webp"
+      },
+      "variant_sha256": {
+        "main": "939af6b3037f51e21af30bc58554967065e71522b2169883e62038e131a211b3",
+        "cutout": "939af6b3037f51e21af30bc58554967065e71522b2169883e62038e131a211b3",
+        "original": "023d0ddf449b273df65c6031b8fa6022579a892328ae46961b12d31da41de186"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar bolos: los pinos y la bola parecen un juego de sobremesa, no una pista de bolera. Comprobar también brazos y dedos.",
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "bowling",
+      "source_meanings": [
+        "bolos"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "cf199d317a39248130a4c3672375a76ae32827f39014ad681123b5f2a30799fa",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0349",
+        "image_sha256": "939af6b3037f51e21af30bc58554967065e71522b2169883e62038e131a211b3",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:52:22.267Z"
+      }
+    },
+    {
+      "word": "vocab-0350",
+      "label": "canoeing",
+      "meaning": "piragüismo",
+      "topic": "Sports",
+      "group": "Leisure Activities",
+      "approved_previous": false,
+      "image": "media/vocab-0350-main.webp",
+      "image_sha256": "d938973973567e67e5a9538fd778548610a8ec5335b3d6a2d1d12db06a346980",
+      "variants": {
+        "cutout": "media/vocab-0350-cutout.webp",
+        "original": "media/vocab-0350-original.webp"
+      },
+      "variant_sha256": {
+        "main": "d938973973567e67e5a9538fd778548610a8ec5335b3d6a2d1d12db06a346980",
+        "cutout": "d938973973567e67e5a9538fd778548610a8ec5335b3d6a2d1d12db06a346980",
+        "original": "b61d149e1324f7a7ef2df361a9962866bef73e4af2d5dea70db68a4e3cd3405d"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Confirmar canoa y tipo de pala; la embarcación y los remos pueden confundirse con rowing.",
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "canoeing",
+      "source_meanings": [
+        "piragüismo"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "3a77c78386518114116a699c36989e77a96c92afa071943106a9f30ca7337e3b",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0350",
+        "image_sha256": "d938973973567e67e5a9538fd778548610a8ec5335b3d6a2d1d12db06a346980",
+        "status": "texto",
+        "comment": "sobra un remo.",
+        "revision": 2,
+        "updated_at": "2026-12-03T09:52:36.188Z"
+      }
+    },
+    {
+      "word": "vocab-0355",
+      "label": "golf",
+      "meaning": "golf",
+      "topic": "Sports",
+      "group": "Leisure Activities",
+      "approved_previous": false,
+      "image": "media/vocab-0355-main.webp",
+      "image_sha256": "4e515bdac22a7779e51af0fee52f75d47c78dedd1e3665bc96e60c3741e5ccec",
+      "variants": {
+        "cutout": "media/vocab-0355-cutout.webp",
+        "original": "media/vocab-0355-original.webp"
+      },
+      "variant_sha256": {
+        "main": "4e515bdac22a7779e51af0fee52f75d47c78dedd1e3665bc96e60c3741e5ccec",
+        "cutout": "4e515bdac22a7779e51af0fee52f75d47c78dedd1e3665bc96e60c3741e5ccec",
+        "original": "41bf8b3c2d96f29a0c4f4513766a56a1e9e20f9b883cc0e5640026559fa6e936"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "golf",
+      "source_meanings": [
+        "golf"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "224dfa0ab4913a43557c58962d5c974197b38cb67e4bc682007e0c7368dc86fc",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0355",
+        "image_sha256": "4e515bdac22a7779e51af0fee52f75d47c78dedd1e3665bc96e60c3741e5ccec",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:53:14.151Z"
+      }
+    },
+    {
+      "word": "vocab-0356",
+      "label": "handball",
+      "meaning": "balonmano",
+      "topic": "Sports",
+      "group": "Leisure Activities",
+      "approved_previous": false,
+      "image": "media/vocab-0356-main.webp",
+      "image_sha256": "fca21658c4c3a2755925d25502d6da9dee4624c53adcfb89a9df000020b5e53f",
+      "variants": {
+        "cutout": "media/vocab-0356-cutout.webp",
+        "original": "media/vocab-0356-original.webp"
+      },
+      "variant_sha256": {
+        "main": "fca21658c4c3a2755925d25502d6da9dee4624c53adcfb89a9df000020b5e53f",
+        "cutout": "fca21658c4c3a2755925d25502d6da9dee4624c53adcfb89a9df000020b5e53f",
+        "original": "fd5d055498fa91af3003e6d0009683971e3e77c830e1dc77005ed00db4e73720"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "handball",
+      "source_meanings": [
+        "balonmano"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "92489bc6a88868461c2a931af3a733d4e78a9c4c0234694d20eeb637023eb891",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0356",
+        "image_sha256": "fca21658c4c3a2755925d25502d6da9dee4624c53adcfb89a9df000020b5e53f",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:53:15.933Z"
+      }
+    },
+    {
+      "word": "vocab-0376",
+      "label": "tennis",
+      "meaning": "tenis",
+      "topic": "Sports",
+      "group": "Leisure Activities",
+      "approved_previous": false,
+      "image": "media/vocab-0376-main.webp",
+      "image_sha256": "dc814fe617d77840da89178911b49cea65ab7c0afd7bb223edb3e9da42621542",
+      "variants": {
+        "cutout": "media/vocab-0376-cutout.webp",
+        "original": "media/vocab-0376-original.webp"
+      },
+      "variant_sha256": {
+        "main": "dc814fe617d77840da89178911b49cea65ab7c0afd7bb223edb3e9da42621542",
+        "cutout": "dc814fe617d77840da89178911b49cea65ab7c0afd7bb223edb3e9da42621542",
+        "original": "952d3907a354b6aa4fa0df1092adad529af7886918ae2cae67b68ac1f28b43c4"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "tennis",
+      "source_meanings": [
+        "tenis"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "6f489bf152a90a0d73152e69be45842f727f33b8555fcc7516db3b72c6d2375c",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0376",
+        "image_sha256": "dc814fe617d77840da89178911b49cea65ab7c0afd7bb223edb3e9da42621542",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:54:27.986Z"
+      }
+    },
+    {
+      "word": "vocab-0643",
+      "label": "video games",
+      "meaning": "videojuegos",
+      "topic": "Leisure",
+      "group": "Leisure Activities",
+      "approved_previous": false,
+      "image": "media/vocab-0643-main.webp",
+      "image_sha256": "f9669ddaff16cb2ec798e7469fc96d4b811f6512576c20ac4bc1713b8fd20e7c",
+      "variants": {
+        "cutout": "media/vocab-0643-cutout.webp",
+        "original": "media/vocab-0643-original.webp"
+      },
+      "variant_sha256": {
+        "main": "f9669ddaff16cb2ec798e7469fc96d4b811f6512576c20ac4bc1713b8fd20e7c",
+        "cutout": "f9669ddaff16cb2ec798e7469fc96d4b811f6512576c20ac4bc1713b8fd20e7c",
+        "original": "3f9454c91ed95a4f9e2a89a80d6bbcf049b409a888644bce19e0c0eadabe0532"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar relación entre pantalla, mando y manos; la disposición resulta poco habitual.",
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "video games",
+      "source_meanings": [
+        "videojuegos"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "8f25770a2d89701629bd269e9ab44bbed99df5e3158982ae87b026449e67df89",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0643",
+        "image_sha256": "f9669ddaff16cb2ec798e7469fc96d4b811f6512576c20ac4bc1713b8fd20e7c",
+        "status": "texto",
+        "comment": "Sobra la pantalla / tablet.",
+        "revision": 3,
+        "updated_at": "2026-12-03T09:28:39.729Z"
+      }
+    },
+    {
+      "word": "vocab-0338",
+      "label": "taxi driver",
+      "meaning": "taxista",
+      "topic": "Professions",
+      "group": "Professions",
+      "approved_previous": false,
+      "image": "media/vocab-0338-main.webp",
+      "image_sha256": "193ab42eea65af1f7f74b15c67a5ccb787143804fd02ac0e7b73a3e78cc1b9c7",
+      "variants": {
+        "cutout": "media/vocab-0338-cutout.webp",
+        "original": "media/vocab-0338-original.webp"
+      },
+      "variant_sha256": {
+        "main": "193ab42eea65af1f7f74b15c67a5ccb787143804fd02ac0e7b73a3e78cc1b9c7",
+        "cutout": "193ab42eea65af1f7f74b15c67a5ccb787143804fd02ac0e7b73a3e78cc1b9c7",
+        "original": "b5dbfa1e36b8022d4eba233210c4cf3eb6eb4ef8c6fa6eb9300319bf631a147a"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "taxi driver",
+      "source_meanings": [
+        "taxista"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "4d1c2aa27e996a69d3ee6583d960378bafd352fcef3674c6a065f5451916b710",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0338",
+        "image_sha256": "193ab42eea65af1f7f74b15c67a5ccb787143804fd02ac0e7b73a3e78cc1b9c7",
+        "status": "repetir",
+        "comment": "",
+        "revision": 2,
+        "updated_at": "2026-12-03T09:47:13.351Z"
+      }
+    },
+    {
+      "word": "vocab-0656",
+      "label": "chemist's",
+      "meaning": "farmácia",
+      "topic": "Around town",
+      "group": "Towns and Cities",
+      "approved_previous": false,
+      "image": "media/vocab-0656-main.webp",
+      "image_sha256": "b5ea4cc7bfea32216f0cd7e317ff879160988005427d30cb64b7a335b5f3d143",
+      "variants": {
+        "cutout": "media/vocab-0656-cutout.webp",
+        "original": "media/vocab-0656-original.webp"
+      },
+      "variant_sha256": {
+        "main": "b5ea4cc7bfea32216f0cd7e317ff879160988005427d30cb64b7a335b5f3d143",
+        "cutout": "b5ea4cc7bfea32216f0cd7e317ff879160988005427d30cb64b7a335b5f3d143",
+        "original": "29224a5be47b477ea76f1e6e081be8d47e34c551d8e7035cfad41c0dd8599f37"
+      },
+      "priority": "media",
+      "doubtful": false,
+      "reasons": [
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "chemist's",
+      "source_meanings": [
+        "farmácia"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "586abea45b4363311a2647d11bba51c08724d014f592ad398a96198268fe784b",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0656",
+        "image_sha256": "b5ea4cc7bfea32216f0cd7e317ff879160988005427d30cb64b7a335b5f3d143",
+        "status": "texto",
+        "comment": "La forma cruz que aparece es incorrecta. Es una cruz cristiana, no una simétrica.",
+        "revision": 11,
+        "updated_at": "2026-12-03T08:44:34.626Z"
+      }
+    },
+    {
+      "word": "vocab-0114",
+      "label": "folder",
+      "meaning": "carpeta",
+      "topic": "School supplies",
+      "group": "Objects",
+      "approved_previous": false,
+      "image": "media/vocab-0114-main.webp",
+      "image_sha256": "506c90368e91552e04a16e99cca90ff990a4ccc002dfa0509b891c37ec79c68a",
+      "variants": {
+        "cutout": "media/vocab-0114-cutout.webp",
+        "original": "media/vocab-0114-original.webp"
+      },
+      "variant_sha256": {
+        "main": "506c90368e91552e04a16e99cca90ff990a4ccc002dfa0509b891c37ec79c68a",
+        "cutout": "3ad3c0b07ccdce1173c11b1941c17a4c13d224293c3c5a29f8c037f0a28d2c44",
+        "original": "110d659a3939a7d1c1a145b70cbe33e8af2458f45769e20d89a5bd7575175e7f"
+      },
+      "priority": "media",
+      "doubtful": false,
+      "reasons": [],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "folder",
+      "source_meanings": [
+        "carpeta"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "a7815cd07980576b6c2e119c2e7a8e881c19d21ac3e1164453da3d3b9128a2f2",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0114",
+        "image_sha256": "506c90368e91552e04a16e99cca90ff990a4ccc002dfa0509b891c37ec79c68a",
+        "status": "repetir",
+        "comment": "",
+        "revision": 2,
+        "updated_at": "2026-12-03T09:48:41.918Z"
+      }
+    },
+    {
+      "word": "vocab-0548",
+      "label": "pencil sharpener",
+      "meaning": "sacapuntas",
+      "topic": "School supplies",
+      "group": "Objects",
+      "approved_previous": false,
+      "image": "media/vocab-0548-main.webp",
+      "image_sha256": "803e115661ab5941d51d23f3b51d189aee8798d4775bf690742d0c4887059064",
+      "variants": {
+        "cutout": "media/vocab-0548-cutout.webp",
+        "original": "media/vocab-0548-original.webp"
+      },
+      "variant_sha256": {
+        "main": "803e115661ab5941d51d23f3b51d189aee8798d4775bf690742d0c4887059064",
+        "cutout": "a5e0bc23e524ae441f931d59bf69adb35c6af1ae666cffa4d1b2f4703f2451ad",
+        "original": "71935e15a8a97bf921404a7a459a21b53b7a214fe962246cd43bae8eea5bf249"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Confirmar que se reconocen el orificio y la cuchilla del sacapuntas.",
+        "Comprobar huecos, estructuras finas y reflejos sobre fondos claro y oscuro."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "pencil sharpener",
+      "source_meanings": [
+        "sacapuntas"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "2aebc73403de8e059069494afb293460022f7812d07461af6930c668b5d2fc2e",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0548",
+        "image_sha256": "803e115661ab5941d51d23f3b51d189aee8798d4775bf690742d0c4887059064",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:49:36.515Z"
+      }
+    },
+    {
+      "word": "vocab-0122",
+      "label": "scissors",
+      "meaning": "tijeras",
+      "topic": "School supplies",
+      "group": "Objects",
+      "approved_previous": false,
+      "image": "media/vocab-0122-main.webp",
+      "image_sha256": "646028d180f16d8ff78a6f5b6ef826b3dae721f6b85f2e22d68f18b8d60837dc",
+      "variants": {
+        "cutout": "media/vocab-0122-cutout.webp",
+        "original": "media/vocab-0122-original.webp"
+      },
+      "variant_sha256": {
+        "main": "646028d180f16d8ff78a6f5b6ef826b3dae721f6b85f2e22d68f18b8d60837dc",
+        "cutout": "bc8c959f21901018a7ea3d555d236cb1b2d3a1be5a62f29b8ff8fba367127fb5",
+        "original": "ddf044bf23a0e1a589070f1ecc326b893e52b9ffaf770c6642bb0cf2fd219335"
+      },
+      "priority": "media",
+      "doubtful": false,
+      "reasons": [
+        "Comprobar huecos, estructuras finas y reflejos sobre fondos claro y oscuro."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "scissors",
+      "source_meanings": [
+        "tijeras"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "f68b7808cc56f1721fdf912ec82c8501998ea5d2b732e0606be723cbd4115616",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0122",
+        "image_sha256": "646028d180f16d8ff78a6f5b6ef826b3dae721f6b85f2e22d68f18b8d60837dc",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:49:48.855Z"
+      }
+    },
+    {
+      "word": "vocab-0578",
+      "label": "asthma",
+      "meaning": "asma",
+      "topic": "Health & Illness",
+      "group": "Health",
+      "approved_previous": false,
+      "image": "media/vocab-0578-main.webp",
+      "image_sha256": "80d247773c52ddbe0a4c3248f697005f759bd4665b5b67e0e07c32a87debe940",
+      "variants": {
+        "cutout": "media/vocab-0578-cutout.webp",
+        "original": "media/vocab-0578-original.webp"
+      },
+      "variant_sha256": {
+        "main": "80d247773c52ddbe0a4c3248f697005f759bd4665b5b67e0e07c32a87debe940",
+        "cutout": "80d247773c52ddbe0a4c3248f697005f759bd4665b5b67e0e07c32a87debe940",
+        "original": "59c8f60963b8aeb8090ee045ade6433a4106d9af2d586bb545cc35ea414019ad"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Revisar junto al término escrito: varias molestias comparten gestos y encuadres similares.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía.",
+        "Fotografía contextual: no identifica ni diagnostica esta enfermedad."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "asthma",
+      "source_meanings": [
+        "asma"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "d4e37a9bad6b2899c397d50c476b1c580e13c8138314c0189f0aea9fa81209df",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0578",
+        "image_sha256": "80d247773c52ddbe0a4c3248f697005f759bd4665b5b67e0e07c32a87debe940",
+        "status": "texto",
+        "comment": "Debe parecer que tiene dificultades para respirar.",
+        "revision": 10,
+        "updated_at": "2026-12-03T09:09:37.786Z"
+      }
+    },
+    {
+      "word": "vocab-0581",
+      "label": "blister",
+      "meaning": "ampolla",
+      "topic": "Health & Illness",
+      "group": "Health",
+      "approved_previous": false,
+      "image": "media/vocab-0581-main.webp",
+      "image_sha256": "9a620ed76260ad828f6777050a91edc0674a2e55662331b5662b16d139d0defa",
+      "variants": {
+        "cutout": "media/vocab-0581-cutout.webp",
+        "original": "media/vocab-0581-original.webp"
+      },
+      "variant_sha256": {
+        "main": "9a620ed76260ad828f6777050a91edc0674a2e55662331b5662b16d139d0defa",
+        "cutout": "9a620ed76260ad828f6777050a91edc0674a2e55662331b5662b16d139d0defa",
+        "original": "2773c06b0776b3ca88607a8bf0620f7d6e5d5b25c1ae349079eaadbe75fa5b50"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar ampolla: el encuadre del pie no permite reconocerla claramente.",
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Revisar junto al término escrito: varias molestias comparten gestos y encuadres similares.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "blister",
+      "source_meanings": [
+        "ampolla"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "2666c7495a412ffd77e8632fd901320e3225dd0ff9e4dae113eef30c46c22286",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0581",
+        "image_sha256": "9a620ed76260ad828f6777050a91edc0674a2e55662331b5662b16d139d0defa",
+        "status": "texto",
+        "comment": "Los piés están mal, faltan dedos.",
+        "revision": 9,
+        "updated_at": "2026-12-03T09:11:10.584Z"
+      }
+    },
+    {
+      "word": "vocab-0583",
+      "label": "bruise",
+      "meaning": "morado",
+      "topic": "Health & Illness",
+      "group": "Health",
+      "approved_previous": false,
+      "image": "media/vocab-0583-main.webp",
+      "image_sha256": "abda5c3962a535dc273c10afdfd2312e02dcdad009bc40ed19b1945d4417847f",
+      "variants": {
+        "cutout": "media/vocab-0583-cutout.webp",
+        "original": "media/vocab-0583-original.webp"
+      },
+      "variant_sha256": {
+        "main": "abda5c3962a535dc273c10afdfd2312e02dcdad009bc40ed19b1945d4417847f",
+        "cutout": "abda5c3962a535dc273c10afdfd2312e02dcdad009bc40ed19b1945d4417847f",
+        "original": "42019c3bf164e2e9f03dc8bd095a54b58d5c9f3fab110ada71e2c2abbd5edccb"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Revisar junto al término escrito: varias molestias comparten gestos y encuadres similares.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "bruise",
+      "source_meanings": [
+        "morado"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "46cff9419f1b05c48edd889c8c2300dd5e48a4d31ffeacb7ee024c392ebcc807",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0583",
+        "image_sha256": "abda5c3962a535dc273c10afdfd2312e02dcdad009bc40ed19b1945d4417847f",
+        "status": "repetir",
+        "comment": "",
+        "revision": 2,
+        "updated_at": "2026-12-03T09:11:35.932Z"
+      }
+    },
+    {
+      "word": "vocab-0585",
+      "label": "burn",
+      "meaning": "quemadura",
+      "topic": "Health & Illness",
+      "group": "Health",
+      "approved_previous": false,
+      "image": "media/vocab-0585-main.webp",
+      "image_sha256": "1cda02ce3170e592a60dff8e21046145e1b4af46b0461ebb3fb2e451385193fa",
+      "variants": {
+        "cutout": "media/vocab-0585-cutout.webp",
+        "original": "media/vocab-0585-original.webp"
+      },
+      "variant_sha256": {
+        "main": "1cda02ce3170e592a60dff8e21046145e1b4af46b0461ebb3fb2e451385193fa",
+        "cutout": "1cda02ce3170e592a60dff8e21046145e1b4af46b0461ebb3fb2e451385193fa",
+        "original": "ce7d2f73575f00ebfa0b6b21ca3b7805bb0fd0bc85b6f752c7d6efca8c2e1875"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Revisar junto al término escrito: varias molestias comparten gestos y encuadres similares.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "burn",
+      "source_meanings": [
+        "quemadura"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "49ffb79f64f86f8ba661b0f862fcdf31d52ced4246d1bfa31fa491007b67d4e0",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0585",
+        "image_sha256": "1cda02ce3170e592a60dff8e21046145e1b4af46b0461ebb3fb2e451385193fa",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:12:01.340Z"
+      }
+    },
+    {
+      "word": "vocab-0586",
+      "label": "cancer",
+      "meaning": "cancer",
+      "topic": "Health & Illness",
+      "group": "Health",
+      "approved_previous": false,
+      "image": "media/vocab-0586-main.webp",
+      "image_sha256": "856a7c191a6f4d6d353f39d640ff1d74073e24b0c540d638ec5ea389776ee38f",
+      "variants": {
+        "cutout": "media/vocab-0586-cutout.webp",
+        "original": "media/vocab-0586-original.webp"
+      },
+      "variant_sha256": {
+        "main": "856a7c191a6f4d6d353f39d640ff1d74073e24b0c540d638ec5ea389776ee38f",
+        "cutout": "856a7c191a6f4d6d353f39d640ff1d74073e24b0c540d638ec5ea389776ee38f",
+        "original": "d3cf7cdba608484947d7e5fd794c6df594e65a7be95025c6b9d63d30bff06625"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Revisar junto al término escrito: varias molestias comparten gestos y encuadres similares.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía.",
+        "Fotografía contextual: no identifica ni diagnostica esta enfermedad."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "cancer",
+      "source_meanings": [
+        "cancer"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "fe36ab6ba062e6dde24d8e625fecbb0e0160409cf4e0812199da8e3ae0f3dfcc",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0586",
+        "image_sha256": "856a7c191a6f4d6d353f39d640ff1d74073e24b0c540d638ec5ea389776ee38f",
+        "status": "repetir",
+        "comment": "",
+        "revision": 2,
+        "updated_at": "2026-12-03T09:12:22.736Z"
+      }
+    },
+    {
+      "word": "vocab-0587",
+      "label": "chickenpox",
+      "meaning": "varicela",
+      "topic": "Health & Illness",
+      "group": "Health",
+      "approved_previous": false,
+      "image": "media/vocab-0587-main.webp",
+      "image_sha256": "59ac1c942f346ed90cf285ecae6a0c762a4e1db9b7cc15e7e614af53c45d14a0",
+      "variants": {
+        "cutout": "media/vocab-0587-cutout.webp",
+        "original": "media/vocab-0587-original.webp"
+      },
+      "variant_sha256": {
+        "main": "59ac1c942f346ed90cf285ecae6a0c762a4e1db9b7cc15e7e614af53c45d14a0",
+        "cutout": "59ac1c942f346ed90cf285ecae6a0c762a4e1db9b7cc15e7e614af53c45d14a0",
+        "original": "940133664e016dcbe85c6be7c9400fd48d8ebdf87c405454350fe9876ed75de5"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Comparar varicela con sarampión: los retratos son muy similares y las marcas de piel poco claras. No sirven para distinguir clínicamente las enfermedades.",
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Revisar junto al término escrito: varias molestias comparten gestos y encuadres similares.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "chickenpox",
+      "source_meanings": [
+        "varicela"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "68e0e613ef32e784f895acb64e94a1699e26aa6d287e350ca8ae84e932e4d42d",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0587",
+        "image_sha256": "59ac1c942f346ed90cf285ecae6a0c762a4e1db9b7cc15e7e614af53c45d14a0",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:12:39.081Z"
+      }
+    },
+    {
+      "word": "vocab-0588",
+      "label": "cold",
+      "meaning": "resfriado",
+      "topic": "Health & Illness",
+      "group": "Health",
+      "approved_previous": false,
+      "image": "media/vocab-0588-main.webp",
+      "image_sha256": "e2ec9563dcb69cb475c140f7c8c00f738905e8b22c8a4f9cce29ccd36d44d2c1",
+      "variants": {
+        "cutout": "media/vocab-0588-cutout.webp",
+        "original": "media/vocab-0588-original.webp"
+      },
+      "variant_sha256": {
+        "main": "e2ec9563dcb69cb475c140f7c8c00f738905e8b22c8a4f9cce29ccd36d44d2c1",
+        "cutout": "e2ec9563dcb69cb475c140f7c8c00f738905e8b22c8a4f9cce29ccd36d44d2c1",
+        "original": "199dd1824e89d8d44869de448220b50efaee754e4911e6e81cb3f3f861e9ce15"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Revisar junto al término escrito: varias molestias comparten gestos y encuadres similares.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "cold",
+      "source_meanings": [
+        "resfriado"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "e8c59c5f6dd3e1bf69786a9af077910b055d2850e56631e613ad9cc67799eb72",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0588",
+        "image_sha256": "e2ec9563dcb69cb475c140f7c8c00f738905e8b22c8a4f9cce29ccd36d44d2c1",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:12:41.072Z"
+      }
+    },
+    {
+      "word": "vocab-0589",
+      "label": "constipation",
+      "meaning": "estreñimiento",
+      "topic": "Health & Illness",
+      "group": "Health",
+      "approved_previous": false,
+      "image": "media/vocab-0589-main.webp",
+      "image_sha256": "dc756bf23f8678334d46d4fa4b90f11e236fcd9d190629b839357507bef04071",
+      "variants": {
+        "cutout": "media/vocab-0589-cutout.webp",
+        "original": "media/vocab-0589-original.webp"
+      },
+      "variant_sha256": {
+        "main": "dc756bf23f8678334d46d4fa4b90f11e236fcd9d190629b839357507bef04071",
+        "cutout": "dc756bf23f8678334d46d4fa4b90f11e236fcd9d190629b839357507bef04071",
+        "original": "a3f33acf84fc975e372acd1d771a6e550dd358ef1dc61f7a897c96fdf5acbd0c"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Revisar junto al término escrito: varias molestias comparten gestos y encuadres similares.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía.",
+        "Fotografía contextual: no identifica ni diagnostica esta enfermedad."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "constipation",
+      "source_meanings": [
+        "estreñimiento"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "305c95548782dff65a7f91be2b314265ee3e2fb7ab1832c60b433ef6f3331868",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0589",
+        "image_sha256": "dc756bf23f8678334d46d4fa4b90f11e236fcd9d190629b839357507bef04071",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:12:42.647Z"
+      }
+    },
+    {
+      "word": "vocab-0590",
+      "label": "cough",
+      "meaning": "tos",
+      "topic": "Health & Illness",
+      "group": "Health",
+      "approved_previous": false,
+      "image": "media/vocab-0590-main.webp",
+      "image_sha256": "4dbb774e5e5a63ddade619e3c0a91c789e4c9c0926f179dad508b77e78de906f",
+      "variants": {
+        "cutout": "media/vocab-0590-cutout.webp",
+        "original": "media/vocab-0590-original.webp"
+      },
+      "variant_sha256": {
+        "main": "4dbb774e5e5a63ddade619e3c0a91c789e4c9c0926f179dad508b77e78de906f",
+        "cutout": "4dbb774e5e5a63ddade619e3c0a91c789e4c9c0926f179dad508b77e78de906f",
+        "original": "4dbb774e5e5a63ddade619e3c0a91c789e4c9c0926f179dad508b77e78de906f"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar anatomía y rasgos naturales a tamaño grande.",
+        "Escena con fondo conservado: las versiones de recorte y sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Muestra fotográfica sintética generada localmente. Pendiente de revisión; no sustituye imágenes de la web ni de la app. Escena editorial con fondo sencillo.",
+      "source_name": "cough",
+      "source_meanings": [
+        "tos"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "bordes y sombras"
+      ],
+      "source_image_sha256": "6a0490280eaeebcdeb0b94a220e7a4c6de5cb6e5462c026328f7dc2b658248b1",
+      "photo_treatment": "scene",
+      "review": {
+        "word": "vocab-0590",
+        "image_sha256": "4dbb774e5e5a63ddade619e3c0a91c789e4c9c0926f179dad508b77e78de906f",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:12:44.543Z"
+      }
+    },
+    {
+      "word": "vocab-0591",
+      "label": "cut",
+      "meaning": "corte",
+      "topic": "Health & Illness",
+      "group": "Health",
+      "approved_previous": false,
+      "image": "media/vocab-0591-main.webp",
+      "image_sha256": "f0ddabd367a90aa868a58126882c31ac496ae5063000bcb9fd2ecdb82dbd579b",
+      "variants": {
+        "cutout": "media/vocab-0591-cutout.webp",
+        "original": "media/vocab-0591-original.webp"
+      },
+      "variant_sha256": {
+        "main": "f0ddabd367a90aa868a58126882c31ac496ae5063000bcb9fd2ecdb82dbd579b",
+        "cutout": "f0ddabd367a90aa868a58126882c31ac496ae5063000bcb9fd2ecdb82dbd579b",
+        "original": "abfc9f2b51c4bf65212d91f8bbb54265fade6b788a303672215e91bbf709197c"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar corte: la marca o parche blanco sobre el dedo no se lee claramente como un corte superficial.",
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Revisar junto al término escrito: varias molestias comparten gestos y encuadres similares.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "cut",
+      "source_meanings": [
+        "corte"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "b792da1e2ca965df9b4832708c142363e54f557a58f084cc8e796ac1053848b8",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0591",
+        "image_sha256": "f0ddabd367a90aa868a58126882c31ac496ae5063000bcb9fd2ecdb82dbd579b",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:13:09.238Z"
+      }
+    },
+    {
+      "word": "vocab-0609",
+      "label": "scar",
+      "meaning": "cicatriz",
+      "topic": "Health & Illness",
+      "group": "Health",
+      "approved_previous": false,
+      "image": "media/vocab-0609-main.webp",
+      "image_sha256": "3acbce4b58435672b93afa53993d7ee19ee5b03e94f944abce7ce8b21f09bd93",
+      "variants": {
+        "cutout": "media/vocab-0609-cutout.webp",
+        "original": "media/vocab-0609-original.webp"
+      },
+      "variant_sha256": {
+        "main": "3acbce4b58435672b93afa53993d7ee19ee5b03e94f944abce7ce8b21f09bd93",
+        "cutout": "3acbce4b58435672b93afa53993d7ee19ee5b03e94f944abce7ce8b21f09bd93",
+        "original": "e21ea27c1571b8973c8780b6f96cdc96fa44a45404d57154ad67e110a2a97042"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar cicatriz: la marca se parece a una mancha de erupción y no a la línea cicatrizada prevista.",
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Revisar junto al término escrito: varias molestias comparten gestos y encuadres similares.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "scar",
+      "source_meanings": [
+        "cicatriz"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "63fa6139be0b9085dfb8d0051e38db8c200f5764a2bc9f28a1c31e489ee32b50",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0609",
+        "image_sha256": "3acbce4b58435672b93afa53993d7ee19ee5b03e94f944abce7ce8b21f09bd93",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:15:02.040Z"
+      }
+    },
+    {
+      "word": "vocab-0610",
+      "label": "scratch",
+      "meaning": "rasguño",
+      "topic": "Health & Illness",
+      "group": "Health",
+      "approved_previous": false,
+      "image": "media/vocab-0610-main.webp",
+      "image_sha256": "1a834c4c18189c59f876b6aaf76e6543598bea4da4dcfe88508edcb82147c8ce",
+      "variants": {
+        "cutout": "media/vocab-0610-cutout.webp",
+        "original": "media/vocab-0610-original.webp"
+      },
+      "variant_sha256": {
+        "main": "1a834c4c18189c59f876b6aaf76e6543598bea4da4dcfe88508edcb82147c8ce",
+        "cutout": "1a834c4c18189c59f876b6aaf76e6543598bea4da4dcfe88508edcb82147c8ce",
+        "original": "8240aee51e473ca3114053150ef2a417d8dae24ed7eb702cb2aebb38e3ffbd88"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Revisar junto al término escrito: varias molestias comparten gestos y encuadres similares.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "scratch",
+      "source_meanings": [
+        "rasguño"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "40820e70f5e7018147302ce73fa4d57ba81fad861142fd2c9ada09c3414aa578",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0610",
+        "image_sha256": "1a834c4c18189c59f876b6aaf76e6543598bea4da4dcfe88508edcb82147c8ce",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:15:08.595Z"
+      }
+    },
+    {
+      "word": "vocab-0614",
+      "label": "stroke",
+      "meaning": "derrame cerebral",
+      "topic": "Health & Illness",
+      "group": "Health",
+      "approved_previous": false,
+      "image": "media/vocab-0614-main.webp",
+      "image_sha256": "007c1a3aaf41103dabe4432d4cb0bf7dcbfd207eb67199aaea7aaecac5dbef49",
+      "variants": {
+        "cutout": "media/vocab-0614-cutout.webp",
+        "original": "media/vocab-0614-original.webp"
+      },
+      "variant_sha256": {
+        "main": "007c1a3aaf41103dabe4432d4cb0bf7dcbfd207eb67199aaea7aaecac5dbef49",
+        "cutout": "007c1a3aaf41103dabe4432d4cb0bf7dcbfd207eb67199aaea7aaecac5dbef49",
+        "original": "5eb0292db6d6475ed7a0229bec46633688b7c39fdaaaa5c16b5a778cf219909d"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Revisar junto al término escrito: varias molestias comparten gestos y encuadres similares.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía.",
+        "Fotografía contextual: no identifica ni diagnostica esta enfermedad."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "stroke",
+      "source_meanings": [
+        "derrame cerebral"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "37cfd3d3b8ca5705d112e45ed2e076a3a65fc2b1b0d78b0225384186772607e9",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0614",
+        "image_sha256": "007c1a3aaf41103dabe4432d4cb0bf7dcbfd207eb67199aaea7aaecac5dbef49",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:15:50.731Z"
+      }
+    },
+    {
+      "word": "vocab-0617",
+      "label": "vomit",
+      "meaning": "vómito",
+      "topic": "Health & Illness",
+      "group": "Health",
+      "approved_previous": false,
+      "image": "media/vocab-0617-main.webp",
+      "image_sha256": "c30d3317e05bc12a1f751e6d1a311e2e4a05ff07ab832add9c8c2bc8f4e1bb17",
+      "variants": {
+        "cutout": "media/vocab-0617-cutout.webp",
+        "original": "media/vocab-0617-original.webp"
+      },
+      "variant_sha256": {
+        "main": "c30d3317e05bc12a1f751e6d1a311e2e4a05ff07ab832add9c8c2bc8f4e1bb17",
+        "cutout": "c30d3317e05bc12a1f751e6d1a311e2e4a05ff07ab832add9c8c2bc8f4e1bb17",
+        "original": "4c492d2d772a42181ec3df19572a8acb860b6a4ce5282b5c029163623245ff71"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "No aprobar como vómito: la persona introduce las manos en un cuenco y la acción parece lavarse o mezclar algo.",
+        "Revisar anatomía, postura y relación entre manos, herramientas y objetos.",
+        "Revisar junto al término escrito: varias molestias comparten gestos y encuadres similares.",
+        "Fondo de escena conservado; las versiones con y sin sombra muestran la misma fotografía."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Escena editorial con fondo sencillo.",
+      "source_name": "vomit",
+      "source_meanings": [
+        "vómito"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "afa3766505776f368dc522ed82e24e45e4835c71d58e8b4522dd357a41d21ab5",
+      "photo_treatment": "scene",
+      "cutout_method": "scene-background-retained",
+      "review": {
+        "word": "vocab-0617",
+        "image_sha256": "c30d3317e05bc12a1f751e6d1a311e2e4a05ff07ab832add9c8c2bc8f4e1bb17",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:16:19.525Z"
+      }
+    },
+    {
+      "word": "vocab-0568",
+      "label": "tambourine",
+      "meaning": "pandereta",
+      "topic": "Musical instruments",
+      "group": "Music",
+      "approved_previous": false,
+      "image": "media/vocab-0568-main.webp",
+      "image_sha256": "ab83be4ba5d5f9115fd4eae7ed6954738b2f88f9eb64371d37e5a2a068e72d33",
+      "variants": {
+        "cutout": "media/vocab-0568-cutout.webp",
+        "original": "media/vocab-0568-original.webp"
+      },
+      "variant_sha256": {
+        "main": "ab83be4ba5d5f9115fd4eae7ed6954738b2f88f9eb64371d37e5a2a068e72d33",
+        "cutout": "09d05fc9a108f7484bb5153639c4c7dcda4f77090b4ae69869898f4d977d090d",
+        "original": "0d3c23a80c98616d0df160e314b52c8a40ca10aac192ff97a3d89360cbe41568"
+      },
+      "priority": "media",
+      "doubtful": true,
+      "reasons": [
+        "Comprobar estructura, cuerdas, teclas y mecanismos del instrumento, además de inscripciones inventadas."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "tambourine",
+      "source_meanings": [
+        "pandereta"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "c379058005010ccc7ea46689cce728e469e7289f19242088596200b216630eed",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0568",
+        "image_sha256": "ab83be4ba5d5f9115fd4eae7ed6954738b2f88f9eb64371d37e5a2a068e72d33",
+        "status": "repetir",
+        "comment": "",
+        "revision": 1,
+        "updated_at": "2026-12-03T09:34:02.801Z"
+      }
+    },
+    {
+      "word": "vocab-0402",
+      "label": "shirt",
+      "meaning": "camisa",
+      "topic": "Clothes",
+      "group": "Clothes & Fashion",
+      "approved_previous": false,
+      "image": "media/vocab-0402-main.webp",
+      "image_sha256": "624c914c60297556977c2d971bc9f5fcdb4321727b761edd8857b9d314819320",
+      "variants": {
+        "cutout": "media/vocab-0402-cutout.webp",
+        "original": "media/vocab-0402-original.webp"
+      },
+      "variant_sha256": {
+        "main": "624c914c60297556977c2d971bc9f5fcdb4321727b761edd8857b9d314819320",
+        "cutout": "d6c3e0ed8e922a925fdfb3e6448d13d5e09a99035ace0789953bab3b597c2521",
+        "original": "a6e4745a0b4a32c71b51a259500d9b6cca83d34692a494a68246a65f8851606a"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar homogeneidad del encuadre: se ha añadido una persona a la camisa, mientras la mayoría de prendas aparecen sin modelo."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "shirt",
+      "source_meanings": [
+        "camisa"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "44bf0057a8f1eee89ffcd38a562467e301f943c35a52ecf18b748734db5f54bf",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0402",
+        "image_sha256": "624c914c60297556977c2d971bc9f5fcdb4321727b761edd8857b9d314819320",
+        "status": "texto",
+        "comment": "no deberia aparecer una cabeza de hombre.",
+        "revision": 11,
+        "updated_at": "2026-12-03T08:50:05.398Z"
+      }
+    },
+    {
+      "word": "vocab-0408",
+      "label": "stockings",
+      "meaning": "medias",
+      "topic": "Clothes",
+      "group": "Clothes & Fashion",
+      "approved_previous": false,
+      "image": "media/vocab-0408-main.webp",
+      "image_sha256": "fa1fa8c3bb84f12cef9fea8875a29e4add6aa9121a44982cd574d779a12b968b",
+      "variants": {
+        "cutout": "media/vocab-0408-cutout.webp",
+        "original": "media/vocab-0408-original.webp"
+      },
+      "variant_sha256": {
+        "main": "fa1fa8c3bb84f12cef9fea8875a29e4add6aa9121a44982cd574d779a12b968b",
+        "cutout": "b1aa0ec64d8e3696cf0af14851e336cb50599be0075d61cb700563c1a5609ad1",
+        "original": "08616301bbd6872dad690532c726b016e08d6b4eaa3ff8568d80dbfafd08049f"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Confirmar que representa medias: las piezas no muestran claramente los pies y pueden confundirse con perneras o leggings."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "stockings",
+      "source_meanings": [
+        "medias"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "74c5d45c7ebf98b1ccd40ff3290c08e3d5334075692d04ca9312229816b4caee",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0408",
+        "image_sha256": "fa1fa8c3bb84f12cef9fea8875a29e4add6aa9121a44982cd574d779a12b968b",
+        "status": "texto",
+        "comment": "Falta la parte de los pies.",
+        "revision": 2,
+        "updated_at": "2026-12-03T08:51:20.020Z"
+      }
+    },
+    {
+      "word": "vocab-0409",
+      "label": "suit",
+      "meaning": "traje",
+      "topic": "Clothes",
+      "group": "Clothes & Fashion",
+      "approved_previous": false,
+      "image": "media/vocab-0409-main.webp",
+      "image_sha256": "a51fd4fa836d4fb647706823f4cd080cb9fe083b20251b04d2306454f78064ec",
+      "variants": {
+        "cutout": "media/vocab-0409-cutout.webp",
+        "original": "media/vocab-0409-original.webp"
+      },
+      "variant_sha256": {
+        "main": "a51fd4fa836d4fb647706823f4cd080cb9fe083b20251b04d2306454f78064ec",
+        "cutout": "4f97c999b2c671b2e7705c194f2a61ee4b4bd7abb931a6fbf3b4c11722131601",
+        "original": "fc763d29cc24fb63c861e0b2a8eb15b1d6a4027e2ba9b134ac7c644cd08eba8d"
+      },
+      "priority": "media",
+      "doubtful": false,
+      "reasons": [],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "suit",
+      "source_meanings": [
+        " traje"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "eccc59d37ab7c3acfb20b2348206224f1bff4915d38c7ba36c6c26f6cdf582d9",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0409",
+        "image_sha256": "a51fd4fa836d4fb647706823f4cd080cb9fe083b20251b04d2306454f78064ec",
+        "status": "texto",
+        "comment": "Sobra un pantalón.",
+        "revision": 3,
+        "updated_at": "2026-12-03T08:52:03.376Z"
+      }
+    },
+    {
+      "word": "vocab-0417",
+      "label": "tuxedo",
+      "meaning": "esmoquin",
+      "topic": "Clothes",
+      "group": "Clothes & Fashion",
+      "approved_previous": false,
+      "image": "media/vocab-0417-main.webp",
+      "image_sha256": "02678305db97ade57fc8445653f568e6755ac13accd315d3ee32fec063eb0dc2",
+      "variants": {
+        "cutout": "media/vocab-0417-cutout.webp",
+        "original": "media/vocab-0417-original.webp"
+      },
+      "variant_sha256": {
+        "main": "02678305db97ade57fc8445653f568e6755ac13accd315d3ee32fec063eb0dc2",
+        "cutout": "a8a7517ddc15fdfd016434ac7e81177f6c1e86daccca5fa1ab62c561e9fe6bdc",
+        "original": "31f4ebb83ff82218e2f87a96331de7358472bd38facfd4238e93cc4e04bbe418"
+      },
+      "priority": "alta",
+      "doubtful": true,
+      "reasons": [
+        "Revisar homogeneidad: el esmoquin incluye un retrato y queda cortado por abajo."
+      ],
+      "editorial_note": "Fotografía sintética generada localmente, pendiente de revisión humana. Objeto aislado con fondo transparente y sombra suave.",
+      "source_name": "tuxedo",
+      "source_meanings": [
+        "esmoquin"
+      ],
+      "translation_change": null,
+      "confusable_with": [],
+      "contexts": [],
+      "qa_checks": [
+        "significado reconocible",
+        "aspecto fotográfico",
+        "anatomía y estructura",
+        "color natural",
+        "texturas",
+        "partes blancas opacas",
+        "bordes, huecos y sombras",
+        "ausencia de logos y texto inventado"
+      ],
+      "source_image_sha256": "646ac34ae2e3de10f1f2a6d6bccb9bf87e2be2f5ed744034b2b776b3d97dbf91",
+      "photo_treatment": "cutout",
+      "cutout_method": "apple-vision",
+      "review": {
+        "word": "vocab-0417",
+        "image_sha256": "02678305db97ade57fc8445653f568e6755ac13accd315d3ee32fec063eb0dc2",
+        "status": "texto",
+        "comment": "Hay que quitar la cabeza de hombre.",
+        "revision": 6,
+        "updated_at": "2026-12-03T08:53:09.223Z"
+      }
+    }
+  ]
+}

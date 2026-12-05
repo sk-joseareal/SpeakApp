@@ -1,0 +1,76 @@
+Updating 1b94822..a7700ee
+Fast-forward
+ README.md                                          |   8 +
+ .../catalogo-revision.json                         | 163 ++++++++++++---------
+ data/image-review-vocabulary-samples/index.html    |  10 +-
+ .../media/vocab-0423-r4-cutout.webp                | Bin 0 -> 124934 bytes
+ .../media/vocab-0423-r4-main.webp                  | Bin 0 -> 124052 bytes
+ .../media/vocab-0423-r4-original.webp              | Bin 0 -> 141186 bytes
+ .../media/vocab-0431-r4-cutout.webp                | Bin 0 -> 127452 bytes
+ .../media/vocab-0431-r4-main.webp                  | Bin 0 -> 130664 bytes
+ .../media/vocab-0431-r4-original.webp              | Bin 0 -> 143836 bytes
+ .../media/vocab-0685-r4-cutout.webp                | Bin 0 -> 86596 bytes
+ .../media/vocab-0685-r4-main.webp                  | Bin 0 -> 88290 bytes
+ .../media/vocab-0685-r4-original.webp              | Bin 0 -> 124820 bytes
+ .../media/vocab-0717-r4-cutout.webp                | Bin 0 -> 61170 bytes
+ .../media/vocab-0717-r4-main.webp                  | Bin 0 -> 63434 bytes
+ .../media/vocab-0717-r4-original.webp              | Bin 0 -> 94282 bytes
+ .../revision-companera.zip                         | Bin 63275225 -> 63684026 bytes
+ 16 files changed, 110 insertions(+), 71 deletions(-)
+ create mode 100644 data/image-review-vocabulary-samples/media/vocab-0423-r4-cutout.webp
+ create mode 100644 data/image-review-vocabulary-samples/media/vocab-0423-r4-main.webp
+ create mode 100644 data/image-review-vocabulary-samples/media/vocab-0423-r4-original.webp
+ create mode 100644 data/image-review-vocabulary-samples/media/vocab-0431-r4-cutout.webp
+ create mode 100644 data/image-review-vocabulary-samples/media/vocab-0431-r4-main.webp
+ create mode 100644 data/image-review-vocabulary-samples/media/vocab-0431-r4-original.webp
+ create mode 100644 data/image-review-vocabulary-samples/media/vocab-0685-r4-cutout.webp
+ create mode 100644 data/image-review-vocabulary-samples/media/vocab-0685-r4-main.webp
+ create mode 100644 data/image-review-vocabulary-samples/media/vocab-0685-r4-original.webp
+ create mode 100644 data/image-review-vocabulary-samples/media/vocab-0717-r4-cutout.webp
+ create mode 100644 data/image-review-vocabulary-samples/media/vocab-0717-r4-main.webp
+ create mode 100644 data/image-review-vocabulary-samples/media/vocab-0717-r4-original.webp
+TAP version 13
+# Subtest: catalog updates preserve unchanged reviews and keep changed-image history without approving replacements
+ok 1 - catalog updates preserve unchanged reviews and keep changed-image history without approving replacements
+  ---
+  duration_ms: 42.456543
+  ...
+# Subtest: image review shares decisions, protects approved images and rejects stale writes
+ok 2 - image review shares decisions, protects approved images and rejects stale writes
+  ---
+  duration_ms: 205.745736
+  ...
+# Subtest: transparent samples keep collections and revisions isolated and protect all media variants
+ok 3 - transparent samples keep collections and revisions isolated and protect all media variants
+  ---
+  duration_ms: 69.853452
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 665.824236
+Use --update-env to update environment variables
+[PM2] Applying action restartProcessId on app [content](ids: [ 3 ])
+[PM2] [content](3) ✓
+┌────┬──────────────────┬─────────────┬─────────┬─────────┬──────────┬────────┬──────┬───────────┬──────────┬──────────┬──────────┬──────────┐
+│ id │ name             │ namespace   │ version │ mode    │ pid      │ uptime │ ↺    │ status    │ cpu      │ mem      │ user     │ watching │
+├────┼──────────────────┼─────────────┼─────────┼─────────┼──────────┼────────┼──────┼───────────┼──────────┼──────────┼──────────┼──────────┤
+│ 3  │ content          │ default     │ 0.1.0   │ fork    │ 3751633  │ 0s     │ 1    │ online    │ 0%       │ 32.1mb   │ ubuntu   │ disabled │
+│ 4  │ realtime         │ default     │ 0.1.0   │ fork    │ 3704323  │ 3h     │ 0    │ online    │ 0%       │ 59.3mb   │ ubuntu   │ disabled │
+│ 2  │ speakapp         │ default     │ 5.4.3   │ fork    │ 3704305  │ 3h     │ 0    │ online    │ 0%       │ 48.8mb   │ ubuntu   │ disabled │
+│ 7  │ webV4            │ default     │ 1.0.0   │ fork    │ 3745840  │ 21m    │ 0    │ online    │ 7.1%     │ 188.6mb  │ ubuntu   │ disabled │
+│ 1  │ webapp           │ default     │ 0.39.4  │ fork    │ 3704304  │ 3h     │ 0    │ online    │ 0%       │ 56.8mb   │ ubuntu   │ disabled │
+└────┴──────────────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
+Module
+┌────┬──────────────────────────────┬───────────────┬──────────┬──────────┬──────┬──────────┬──────────┬──────────┐
+│ id │ module                       │ version       │ pid      │ status   │ ↺    │ cpu      │ mem      │ user     │
+├────┼──────────────────────────────┼───────────────┼──────────┼──────────┼──────┼──────────┼──────────┼──────────┤
+│ 0  │ pm2-logrotate                │ 2.7.0         │ 3704293  │ online   │ 0    │ 0%       │ 62.1mb   │ ubuntu   │
+└────┴──────────────────────────────┴───────────────┴──────────┴──────────┴──────┴──────────┴──────────┴──────────┘
+{"copied":666,"changed":["vocab-0685","vocab-0717","vocab-0423","vocab-0431"]}
+a7700ee8ca632dcff19b3ee17f42f77e1dc794d0

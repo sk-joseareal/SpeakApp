@@ -1,0 +1,26 @@
+{
+  "vocabulary_json_exact_match": true,
+  "approved_images_referenced": 670,
+  "images_checked": [
+    {
+      "key": "vocab-0423",
+      "status": 200,
+      "approved_bytes_match": true
+    },
+    {
+      "key": "vocab-0431",
+      "status": 200,
+      "approved_bytes_match": true
+    },
+    {
+      "key": "vocab-0685",
+      "status": 200,
+      "approved_bytes_match": true
+    },
+    {
+      "key": "vocab-0717",
+      "status": 200,
+      "approved_bytes_match": true
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "ready_for_review": true,
+  "checked_images": {
+    "vocab-0057": {
+      "source_sha256": "5f20c62bd3728954b43ccfbd2962ada34a6a81c8d88ccb0255e0117ed3c8dd4c",
+      "main_sha256": "77c34e5f42f90269548a489adee95ba01265c1e1b05f26b88af62c5e1ebc6eca",
+      "reviewed_on": [
+        "white",
+        "navy"
+      ],
+      "status": "ready-for-human-review"
+    },
+    "vocab-0152": {
+      "source_sha256": "38bcd08ff12e33554e96dd8f5971732701b5abecc468fd2a4b9751348df247bf",
+      "main_sha256": "956bd2a15d360a9d109c6c7389fa444bb704016f93bd1c5e7aa46629238db9d3",
+      "reviewed_on": [
+        "white",
+        "navy"
+      ],
+      "status": "ready-for-human-review"
+    },
+    "vocab-0186": {
+      "source_sha256": "bad6920d2ed72faa26747f7adb374c86a81452b623ed815bd76e36d57a2b9814",
+      "main_sha256": "106dda77a321f48925fa88b67c18744bbe34cd4d1a395673481f73f70c731782",
+      "reviewed_on": [
+        "white",
+        "navy"
+      ],
+      "status": "ready-for-human-review"
+    },
+    "vocab-0192": {
+      "source_sha256": "c88a3426ed09aec64e755a54cdd7f71f52b4d282a51c15f363169915e2eb1dad",
+      "main_sha256": "b2ebe9bfa500ecfe29cb20888329314bf1949a5c8c091c5b12d4235806e20be0",
+      "reviewed_on": [
+        "white",
+        "navy"
+      ],
+      "status": "ready-for-human-review"
+    },
+    "vocab-0315": {
+      "source_sha256": "ce8639a32feb08e0e2bf3c0c7cb55fd8f9bf891600a50eb94ad0a4fb4ffa0618",
+      "main_sha256": "df23f663e747cd667c381c505b80af21a3ef7c02290b401121b04d51d89d711e",
+      "reviewed_on": [
+        "white",
+        "navy"
+      ],
+      "status": "ready-for-human-review"
+    },
+    "vocab-0429": {
+      "source_sha256": "2b2904d5385744631899803f10f7028a18213034c512e11ad36ba2fc0faad985",
+      "main_sha256": "712a3ba501dde72080d8d3cda340c38e6eba703221c977cb6c9ad5c0b1ff2e30",
+      "reviewed_on": [
+        "white",
+        "navy"
+      ],
+      "status": "ready-for-human-review"
+    },
+    "vocab-0430": {
+      "source_sha256": "bdf5ccc2f5a7649437772ff92972d7aad18d2cfa52e26e4a6459e9e7997af1c9",
+      "main_sha256": "d50fdefd96c06b62ff5e9ff15d041dc9f5f7b00d547c7e15aad2ee98445e5a6e",
+      "reviewed_on": [
+        "white",
+        "navy"
+      ],
+      "status": "ready-for-human-review"
+    },
+    "vocab-0580": {
+      "source_sha256": "e966fbf033ef9f87df2451e0602051dd9c2dc156c5b20ab0400b2a01b9637734",
+      "main_sha256": "c7005b7e7648542bc156b3644e60ee2f75b944cf9f9028916f42f5846a00c110",
+      "reviewed_on": [
+        "white",
+        "navy"
+      ],
+      "status": "ready-for-human-review"
+    },
+    "vocab-0614": {
+      "source_sha256": "f1340fdb40fb60d66ab35d8f794be84051f0ea31fc3cf032007d7cb2ae9f6af8",
+      "main_sha256": "86b13617da47533bd326fe4af030eef88b27c4f0648937388477d976c1d7cbeb",
+      "reviewed_on": [
+        "white",
+        "navy"
+      ],
+      "status": "ready-for-human-review"
+    },
+    "vocab-0644": {
+      "source_sha256": "7c67de218927d37a2dc9f1fd81860d417ddf10be487fa3b65e525c2985d1e335",
+      "main_sha256": "6f66362c8be36e11c4cbd499b13586e1ba3a79b5d4b1f8489956d3a4bce5ff37",
+      "reviewed_on": [
+        "white",
+        "navy"
+      ],
+      "status": "ready-for-human-review"
+    }
+  },
+  "notes": {
+    "vocab-0057": "Busto con anatomía conectada y el hombro señalado con un contorno; comprobar si se identifica mejor el término.",
+    "vocab-0152": "Conchas gris arena, conservando el relieve y la transparencia.",
+    "vocab-0186": "Interior oscurecido hacia tonos rojizos; forma y transparencia conservadas.",
+    "vocab-0192": "Nueva composición con costillar de carne y extremos cortos de los huesos.",
+    "vocab-0315": "Casco y franjas rojos; se conserva el centro claro de las bandas reflectantes.",
+    "vocab-0429": "Puerta única cerrada con marco, bisagras y una manilla.",
+    "vocab-0430": "Pulsador de timbre independiente; ya no aparece una puerta completa.",
+    "vocab-0580": "Gafas alineadas con la altura e inclinación de ambos ojos; resto del personaje conservado.",
+    "vocab-0614": "Zona azul del cerebro cambiada a rojo; cruz médica conservada.",
+    "vocab-0644": "Mano con agarre de escritura; hoja blanca opaca también sobre fondo oscuro."
+  }
+}

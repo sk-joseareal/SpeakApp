@@ -1,0 +1,123 @@
+{
+  "count": 5,
+  "style_reference": "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp",
+  "entries": [
+    {
+      "id": 57,
+      "key": "vocab-0057",
+      "name": "shoulder",
+      "topic_id": 3,
+      "kind": "regenerated",
+      "review_request": {
+        "word": "vocab-0057",
+        "image_sha256": "28f6e51adae3c498771c8add444fdcff24e42cb78a9f0935b75fb5ac75f1c16e",
+        "status": "texto",
+        "comment": "Está completamente mal.",
+        "revision": 4,
+        "updated_at": "2026-12-03T15:43:39.264Z"
+      },
+      "subject": "A normal human upper-body bust of a young adult, facing forward, head, neck, BOTH shoulders and upper chest physically connected with natural anatomy, sleeveless neutral beige vest. Arms extend naturally downwards, cropped at mid-upper-arm. Clearly show rounded shoulder joints. No detached body parts or angular cutouts. A small simple orange ring marks only the left shoulder joint.",
+      "guide": "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp",
+      "prompt": "Create a polished rounded 3D cartoon educational vocabulary illustration, smooth gradients, soft toy-like volume, natural material colors, gentle studio light, matching the rendering style of image 1 ONLY. Do not copy the subject of image 1. Subject: A normal human upper-body bust of a young adult, facing forward, head, neck, BOTH shoulders and upper chest physically connected with natural anatomy, sleeveless neutral beige vest. Arms extend naturally downwards, cropped at mid-upper-arm. Clearly show rounded shoulder joints. No detached body parts or angular cutouts. A small simple orange ring marks only the left shoulder joint. Plain pure white background, centered composition, generous margin, no text, logo or watermark.",
+      "references": [
+        "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp"
+      ],
+      "production_gate": "review-with-text",
+      "editorial_note": ""
+    },
+    {
+      "id": 192,
+      "key": "vocab-0192",
+      "name": "ribs",
+      "topic_id": 10,
+      "kind": "regenerated",
+      "review_request": {
+        "word": "vocab-0192",
+        "image_sha256": "323e896b28d76e1aa2cba5caa978b68c9f3a6a933c502cfbb2f8f77282726d41",
+        "status": "texto",
+        "comment": "No parecen costillas, la verdad.",
+        "revision": 3,
+        "updated_at": "2026-12-03T15:39:58.804Z"
+      },
+      "subject": "A rack of pork spare ribs, viewed from the inner bone side at a three-quarter angle. The reference shows correct rib anatomy: many short parallel curved ribs joined naturally by meat. Make a small section of five clearly separated ribs with reddish-brown roasted meat between the short ivory bones, on a simple white plate. Preserve the believable real rib structure of image 2, simplified into rounded cartoon volume. No smooth rectangular slab, no log, no ladder, no long chop handles.",
+      "guide": "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/vocabulary/app-review-round-03/guides/ribs-reference.jpg",
+      "prompt": "Create a polished rounded 3D cartoon educational vocabulary illustration, smooth gradients, soft toy-like volume, natural material colors, gentle studio light, matching the rendering style of image 1 ONLY. Do not copy the subject of image 1. Image 2 guides the anatomy and pose only, not the photographic appearance. Subject: A rack of pork spare ribs, viewed from the inner bone side at a three-quarter angle. The reference shows correct rib anatomy: many short parallel curved ribs joined naturally by meat. Make a small section of five clearly separated ribs with reddish-brown roasted meat between the short ivory bones, on a simple white plate. Preserve the believable real rib structure of image 2, simplified into rounded cartoon volume. No smooth rectangular slab, no log, no ladder, no long chop handles. Plain pure white background, centered composition, generous margin, no text, logo or watermark.",
+      "references": [
+        "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0183-r2-original.webp",
+        "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/vocabulary/app-review-round-03/guides/ribs-reference.jpg"
+      ],
+      "production_gate": "visual-review",
+      "editorial_note": ""
+    },
+    {
+      "id": 429,
+      "key": "vocab-0429",
+      "name": "door",
+      "topic_id": 22,
+      "kind": "regenerated",
+      "review_request": {
+        "word": "vocab-0429",
+        "image_sha256": "db830474c89f307bbd5de4248ef7ffff55e941b58da14f890aef1fc459877fe4",
+        "status": "texto",
+        "comment": "La puerta es muy rara.",
+        "revision": 3,
+        "updated_at": "2026-12-03T15:44:33.275Z"
+      },
+      "subject": "One ordinary CLOSED single wooden front door in a simple rectangular frame, four rectangular inset panels, ONE brass lever handle on the right, hinges on the left. Straight ordinary geometry, front view with tiny depth. No double door, no saloon doors, no window.",
+      "guide": "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp",
+      "prompt": "Create a polished rounded 3D cartoon educational vocabulary illustration, smooth gradients, soft toy-like volume, natural material colors, gentle studio light, matching the rendering style of image 1 ONLY. Do not copy the subject of image 1. Subject: One ordinary CLOSED single wooden front door in a simple rectangular frame, four rectangular inset panels, ONE brass lever handle on the right, hinges on the left. Straight ordinary geometry, front view with tiny depth. No double door, no saloon doors, no window. Plain pure white background, centered composition, generous margin, no text, logo or watermark.",
+      "references": [
+        "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp"
+      ],
+      "production_gate": "visual-review",
+      "editorial_note": ""
+    },
+    {
+      "id": 430,
+      "key": "vocab-0430",
+      "name": "doorbell",
+      "topic_id": 22,
+      "kind": "regenerated",
+      "review_request": {
+        "word": "vocab-0430",
+        "image_sha256": "e97baea5bebba635196aac0f9d65df06331aaef01acc895c6f3fd65466da0daf",
+        "status": "texto",
+        "comment": "Eso no es un timbre.",
+        "revision": 3,
+        "updated_at": "2026-12-03T15:44:45.252Z"
+      },
+      "subject": "A close-up of ONE ordinary wall-mounted doorbell push button: a small vertical ivory rectangular plate, one circular silver push button at its center, tiny embossed bell symbol above the button. Slight three-quarter view. The whole illustration is just this small standalone doorbell unit, isolated. No door, no house, no camera.",
+      "guide": "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp",
+      "prompt": "Create a polished rounded 3D cartoon educational vocabulary illustration, smooth gradients, soft toy-like volume, natural material colors, gentle studio light, matching the rendering style of image 1 ONLY. Do not copy the subject of image 1. Subject: A close-up of ONE ordinary wall-mounted doorbell push button: a small vertical ivory rectangular plate, one circular silver push button at its center, tiny embossed bell symbol above the button. Slight three-quarter view. The whole illustration is just this small standalone doorbell unit, isolated. No door, no house, no camera. Plain pure white background, centered composition, generous margin, no text, logo or watermark.",
+      "references": [
+        "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp"
+      ],
+      "production_gate": "visual-review",
+      "editorial_note": ""
+    },
+    {
+      "id": 644,
+      "key": "vocab-0644",
+      "name": "writing",
+      "topic_id": 30,
+      "kind": "regenerated",
+      "review_request": {
+        "word": "vocab-0644",
+        "image_sha256": "b825b933f1ba595e8ffd286b9d09b038ea710c6c8e97b4fce8f09a1d10021e1f",
+        "status": "texto",
+        "comment": "La mano está mal.",
+        "revision": 3,
+        "updated_at": "2026-12-03T15:45:25.514Z"
+      },
+      "subject": "A close-up of ONE anatomically correct right hand writing with a pencil on a white sheet of paper, using the natural tripod pencil grip shown in image 2. Thumb and index hold the pencil, middle finger supports it, ring and little fingers curl naturally against the page. A short connected forearm enters from the right. No detached fingers, no mitten, no extra hand, no face or torso.",
+      "guide": "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-photos/media/vocab-0644-original.webp",
+      "prompt": "Create a polished rounded 3D cartoon educational vocabulary illustration, smooth gradients, soft toy-like volume, natural material colors, gentle studio light, matching the rendering style of image 1 ONLY. Do not copy the subject of image 1. Image 2 guides the anatomy and pose only, not the photographic appearance. Subject: A close-up of ONE anatomically correct right hand writing with a pencil on a white sheet of paper, using the natural tripod pencil grip shown in image 2. Thumb and index hold the pencil, middle finger supports it, ring and little fingers curl naturally against the page. A short connected forearm enters from the right. No detached fingers, no mitten, no extra hand, no face or torso. Plain pure white background, centered composition, generous margin, no text, logo or watermark.",
+      "references": [
+        "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp",
+        "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-photos/media/vocab-0644-original.webp"
+      ],
+      "production_gate": "visual-review",
+      "editorial_note": ""
+    }
+  ]
+}

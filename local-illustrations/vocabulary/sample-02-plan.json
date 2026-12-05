@@ -1,0 +1,70 @@
+{
+  "style_id": "sessions-rounded-3d-v1",
+  "count": 2,
+  "entries": [
+    {
+      "id": 307,
+      "key": "vocab-0307",
+      "prompt": "Create a new standalone vocabulary illustration for a language-learning app. Use the reference image only as an art-style guide: polished rounded 3D cartoon, soft toy-like volume, smooth gradients, vivid royal blue and warm orange accents, soft studio light, gentle contact shadow, friendly expressive faces when relevant. Replace the reference scene completely with the requested subject. One clear centered composition on plain white, with generous margins, all parts visible. Readable as a small app card. No words, letters, labels, logos, borders or watermark. Subject: One friendly adult woman doctor with short brown hair and a bare uncovered head, wearing a white coat over royal-blue clothing, a stethoscope hanging around her neck. She gently examines an adult patient's forearm at a small consultation table. Clear professional interaction, two people only, no text. Ears are completely uncovered: no headphones, no ear defenders, no headset or headband. Do not copy the reference headphones, headband, pencil or paper. No headphones or headset unless the named activity specifically requires them. Preserve the real identifying colors and functional details of the subject; blue and orange are accents only when appropriate, not a recoloring of nature or anatomy.",
+      "command": [
+        "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/.venv/bin/mflux-generate-flux2-edit",
+        "--model",
+        "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/.cache/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/snapshots/e7b7dc27f91deacad38e78976d1f2b499d76a294",
+        "--base-model",
+        "flux2-klein-4b",
+        "--quantize",
+        "4",
+        "--low-ram",
+        "--compute-precision",
+        "float16",
+        "--width",
+        "512",
+        "--height",
+        "512",
+        "--steps",
+        "4",
+        "--seed",
+        "42",
+        "--image-paths",
+        "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/reference-512.png",
+        "--prompt",
+        "Create a new standalone vocabulary illustration for a language-learning app. Use the reference image only as an art-style guide: polished rounded 3D cartoon, soft toy-like volume, smooth gradients, vivid royal blue and warm orange accents, soft studio light, gentle contact shadow, friendly expressive faces when relevant. Replace the reference scene completely with the requested subject. One clear centered composition on plain white, with generous margins, all parts visible. Readable as a small app card. No words, letters, labels, logos, borders or watermark. Subject: One friendly adult woman doctor with short brown hair and a bare uncovered head, wearing a white coat over royal-blue clothing, a stethoscope hanging around her neck. She gently examines an adult patient's forearm at a small consultation table. Clear professional interaction, two people only, no text. Ears are completely uncovered: no headphones, no ear defenders, no headset or headband. Do not copy the reference headphones, headband, pencil or paper. No headphones or headset unless the named activity specifically requires them. Preserve the real identifying colors and functional details of the subject; blue and orange are accents only when appropriate, not a recoloring of nature or anatomy.",
+        "--output",
+        "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/vocabulary/outputs/sample-02/vocab-0307.png",
+        "--make-conf"
+      ]
+    },
+    {
+      "id": 590,
+      "key": "vocab-0590",
+      "prompt": "Create a new standalone vocabulary illustration for a language-learning app. Use the reference image only as an art-style guide: polished rounded 3D cartoon, soft toy-like volume, smooth gradients, vivid royal blue and warm orange accents, soft studio light, gentle contact shadow, friendly expressive faces when relevant. Replace the reference scene completely with the requested subject. One clear centered composition on plain white, with generous margins, all parts visible. Readable as a small app card. No words, letters, labels, logos, borders or watermark. Subject: One friendly adult man with short brown hair, bare head and uncovered ears, wearing a royal-blue sweater, in clear side profile. He is coughing into the INSIDE OF HIS BENT ELBOW: upper arm points forward, elbow raised to mouth height, forearm angles up away from the face. His mouth meets the inner elbow, not his hand. Both hands are far from the mouth. The other arm hangs relaxed. No headphones, no headset, no headband, no visible germs, no text. Show upper body and make the bent-elbow gesture unmistakable. Do not copy the reference headphones, headband, pencil or paper. No headphones or headset unless the named activity specifically requires them. Preserve the real identifying colors and functional details of the subject; blue and orange are accents only when appropriate, not a recoloring of nature or anatomy.",
+      "command": [
+        "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/.venv/bin/mflux-generate-flux2-edit",
+        "--model",
+        "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/.cache/huggingface/hub/models--black-forest-labs--FLUX.2-klein-4B/snapshots/e7b7dc27f91deacad38e78976d1f2b499d76a294",
+        "--base-model",
+        "flux2-klein-4b",
+        "--quantize",
+        "4",
+        "--low-ram",
+        "--compute-precision",
+        "float16",
+        "--width",
+        "512",
+        "--height",
+        "512",
+        "--steps",
+        "4",
+        "--seed",
+        "42",
+        "--image-paths",
+        "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/reference-512.png",
+        "--prompt",
+        "Create a new standalone vocabulary illustration for a language-learning app. Use the reference image only as an art-style guide: polished rounded 3D cartoon, soft toy-like volume, smooth gradients, vivid royal blue and warm orange accents, soft studio light, gentle contact shadow, friendly expressive faces when relevant. Replace the reference scene completely with the requested subject. One clear centered composition on plain white, with generous margins, all parts visible. Readable as a small app card. No words, letters, labels, logos, borders or watermark. Subject: One friendly adult man with short brown hair, bare head and uncovered ears, wearing a royal-blue sweater, in clear side profile. He is coughing into the INSIDE OF HIS BENT ELBOW: upper arm points forward, elbow raised to mouth height, forearm angles up away from the face. His mouth meets the inner elbow, not his hand. Both hands are far from the mouth. The other arm hangs relaxed. No headphones, no headset, no headband, no visible germs, no text. Show upper body and make the bent-elbow gesture unmistakable. Do not copy the reference headphones, headband, pencil or paper. No headphones or headset unless the named activity specifically requires them. Preserve the real identifying colors and functional details of the subject; blue and orange are accents only when appropriate, not a recoloring of nature or anatomy.",
+        "--output",
+        "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/vocabulary/outputs/sample-02/vocab-0590.png",
+        "--make-conf"
+      ]
+    }
+  ]
+}

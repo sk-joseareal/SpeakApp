@@ -1,0 +1,51 @@
+{
+  "vocab-0028": {
+    "references": [
+      "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp",
+      "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/vocabulary/app-review-round-02/guides/arm.png"
+    ],
+    "prompt": "Image 1 is ONLY the polished rounded 3D cartoon rendering style. Image 2 is ONLY the exact anatomical pose guide. Refine the guide into the same smooth rounded 3D cartoon illustration, preserving its anatomical connections. One complete simple anatomically coherent human arm from the rounded shoulder cap through the elbow to a relaxed closed hand. The upper arm descends vertically; the forearm extends horizontally to the right in a natural ninety-degree elbow bend. Show the entire arm, not a close-up hand. Natural warm peach skin, soft shading, white background, no text, blue skin, extra limbs or photographic skin texture."
+  },
+  "vocab-0029": {
+    "references": [
+      "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp",
+      "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/vocabulary/app-review-round-02/guides/armpit.png"
+    ],
+    "prompt": "Image 1 is ONLY the polished rounded 3D cartoon rendering style. Image 2 is ONLY the exact anatomical pose guide. Refine the guide into the same smooth rounded 3D cartoon illustration, preserving its anatomical connections. Close educational detail of the exposed armpit beneath ONE naturally raised upper arm. The arm is connected to its shoulder on the same side of the torso. Crop includes shoulder, side of torso and the raised upper arm only, no bent forearm, hand or face. Plain modest light sleeveless top. The armpit hollow is centered and clear. Natural warm peach skin, soft shading, white background, no text, blue skin, extra limbs or photographic skin texture."
+  },
+  "vocab-0057": {
+    "references": [
+      "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp",
+      "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/vocabulary/app-review-round-02/guides/shoulder.png"
+    ],
+    "prompt": "Image 1 is only the polished rounded 3D cartoon rendering style. Image 2 is the shoulder and neck shape guide. Create a smooth rounded 3D educational shoulder detail: the neck rises at the upper left and meets a single rounded shoulder dome at the right, with the upper arm descending on the right. Show enough neck and upper arm to identify the shoulder clearly. Warm natural skin, white background with a clear margin, no whole head, hand, knee, extra limb, text or photo texture."
+  },
+  "vocab-0601": {
+    "references": [
+      "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp",
+      "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/vocabulary/app-review-round-02/guides/infection.png"
+    ],
+    "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Close detail of a small localized red irritated patch on forearm skin, with a simple magnifying glass showing a few tiny rounded green germ shapes. Clear educational context for infection, non-graphic, no blood or text. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions. Follow the simple layout of image 2: one forearm with localized red irritation and one magnifying glass showing green germ shapes. No person, head, blue body or floating medical cross."
+  },
+  "vocab-0602": {
+    "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Close detail of one mildly swollen red knee joint on a warm-skinned leg, localized warm red tint around the swelling, simple non-graphic educational illustration of inflammation. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+    "guide": "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-photos/media/vocab-0602-original.webp"
+  },
+  "vocab-0578": {
+    "references": [
+      "/Users/r34lp0w3r/Dev/sokinternet/content/data/image-review-vocabulary-samples/media/vocab-0668-original.webp",
+      "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/vocabulary/app-review-round-02/guides/asthma.png"
+    ],
+    "prompt": "Image 1 is only the polished rounded 3D cartoon art style. Image 2 fixes the simple two-object layout. A concerned unwell cartoon adult bust with pursed open lips and visible breathing difficulty at the left, and ONE clearly recognizable asthma puffer at the right. The inhaler has a short L-shaped turquoise plastic body, a short mouthpiece at the bottom, and a silver medicine canister projecting from its top. The portrait is cropped above the arms: NO hands or arms visible. Gentle studio light, smooth rounded toy-like volume, natural warm skin and brown hair, white background, no smile, syringe, toothbrush, extra body parts, words or labels."
+  },
+  "vocab-0584": {
+    "references": [
+      "/Users/r34lp0w3r/Dev/sokinternet/speakapp/local-illustrations/vocabulary/app-review-round-02/outputs/vocab-0048.png"
+    ],
+    "prompt": "Edit this existing rounded 3D cartoon head in side profile. Add ONE localized mild reddish swollen bump on the EXPOSED forehead above the eyebrow and below the hairline, continuous with the skin. A broad gentle swelling that subtly bulges the forehead outline, not a separate ball, bead, button, jewel, sticker or dot on the hair. Keep the same head, brown hair, natural skin, art style, white background and profile pose. Concerned neutral expression, not smiling. No text or other props."
+  },
+  "vocab-0192": {
+    "references": [],
+    "prompt": "A polished rounded 3D cartoon food illustration for an English vocabulary app. One appetizing rack of barbecue pork spare ribs lying FLAT diagonally on a simple white platter, seen from above at a three-quarter angle. A single connected slab of glazed reddish-brown roasted meat covers most of the curved ribs; only short ivory bone ends protrude from one edge. The whole rack lies on the plate. Smooth toy-like volume and soft gradients, natural food colors, restrained detail, gentle studio light and contact shadow, pure white background. No upright meat board, long exposed poles, dog-bone shapes, face, text, logo or blue food."
+  }
+}

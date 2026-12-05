@@ -1,0 +1,17 @@
+{
+  "status": "drafts-pending-human-approval",
+  "selected_gallery": "outputs/sample-02/index.html",
+  "notes": {
+    "145": "Lectura clara como queso genérico; no usar esta misma escena para distinguir variedades específicas.",
+    "9": "Hoja lobulada y bellotas apoyan la lectura de roble. Revisar la fidelidad botánica antes de producir todos los árboles.",
+    "80": "Elefante reconocible y estilo coherente. El interior de las orejas tiene un acento naranja estilizado.",
+    "40": "Ojo reconocible con anatomía muy simplificada; mantener el término escrito y revisar las demás partes del cuerpo por separado.",
+    "491": "Buena lectura de cama y buena continuidad de paleta.",
+    "307": "REQUIERE AJUSTE: la variante elimina los auriculares, pero recorta al paciente y aprieta el encuadre. Simplificar a una sola figura o repetir con más margen. No publicar todavía.",
+    "663": "El emblema y las estanterías sugieren biblioteca; comprobar a tamaño pequeño que no se confunda con librería.",
+    "134": "Bicicleta reconocible; comprobar piezas y mecánica si se requiere detalle didáctico.",
+    "590": "REQUIERE AJUSTE: la variante elimina los auriculares, pero sigue mostrando la mano junto a la boca en lugar del codo solicitado. Se reconoce la tos, pero no es la escena prevista. No publicar todavía.",
+    "561": "Guitarra reconocible. Revisar cuerdas, clavijas y detalles del instrumento antes de aprobar: el generador no garantiza su número exacto."
+  },
+  "needs_revision_ids": [307, 590]
+}

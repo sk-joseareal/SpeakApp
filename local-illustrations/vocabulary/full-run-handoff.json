@@ -1,0 +1,28 @@
+{
+  "task": "Generate 660 remaining vocabulary images locally, preserve current ten byte-for-byte, expand dashboard to 670 for human review",
+  "workspace": "/Users/r34lp0w3r/Dev/sokinternet",
+  "run": "speakapp/local-illustrations/vocabulary/outputs/full-02",
+  "generation_session_id": null,
+  "cutout_session_id": null,
+  "generation_command": "speakapp/local-illustrations/.venv/bin/python speakapp/local-illustrations/vocabulary/generate_full.py --cli-only",
+  "cutout_command": "speakapp/local-illustrations/.venv/bin/python speakapp/local-illustrations/vocabulary/prepare_full_transparency.py --watch",
+  "important": "Do not finish after merely launching. Wait until all 660 originals and transparent outputs exist, repair failures, inspect contact sheets, build and deploy full dashboard. No subagents authorized. Preserve samples from outputs/full-02/preserved-samples.json and all remote SQLite decisions. full-01 was a rejected pilot with ambiguous generic seafood prompts; full-02 has 660 concrete descriptors in full-scenes.txt. Current CLI 26 seconds/image; Mac on AC and caffeinate active.",
+  "dashboard_builder": "content/scripts/prepare-full-vocabulary-review.py; --partial uses content/tmp/vocabulary-full-preview without changing production assets; strict default requires all660",
+  "dashboard_changes": "Topic filter, scope samples, lazy image loading implemented and locally checked; carry-image-review-decisions.js now supports adding new IDs and retains old decisions; tests 3 passed. Need final server.js title 670, parent hint already edited. Nothing deployed this turn.",
+  "remote": "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes adm.00.ext, /opt/content; node/pm2 /home/ubuntu/.nvm/versions/node/v22.14.0/bin; DB /opt/content/data/content.db; current last published content commit b72f29c",
+  "next": [],
+  "last_note": "660 originales y recortes validados; 31 hojas de contacto inspeccionadas; suelo regenerado; 670 imágenes publicadas conservando 10 muestras y 147 decisiones anteriores.",
+  "transparency_session_id": null,
+  "updated_at": "2026-12-02T17:01:34.156874+00:00",
+  "note": "Transparency watcher restarted to preserve mirror interiors; completed exports retained.",
+  "status": "complete-deployed",
+  "deployment": {
+    "commit": "d778d0c99fef54d4040be3b52d6054fd9b0ddd82",
+    "catalog_sha256": "2fe07bcdea54acaa90a804b462cf479acfd074499e0b57f84999adcc2875cd43",
+    "backup": "/opt/content/backups/vocabulary-full-20261202T165637Z",
+    "url": "https://admin.curso-ingles.com/?tab=image-review&collection=vocabulary-samples",
+    "new": 660,
+    "preserved": 10,
+    "total": 670
+  }
+}

@@ -1,0 +1,2063 @@
+{
+  "mode": "Local MLX/MFLUX and deterministic local corrections",
+  "count": 94,
+  "approved_preserved": 572,
+  "unchanged_pending": [
+    {
+      "key": "vocab-0685",
+      "reason": "La piel morada del higo es natural; no convertirla indiscriminadamente."
+    },
+    {
+      "key": "vocab-0717",
+      "reason": "El cuello morado del nabo es natural; no convertirlo indiscriminadamente."
+    },
+    {
+      "key": "vocab-0423",
+      "reason": "Reflejos azules suaves propios del espejo; no hay superficie azul oscura incorrecta."
+    },
+    {
+      "key": "vocab-0431",
+      "reason": "Suelo de baldosas ya en tonos rojizos; no requiere cambio cromático."
+    }
+  ],
+  "entries": [
+    {
+      "word": "vocab-0170",
+      "label": "sardines",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0170-main.webp": "c41ac1ed642207a4c51cc47b7b1ef31e63d9ca215117674b7d64a1a86f29cd68",
+        "vocab-0170-cutout.webp": "973703c83434a3a638baa29ad4c5d04ef866cc3dbb13d4c27cf1efc6796b60fa",
+        "vocab-0170-original.webp": "84269182f196ba3d18d6e8485746698e90f6c94cba7ef2480adea627bd03c4a0"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0170-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Exactly two whole sardines side by side, each with ONE head at one end and ONE tail at the other. Natural silver-gray fish with dark gray backs, no headless fish or double tails. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0183",
+      "label": "goat",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0183-main.webp": "f58db3cc605fa7c3f4cf43c271bb518a0a028c99e28235232bc94e9cac506833",
+        "vocab-0183-cutout.webp": "69a7bf3cc22474c45530be903c95027350c3d0c23451324dfca694baecc6af29",
+        "vocab-0183-original.webp": "4a0ed9ec450d53d3e388f4de00ce33ba3f6e9a7c087b5efa565d8f9341a193bb"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0183-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: A recognizable cooked goat-meat dish: two browned roasted bone-in goat chops on a small plain white plate. Clear meat fibers and rib bones, no anonymous dark cubes. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0192",
+      "label": "ribs",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0192-main.webp": "323e896b28d76e1aa2cba5caa978b68c9f3a6a933c502cfbb2f8f77282726d41",
+        "vocab-0192-cutout.webp": "d97f7299bdf8cab27aeb2b103fc1ff866ec67ad911c4a8782d24407458e6873a",
+        "vocab-0192-original.webp": "59687586418e0aaef10ae56cc7da6b3ac528b2ec346ec0ff05d743a03af2eeca"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0192-r2-main.webp",
+      "prompt": "A polished rounded 3D cartoon food illustration for an English vocabulary app. One appetizing rack of barbecue pork spare ribs lying FLAT diagonally on a simple white platter, seen from above at a three-quarter angle. A single connected slab of glazed reddish-brown roasted meat covers most of the curved ribs; only short ivory bone ends protrude from one edge. The whole rack lies on the plate. Smooth toy-like volume and soft gradients, natural food colors, restrained detail, gentle studio light and contact shadow, pure white background. No upright meat board, long exposed poles, dog-bone shapes, face, text, logo or blue food.",
+      "attempt": 3
+    },
+    {
+      "word": "vocab-0193",
+      "label": "roast meat",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0193-main.webp": "d68a6658ddc18515e200065607c24515ce169bb67d5880a487021f557adc861d",
+        "vocab-0193-cutout.webp": "bed473637634bc96cd7426e3bfece7eb28edcbec62033dff2e7f08dcc0536652",
+        "vocab-0193-original.webp": "308dcefcb42948ccd9eeda13822c32912933523c97b3b9f100cd7de421d32a90"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0193-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: One appetizing browned roast beef joint with two slices showing warm pink meat inside, white platter, no blue food. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0268",
+      "label": "cocoa",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0268-main.webp": "5d41310ad03b1c8819ee54e5d987495f4dc142660f68de9c6a8d7d1ac11c8066",
+        "vocab-0268-cutout.webp": "2c69ba1995ddf902b4972e0023082b95a1c79e5d4a038ceb99dd58c60d8e1203",
+        "vocab-0268-original.webp": "88d0ed5c6a96d410e4741a8365173d03b02585ce3c1d33ac649a9eddb0c2ff05"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0268-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: One warm cocoa DRINK in a simple cream mug with one handle, visible milk-chocolate brown liquid, small wisp of steam. No dry cocoa powder pile. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0697",
+      "label": "mango",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0697-main.webp": "a5a2910409f6761674b423264264bdb0b08d854a686530e9e526cd62b725706c",
+        "vocab-0697-cutout.webp": "d092eeb562de941d2b87af9ba20ec83144edbc29d8d049c8c68838cdd0348d3b",
+        "vocab-0697-original.webp": "24c054a0bd8b9245e09938212a5e7b60656b4b5e597f5bcc6aa3193252db21b6"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0697-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: One whole red-yellow mango next to a cut mango cheek scored into chunky rectangular golden-yellow cubes. Solid juicy mango flesh, no radial citrus segments. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0027",
+      "label": "ankle",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0027-main.webp": "dc2fa8fe798d15d393787d412b6b6ac5b2384e12e25a99b732a50e45c8b9dd12",
+        "vocab-0027-cutout.webp": "293466a0591dd0eef4f3985fd0fac5ddfed556d59931c37e17feb96cc4385f36",
+        "vocab-0027-original.webp": "51b5eae4ac986572fc6e70bab05d52605492d4d7b1ffbb139ce05246b739df49"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0027-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Close detail of a normal human ankle and heel, showing the joint where the lower leg meets the foot, natural warm skin. No extra toes. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0028",
+      "label": "arm",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0028-main.webp": "7ff7cd0c332e28ce111ee39feaded59782c5613aed89a66bcbd32a9488ae6a98",
+        "vocab-0028-cutout.webp": "1cf76cd79e7d1e2b189b9f7deaf540273354b65c78dc0de59d252d9a11b6cfd9",
+        "vocab-0028-original.webp": "aee103fff346ca6e434c3621e121e28adcd86f2138d2da62701b02460494cb2e"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0028-r2-main.webp",
+      "prompt": "Image 1 is ONLY the polished rounded 3D cartoon rendering style. Image 2 is ONLY the exact anatomical pose guide. Refine the guide into the same smooth rounded 3D cartoon illustration, preserving its anatomical connections. One complete simple anatomically coherent human arm from the rounded shoulder cap through the elbow to a relaxed closed hand. The upper arm descends vertically; the forearm extends horizontally to the right in a natural ninety-degree elbow bend. Show the entire arm, not a close-up hand. Natural warm peach skin, soft shading, white background, no text, blue skin, extra limbs or photographic skin texture.",
+      "attempt": 2
+    },
+    {
+      "word": "vocab-0029",
+      "label": "armpit",
+      "kind": "regenerated",
+      "method": "local-white-background-matte",
+      "files": {
+        "vocab-0029-main.webp": "3cd5bbf3d72023ffac21d79d4fc21fbb8f774a89eff0ad5499b0e0e9ded59d2a",
+        "vocab-0029-cutout.webp": "77876732b6ea9f29a37fcf5d9d717ea05cb3cc872296b0bb7756852e6f089b60",
+        "vocab-0029-original.webp": "eeca9b856dfca2bbdf9ffe85ffde7652f8639b103dbe1f2132ba191ddc294c9f"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0029-r2-main.webp",
+      "prompt": "Image 1 is ONLY the polished rounded 3D cartoon rendering style. Image 2 is ONLY the exact anatomical pose guide. Refine the guide into the same smooth rounded 3D cartoon illustration, preserving its anatomical connections. Close educational detail of the exposed armpit beneath ONE naturally raised upper arm. The arm is connected to its shoulder on the same side of the torso. Crop includes shoulder, side of torso and the raised upper arm only, no bent forearm, hand or face. Plain modest light sleeveless top. The armpit hollow is centered and clear. Natural warm peach skin, soft shading, white background, no text, blue skin, extra limbs or photographic skin texture.",
+      "attempt": 2
+    },
+    {
+      "word": "vocab-0037",
+      "label": "chin",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0037-main.webp": "6e0675751872b76c72e331d12b660d5201a7a606566f36372f7a99fd5c9ba72f",
+        "vocab-0037-cutout.webp": "5126b96bce5bd0c1982f4c5e80b45352e7b54fc8bb8ed9501f8d56e201d8bdd8",
+        "vocab-0037-original.webp": "87b8332f75479d4b471d59a21a8ef5b54f3642931c817316b57f77a818e22467"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0037-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Close-up of the chin, rounded chin centered, only lower lip above and a little neck below. Natural warm skin, no whole head. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0045",
+      "label": "forehead",
+      "kind": "regenerated",
+      "method": "grabcut-fallback",
+      "files": {
+        "vocab-0045-main.webp": "5f40b706dff401e5e74dc21a5b17dd8f914da09fd6a121f6d7ecbe948b8ee156",
+        "vocab-0045-cutout.webp": "34658e57deef7c20434500669ec10c451d1dbfad67410ce5772eade5f8eeac81",
+        "vocab-0045-original.webp": "4699e7258ada6fe11e21c1be1ccb8f75cdddf4ab7aa54e8b90f7e8ca9d3faff7"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0045-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Detail of the forehead between hairline and eyebrows, no whole portrait. Natural warm skin, brown hair. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0048",
+      "label": "head",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0048-main.webp": "f1357528c8d3287f767c1935d3692a05c8dd9734bfd31b2848325c4385fe2210",
+        "vocab-0048-cutout.webp": "b80fac7f77257d17adc860733c5f1cc40da258d0cfa4be02f6614fecdab02c22",
+        "vocab-0048-original.webp": "5e0218fa339a0c0f3717cfcc3b65a1fd71c903a4fcc9e423535a38b34b69ce4f"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0048-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: One complete healthy human head in side profile, intact warm skin, brown hair, visible ear and normal face. No skull, skeleton, x-ray or exposed bones. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0050",
+      "label": "hip",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0050-main.webp": "b631406c3a5baffa5349fe73ee3bb2fde8dcb2f75f42aa3acaf9fd268d535c3d",
+        "vocab-0050-cutout.webp": "fb871c00e80282f1c4643fd497ebb2ec1e0b4b457eb83deb3bd8615bd7a74949",
+        "vocab-0050-original.webp": "f4e8ec3f81a8e5c11b8e21962c4fd0cc6ae79820857a8b08e5a9208ffbbbcee9"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0050-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Modest nonsexual educational side detail of an adult outer hip, from waist to upper thigh, plain dark athletic briefs covering the pelvis. Show the hip curve with natural warm skin, no hands or face. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0051",
+      "label": "jaw",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0051-main.webp": "4c9dabdb6d472ba5f0b7da7a9a6230bc977ae94dcef3c22941f5b9a03c7e2c07",
+        "vocab-0051-cutout.webp": "71022d1c0afa6a02b973e9b593de7ff39e3161440f6d294b36f5cea69bfcab1c",
+        "vocab-0051-original.webp": "0ce93df8a35eee1caa5d79fb950d0f6448b9d1ff217af6f7c482a1b3bf4d53e4"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0051-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Close-up side view of the jawline from below the ear to chin. Healthy intact warm skin, no exposed bones or whole face. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0052",
+      "label": "leg",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0052-main.webp": "324f225cbaa3eecb27c5fd6ccea2884cc25e53fe7e0e379fe2f4236d3cca7426",
+        "vocab-0052-cutout.webp": "45abb43132ddd3fc7608b870c7d78e6cfbcbea6a9cff6d5deffe18b66f6a889a",
+        "vocab-0052-original.webp": "7e8d4ddef7a4078474386b021b356efed5d6e026d7262ddede0ab25dfefcb075"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0052-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Exactly one normal leg with a natural knee, ankle and complete foot, warm skin, no other leg or extra toes. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0054",
+      "label": "mouth",
+      "kind": "regenerated",
+      "method": "local-white-background-matte",
+      "files": {
+        "vocab-0054-main.webp": "44d3163fa0891442ca06e672934b119104443a2177b3433268a4a9925805dc0a",
+        "vocab-0054-cutout.webp": "48004f2eaed935a9661b06dcdb36aebb036d717f16c94e426e8edbe0d1947131",
+        "vocab-0054-original.webp": "2a104925288dba048d04038e632ca33b11f075aa95fdd4f9cebdc50eb7bbd3c5"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0054-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Close detail of natural lips and mouth with ordinary white teeth. Warm pink lips and skin, no whole face. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0055",
+      "label": "nose",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0055-main.webp": "d3eb9186a6b05146635d3a4ed2063dd4a9add2d26e4f6d3e979ee3faa00563fd",
+        "vocab-0055-cutout.webp": "cc7367f7fcd7f63838b4a810ce4c76508fb86661fc19fdbed077c87f3b9ae130",
+        "vocab-0055-original.webp": "9f5518048e0c540cc73c691502620c0dcf689635f8e857a08d917642c966780d"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0055-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Close detail of a natural nose with exactly two nostrils, bridge and rounded tip. Warm skin, no whole face. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0056",
+      "label": "neck",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0056-main.webp": "edc3a430238d459b6b355e8d91fb49134ce019e47688d2557cb674036de281cb",
+        "vocab-0056-cutout.webp": "72ebff75ccbb49cfb2232171180d4b17ce654c39658430ec9eb3cd6d2f814faf",
+        "vocab-0056-original.webp": "38548ca54fd7899e004eba90da318a97ee76b150abc4c9ad032fb92a349073df"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0056-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Close detail of a natural neck, from beneath chin to collarbones. Warm skin, no whole portrait. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0057",
+      "label": "shoulder",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0057-main.webp": "28f6e51adae3c498771c8add444fdcff24e42cb78a9f0935b75fb5ac75f1c16e",
+        "vocab-0057-cutout.webp": "04e78950c459dab1f231d9bf6f64dc21259e659f45f3ccd2df6a4a7d41ac5bc9",
+        "vocab-0057-original.webp": "c79a47e4c15e4a89009e75f11cdc4a6e514cf54f88e684e9ebf6c970f41565bb"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0057-r2-main.webp",
+      "prompt": "Image 1 is only the polished rounded 3D cartoon rendering style. Image 2 is the shoulder and neck shape guide. Create a smooth rounded 3D educational shoulder detail: the neck rises at the upper left and meets a single rounded shoulder dome at the right, with the upper arm descending on the right. Show enough neck and upper arm to identify the shoulder clearly. Warm natural skin, white background with a clear margin, no whole head, hand, knee, extra limb, text or photo texture.",
+      "attempt": 2
+    },
+    {
+      "word": "vocab-0058",
+      "label": "stomach",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0058-main.webp": "30bfe7c1049cb55b9a2bb96c007155b83144bfab968d05e9e77351e010152cd2",
+        "vocab-0058-cutout.webp": "f0bd5a00263990e76c086a2590a5645cff9463f4b03297d75553e008df2dc3d3",
+        "vocab-0058-original.webp": "8767ac3b0a0f5677213bf9eadf020b4baf161ace60fa09a799a4419eee966d19"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0058-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: A simplified educational physical stomach model, preserving the anatomically correct J-shaped outline of image 2: one upper-left esophageal inlet, rounded upper-right fundus, broad outer curve and lower-left pyloric outlet. Natural muted warm pink, no rings or duplicate holes. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0063",
+      "label": "wrist",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0063-main.webp": "7721db9848790030e79659d37f9f0e8c903c938e1347a702af75ba41a7a294a9",
+        "vocab-0063-cutout.webp": "ff5cf8953167c87557f0f5e1709b5193c7957ffdf666a85a7ae66adcf76f306c",
+        "vocab-0063-original.webp": "7b6490c30b615f8d3dfaef3748c5a0fe81ccbf18d8af82f3e8a0c669aa711289"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0063-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Close detail of a natural wrist where one forearm joins one relaxed hand. Natural creases and warm skin, no second hand. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0644",
+      "label": "writing",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0644-main.webp": "b825b933f1ba595e8ffd286b9d09b038ea710c6c8e97b4fce8f09a1d10021e1f",
+        "vocab-0644-cutout.webp": "d09e4e53e5e47bb442039261dd8c595377184e79111002d9d05d54e1d3c22bc0",
+        "vocab-0644-original.webp": "0215ad8692a52139151a021079baa6051d77a93d412cd1ef6fef2b030e8dd638"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0644-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: One normal hand with five digits holding a pencil and writing on one plain sheet of paper, natural wrist and grip, no extra fingers, no readable words. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0548",
+      "label": "pencil sharpener",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0548-main.webp": "39020129f3bf62d40b3ad23d8991cbb22c97013be84a511a92c2f8093c7c8506",
+        "vocab-0548-cutout.webp": "900817b3137c31f55f8261ed3a00c1bf133b55ec834363efaf96cf14a5e922dd",
+        "vocab-0548-original.webp": "3526e84ff49f28202df7284dd4f7d7f9f0e5853bcd4f2bbc7b427ec308cef7f2"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0548-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: One small pink manual pencil sharpener, single round entry hole in short face, flat steel blade secured by a screw on the sloping top. Functional familiar school object. Follow image 2 geometry, no protruding vertical blade. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0132",
+      "label": "steel",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0132-main.webp": "96fa7fd58ada804ce949d7078596331c18b2418e1f6fdc40eab6c3e6053390fd",
+        "vocab-0132-cutout.webp": "9af2fae175a12581b1eda6276d7c9d64140edb63487242de2d7ad3e947bf74b9",
+        "vocab-0132-original.webp": "206a8ba28de5ae67787ac5bde197cf6b756edc2a1f36d8040a45b77ef54b722d"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0132-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: A single steel I-beam profile and a small brushed steel plate, cool neutral silver-gray metal, unmistakable steel material. No blue paint, human face or abstract toy. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0578",
+      "label": "asthma",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0578-main.webp": "1c1cfb19a3ca37acf96f7c16d2e66cf31c95cbcb330d0b997aaf577d0c7c0b6b",
+        "vocab-0578-cutout.webp": "5b553560534496f2534402f08659797af652c140fd6e084018a44a8e8650ad68",
+        "vocab-0578-original.webp": "82fba2d347be82fc802b36a04546bf31d336d6aa42b5cd4d175d424b41d867ff"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0578-r2-main.webp",
+      "prompt": "Image 1 is only the polished rounded 3D cartoon art style. Image 2 fixes the simple two-object layout. A concerned unwell cartoon adult bust with pursed open lips and visible breathing difficulty at the left, and ONE clearly recognizable asthma puffer at the right. The inhaler has a short L-shaped turquoise plastic body, a short mouthpiece at the bottom, and a silver medicine canister projecting from its top. The portrait is cropped above the arms: NO hands or arms visible. Gentle studio light, smooth rounded toy-like volume, natural warm skin and brown hair, white background, no smile, syringe, toothbrush, extra body parts, words or labels.",
+      "attempt": 2
+    },
+    {
+      "word": "vocab-0579",
+      "label": "backache",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0579-main.webp": "f3fbcb49f23e12d42d3638125c8d7826e1197c78c3756172c11fda8d03681f3a",
+        "vocab-0579-cutout.webp": "128e15c9e5f8bcd6731746f73147b4c2d561bdaccbc41cbd31c2e9c2ca340d1e",
+        "vocab-0579-original.webp": "eb9d7a9e61a2494d3b059c5deaa5223f2399a0c10e96d2b3a88026f13cce2c16"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0579-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Adult seen from behind with one hand pressing the lower back and other hand supporting a chair, slightly bent in discomfort. Lumbar gesture clear, normal connected arms. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0580",
+      "label": "blind",
+      "kind": "glasses-addition",
+      "method": "localized-sunglasses-addition",
+      "files": {
+        "vocab-0580-main.webp": "c411858cf68e56c5bd16a46b0e13a7a19279a792bfb5c4afac2444d19d54ec25",
+        "vocab-0580-cutout.webp": "a261e8b6b2b9be036f683f8e9aace5429a63dd68f23dca687f3bf4d8690defe3",
+        "vocab-0580-original.webp": "e966fbf033ef9f87df2451e0602051dd9c2dc156c5b20ab0400b2a01b9637734"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0580-r2-main.webp",
+      "operation": {
+        "change": "Opaque black sunglasses only; original hair, pose, cane, clothes and all unselected pixels retained",
+        "alpha_identical": true
+      }
+    },
+    {
+      "word": "vocab-0581",
+      "label": "blister",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0581-main.webp": "e1629edfda57eb95632adf53152cba37bae91ac2c2e5a4667b6a5f772348bc06",
+        "vocab-0581-cutout.webp": "0f1958f31bdf0029b57b6a7df4ae7dac9f06eaf31c6cd0e1d5e135f443139562",
+        "vocab-0581-original.webp": "a4c320030f018a46b50e230e5740204e43432b7264dcfe07a23a98d8709457dd"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0581-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Extreme detail of a small clear intact friction blister on an adult heel, surrounded by warm skin. No toes in crop, no blue skin or blood. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0584",
+      "label": "bump",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0584-main.webp": "fef3104c4de21d06eb802ecf0f0154991ff5db80326e557f59f544c467055aa1",
+        "vocab-0584-cutout.webp": "3328267e718eedc7a1f19fd16d62f9a22aa71df55e0534f0f1ed4153b819112e",
+        "vocab-0584-original.webp": "9ebd5f00afd583e027655dbc464d0921cb2c1be4c9b3e20aa68a8afa27fab72f"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0584-r2-main.webp",
+      "prompt": "Edit this existing rounded 3D cartoon head in side profile. Add ONE localized mild reddish swollen bump on the EXPOSED forehead above the eyebrow and below the hairline, continuous with the skin. A broad gentle swelling that subtly bulges the forehead outline, not a separate ball, bead, button, jewel, sticker or dot on the hair. Keep the same head, brown hair, natural skin, art style, white background and profile pose. Concerned neutral expression, not smiling. No text or other props.",
+      "attempt": 2
+    },
+    {
+      "word": "vocab-0585",
+      "label": "burn",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0585-main.webp": "012a0543b6232520aa0359ba10bb78fab7b928d1188c2a67571c9b1e0f3d70e1",
+        "vocab-0585-cutout.webp": "8d020766fe4eeeb1a3f67de65f6807a70c5691d4159a97f48926e483c6e3ffb4",
+        "vocab-0585-original.webp": "3069bb703e79f88225b7a8f419358e4d5fab7327f1b83ec887723592145a1123"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0585-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Close detail of a localized mild superficial red burn on warm intact forearm skin, clear centered red patch, non-graphic, no blood. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0586",
+      "label": "cancer",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0586-main.webp": "3a9bd30345834135acc99a0d404cbf4fab83a1d1487b81780f5790205903985c",
+        "vocab-0586-cutout.webp": "6fb11d1b920f84a313e440c089526441b3397b4c8158ff6a3d79c8352e4702b7",
+        "vocab-0586-original.webp": "4b1748c0d3b3c0eda85bc66b8c2026cb0bbf010e3f0d9f252cc3dd6298d52db2"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0586-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: A quiet contextual oncology treatment scene, adult patient seated in an infusion chair beside a simple IV stand, nurse nearby. Normal connected limbs, supportive restrained expressions. No diagnosis from appearance, text, exaggerated distress or graphic illness. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0591",
+      "label": "cut",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0591-main.webp": "b636d02cccb6fb8f0c863955cbabd9e51f4a2c9caa45ffdba2b5db89ccae8515",
+        "vocab-0591-cutout.webp": "f6d1d1b0a5c6389624e72c6329fcb65f0acb7eb8fc6b561241b546d17fb9279d",
+        "vocab-0591-original.webp": "60b53c16d562c5848557439254975591d45e3c516770c1f8eafb8fda9d51c578"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0591-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Close detail of one small shallow reddish linear cut on an adult forearm. Warm skin, no blood flow or graphic wound. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0593",
+      "label": "disease",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0593-main.webp": "0916b8b80f7c348c36be66e8553a6250ab4c78e29584bb099745e05070d910e2",
+        "vocab-0593-cutout.webp": "86617834a3381a8bf7ebe9ffd07652679dc0b6fd0d5ee0a35c7ee0961640609c",
+        "vocab-0593-original.webp": "0da3076b4c5f6322f94ed0250987ab51a4aab07e06bf02ee295952bde3a473e0"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0593-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Contextual illustration of an unwell adult seated with a tired concerned expression while a doctor checks them with a stethoscope. Natural arms, no smiles, no floating medical cross or text. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0595",
+      "label": "fever",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0595-main.webp": "d77a14ca4955d33f5828b0ac796098291b0ffdc273bbe9ea3ae9a1420fa94bb9",
+        "vocab-0595-cutout.webp": "537eb3bf226ef059c7c34efd4f8fb9a931187d0f5604dc932398f483ca10d86e",
+        "vocab-0595-original.webp": "fb3716f56e885481bf3815ee9ad147385d34135a079749eeea19f8a82138e808"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0595-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: An unwell adult with a tired concerned expression using a recognizable digital thermometer, with a small rectangular display and short rounded metal sensor. No pencil, pen, smile or writing. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0601",
+      "label": "infection",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0601-main.webp": "16984c07345e16f0d0ba0f817d4c3e9d12dc32e8c9faf179de6ee42ebaee84eb",
+        "vocab-0601-cutout.webp": "e987fbcd7e851235fe0e9d78096930bd205016046e98022167112e234960bc27",
+        "vocab-0601-original.webp": "c8598ce6c8f122f29d9901f1e0d4770302f4584c814ab4f04a66b77fbe095deb"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0601-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Close detail of a small localized red irritated patch on forearm skin, with a simple magnifying glass showing a few tiny rounded green germ shapes. Clear educational context for infection, non-graphic, no blood or text. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions. Follow the simple layout of image 2: one forearm with localized red irritation and one magnifying glass showing green germ shapes. No person, head, blue body or floating medical cross.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0602",
+      "label": "inflammation",
+      "kind": "regenerated",
+      "method": "apple-vision",
+      "files": {
+        "vocab-0602-main.webp": "7194691dd047cefa84c2b1d0244bb33de18e75483c92b03061433626d423b30c",
+        "vocab-0602-cutout.webp": "9245b6dd9c597b47b1bdd5ead9fcd9b53aeef4a1cec373a51ad59a20886965c0",
+        "vocab-0602-original.webp": "f690eb26ff1968ec095747e9de0b6514f24fa1f771c6cd4e260078f18c641010"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0602-r2-main.webp",
+      "prompt": "Image 1 is ONLY a rendering-style reference, a previously approved app illustration. Image 2 is ONLY the subject shape and pose guide. Rebuild the requested subject as the same polished rounded 3D cartoon with smooth gradients, soft toy-like volume and gentle studio lighting. Keep natural subject colors. Skin is warm peach, flesh pink or red, hair brown, food and materials naturally colored. Do not copy the apple, its leaf, or the photographic appearance of image 2. Subject: Close detail of one mildly swollen red knee joint on a warm-skinned leg, localized warm red tint around the swelling, simple non-graphic educational illustration of inflammation. Plain white background, centered clear composition, clean margin, readable small app card. Preserve white material and internal white highlights. No text, logo, watermark, extra limbs or anatomical distortions.",
+      "attempt": 1
+    },
+    {
+      "word": "vocab-0152",
+      "label": "cockles",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0152-main.webp": "3a0ab857559e83b0981b661a5a6173abbfc67fbc17a8e8936fe6cb6e1796c785",
+        "vocab-0152-cutout.webp": "96bf1282c7771ad2a31b4aaa57d1242fe460094dfc60c1a9869a8932f4bce89b",
+        "vocab-0152-original.webp": "38bcd08ff12e33554e96dd8f5971732701b5abecc468fd2a4b9751348df247bf"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0152-r2-main.webp",
+      "operation": {
+        "target_hue": 22,
+        "saturation_scale": 0.65,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 40209,
+          "cutout": 40209,
+          "original": 60528
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0158",
+      "label": "halibut",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0158-main.webp": "53eac726253e22a87787285f31373bedd6729dceebdc8786b55ff7b11336563f",
+        "vocab-0158-cutout.webp": "6cda21f88ccf8834544fab15bfd1ac2f7038e1f937994916a00c1e7252381cc6",
+        "vocab-0158-original.webp": "90325e50ea372989e293ab10186dad617bd2b99770c348191d40f6ee51bc2f36"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0158-r2-main.webp",
+      "operation": {
+        "target_hue": 0,
+        "saturation_scale": 0,
+        "lightness_lift": 0.08,
+        "changed_pixels": {
+          "main": 42176,
+          "cutout": 42176,
+          "original": 44996
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0186",
+      "label": "kidney",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0186-main.webp": "0606d39732992f1b630901573e112b3c9fccb995cac06fa564df1fec386fea4c",
+        "vocab-0186-cutout.webp": "aaef4f73826c54c1009a684fa04ac6c381853302a19f6fb53e010c0aa17d5767",
+        "vocab-0186-original.webp": "bad6920d2ed72faa26747f7adb374c86a81452b623ed815bd76e36d57a2b9814"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0186-r2-main.webp",
+      "operation": {
+        "target_hue": 8,
+        "saturation_scale": 0.75,
+        "lightness_lift": 0.03,
+        "changed_pixels": {
+          "main": 64728,
+          "cutout": 64728,
+          "original": 74449
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0195",
+      "label": "steak",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0195-main.webp": "ba20367d6a9142de8ee0938ec9a4686902228988a30462497204a9994749cf22",
+        "vocab-0195-cutout.webp": "5bd4d6edc31f10b50eed65ed4d2f60ac15fd837bddcd84054d89d6eb594c5aa3",
+        "vocab-0195-original.webp": "130e7c732ec6c0cb072c99e670914ef3885b27a9d5af2492f6942b310a101e59"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0195-r2-main.webp",
+      "operation": {
+        "target_hue": 12,
+        "saturation_scale": 0.65,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 30426,
+          "cutout": 30426,
+          "original": 43172
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0200",
+      "label": "rye bread",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0200-main.webp": "acd26766ec608319059ee4cf49b9a494d7bff298761de2ed9cbc0742e5fb1876",
+        "vocab-0200-cutout.webp": "b4b7997d15fccd1f53cc5f47dc450bf65170d634a64140e70a7f963c289b2240",
+        "vocab-0200-original.webp": "778836b39c763608a8158e4a09297268f60b81e34a5a276ac20dd98429ecdbde"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0200-r2-main.webp",
+      "operation": {
+        "target_hue": 28,
+        "saturation_scale": 0.65,
+        "lightness_lift": 0.02,
+        "changed_pixels": {
+          "main": 27829,
+          "cutout": 27829,
+          "original": 42346
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0201",
+      "label": "wheat bread",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0201-main.webp": "e1715efd55e1245db516f01b8318dc529a0274ae34e6e809d949b671a278ad08",
+        "vocab-0201-cutout.webp": "b37ffd31d673f4b8211f096418715f9456b724f18f835922d6c2d7fbb04d5ce4",
+        "vocab-0201-original.webp": "da7b3fc92d6f2633a6f6918091de095af9920d9c7b44ac41392fe4691b7412e7"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0201-r2-main.webp",
+      "operation": {
+        "target_hue": 30,
+        "saturation_scale": 0.65,
+        "lightness_lift": 0.03,
+        "changed_pixels": {
+          "main": 29825,
+          "cutout": 29825,
+          "original": 39983
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0250",
+      "label": "cake",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0250-main.webp": "020451d49a57410d0419818eb4fcffcec897eaade43b7fa8b30de3a23a47aeea",
+        "vocab-0250-cutout.webp": "7e35b8cd6908a91a3f11aa7b4afae6c65f6018b5cd38b4619269acade97a4f7c",
+        "vocab-0250-original.webp": "b48fe14ae152b4b28e6a3b569c3e8678b8e95f451a5737dad13b5af601b18ad5"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0250-r2-main.webp",
+      "operation": {
+        "target_hue": 22,
+        "saturation_scale": 0.6,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 18228,
+          "cutout": 18228,
+          "original": 20325
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0258",
+      "label": "marzipan",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0258-main.webp": "972f732364d1573e7db1320128e5af3f88bc0874e928987ab47132976285b650",
+        "vocab-0258-cutout.webp": "adfc7da598730ec106a40abd8df773881323347b91a41ab505681eecdc2ab684",
+        "vocab-0258-original.webp": "a2610c4425e792b5ef1da34ff1bfd1ed8a2863ca47ba71fb6c7b13e2e6fd4a71"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0258-r2-main.webp",
+      "operation": {
+        "target_hue": 35,
+        "saturation_scale": 0.35,
+        "lightness_lift": 0.15,
+        "changed_pixels": {
+          "main": 6895,
+          "cutout": 6895,
+          "original": 7844
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0669",
+      "label": "artichoke",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0669-main.webp": "828ff302346a33f577445dc58df47d1ce1ed47e367e89a3cc40704d0af049b74",
+        "vocab-0669-cutout.webp": "33d74456873f8ab37217e209be800fa7677222c229729e932aeeb4acf51aa488",
+        "vocab-0669-original.webp": "a6c2fc78213caa827c78ef666b3ce66664e39de4d7956066f1c536ac841b99d9"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0669-r2-main.webp",
+      "operation": {
+        "target_hue": 105,
+        "saturation_scale": 0.8,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 22002,
+          "cutout": 22002,
+          "original": 26715
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0676",
+      "label": "asparagus",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0676-main.webp": "36ac9553d92f002808e4bcd155ee511d0bab2b62f62befbdd5afdf71d08791de",
+        "vocab-0676-cutout.webp": "48a3a6464222bad0080c1dda34a615263dcf5d78a673c1753bcc498d5c9183d4",
+        "vocab-0676-original.webp": "f7fda0f24dfd77ca5dc03d4e9aef30de9532e8b3a048512c533fab46a1ef2e00"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0676-r2-main.webp",
+      "operation": {
+        "target_hue": 100,
+        "saturation_scale": 0.75,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 15041,
+          "cutout": 15041,
+          "original": 17751
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0675",
+      "label": "celery",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0675-main.webp": "0c73407eb234a07d58dc0f19b50154e5c4631e8f78db74266eb05fce29d01230",
+        "vocab-0675-cutout.webp": "0693617d472969e57fc9463153ddbc6a299be215b720a3ab9865783a1c0d7cbc",
+        "vocab-0675-original.webp": "0eab3fb7fe9d2337a9710a7603a85fb13e1a9bb601d3b2b8bf5484ca545c7d3c"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0675-r2-main.webp",
+      "operation": {
+        "target_hue": 105,
+        "saturation_scale": 0.75,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 13372,
+          "cutout": 13372,
+          "original": 14522
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0692",
+      "label": "grapes",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0692-main.webp": "6b082bd6c9c16d0e4a00d39b085967d386643f43a29df4d2937332de3fbaf7ab",
+        "vocab-0692-cutout.webp": "2eec6bc939d2b361964f0bd813971235c69c79ee510ef36424947e229ab7fec4",
+        "vocab-0692-original.webp": "e26bc07f40a979ed453665be6b959ca76ff1dc1a8098e3f8663d831e0648dd38"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0692-r2-main.webp",
+      "operation": {
+        "target_hue": 102,
+        "saturation_scale": 0.75,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 3909,
+          "cutout": 3909,
+          "original": 10683
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0001",
+      "label": "Ash",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0001-main.webp": "53863f9aaa873e994d87b0c59534b23a2cf20567c0a974238ffc03d6e12a832e",
+        "vocab-0001-cutout.webp": "fb28be79e14c74c0ced8178d5289fa29ff120cbf41dccefa0d8d1934ca059101",
+        "vocab-0001-original.webp": "e5a160f49d47a1b497e8acc73313f2c2407509f1effcd626b9e1c33f08d3a738"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0001-r2-main.webp",
+      "operation": {
+        "target_hue": 110,
+        "saturation_scale": 0.75,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 64278,
+          "cutout": 64278,
+          "original": 73373
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0002",
+      "label": "Beech",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0002-main.webp": "6f6f3251381579c0ef31e8f74da25588039b2a433e6d1815e26cfe15dc0e1ccd",
+        "vocab-0002-cutout.webp": "b35cbeb31f9f63a845af77e22be0101817d8b21f1b9d9bc20cd589154b505fa7",
+        "vocab-0002-original.webp": "12a7f7c4aa93249306744585400782749134d73ffd0c48aa0ab82a6e105b5e3b"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0002-r2-main.webp",
+      "operation": {
+        "target_hue": 110,
+        "saturation_scale": 0.75,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 67443,
+          "cutout": 67443,
+          "original": 76479
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0003",
+      "label": "Birch",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0003-main.webp": "8e0654c6a25c6d11b35bd51b4241c052296971418b0bf26eecadb8b16c4b03e8",
+        "vocab-0003-cutout.webp": "7a32a3b54f0758b3283293a381940bd5f5d15841a8eba03a60f3d20e36e4f13f",
+        "vocab-0003-original.webp": "5f3382b64efee3e123923cb16106855b6e05144991981fa618cc7c5608a4caaf"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0003-r2-main.webp",
+      "operation": {
+        "target_hue": 105,
+        "saturation_scale": 0.8,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 52805,
+          "cutout": 52805,
+          "original": 62061
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0004",
+      "label": "Cedar",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0004-main.webp": "93b70f4cfec3a4285cb90ede76c64922bb84b627dde14cb59ab3df5988b1036c",
+        "vocab-0004-cutout.webp": "44f332335b9b2d19fefda1909ac39a0e908ad8f053a54ee03e66180afbd75171",
+        "vocab-0004-original.webp": "457f629650adb962b8b86ee9ac994cddea54cbf37e4abca47ef0f6a058abc22a"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0004-r2-main.webp",
+      "operation": {
+        "target_hue": 115,
+        "saturation_scale": 0.75,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 55552,
+          "cutout": 55552,
+          "original": 62841
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0005",
+      "label": "Chestnut",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0005-main.webp": "54fc0d513bca79a9a59b47b73ad07f8844058363f985df2d3a32b6e8a39d93cb",
+        "vocab-0005-cutout.webp": "2ea5f95327f02455baddeb77e7a13c9cfcc3f1e847d5c17e44228b6e40b0e8ed",
+        "vocab-0005-original.webp": "6d236fb5d5961aaf1fb5e6f33ccd58db71ef5bf23993f6254616d65e455e34c3"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0005-r2-main.webp",
+      "operation": {
+        "target_hue": 105,
+        "saturation_scale": 0.75,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 66526,
+          "cutout": 66526,
+          "original": 71178
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0006",
+      "label": "Elm",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0006-main.webp": "f431e76352a73c0e8219a0ec5a8835d20cfa99201de2f6e2f2ec4f4ed5eac8da",
+        "vocab-0006-cutout.webp": "a61d02e3904bf29f00d21f0056493ff27e71d9980e1b3584782379186f5ec79c",
+        "vocab-0006-original.webp": "258b5f100113af4194f833cef74fa80a8bdc92d2e1adfbe4e6db9caa2b3e2f18"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0006-r2-main.webp",
+      "operation": {
+        "target_hue": 110,
+        "saturation_scale": 0.75,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 65706,
+          "cutout": 65706,
+          "original": 70289
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0008",
+      "label": "Maple",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0008-main.webp": "4b514e067008b38f08df7645fd0db2889797f3027348e88d0d87e846c4ed22e3",
+        "vocab-0008-cutout.webp": "02ff5fba09608e85c1cba64b0e8582cd9fa25d1fa4290ac3bf7f925d30b54391",
+        "vocab-0008-original.webp": "2e36873943acf05e8c3b2fed271253b87d40cf93760e60b4c1095162b0353fab"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0008-r2-main.webp",
+      "operation": {
+        "target_hue": 24,
+        "saturation_scale": 0.8,
+        "lightness_lift": 0.05,
+        "changed_pixels": {
+          "main": 55412,
+          "cutout": 55412,
+          "original": 61377
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0026",
+      "label": "vine",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0026-main.webp": "1d4461d15069ff8c7256e6a14949b0c3f201fc67df4ef4c5eb7f9968fcf97fdb",
+        "vocab-0026-cutout.webp": "c021fb6b5262ff61df8ea06d8d7005346647034f3c631574f8a2ff7011d21bc3",
+        "vocab-0026-original.webp": "5e4175e73e8305dc025063de93e4c204346cd46fa06b2f46ac6e31dd87064073"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0026-r2-main.webp",
+      "operation": {
+        "target_hue": 285,
+        "saturation_scale": 0.65,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 9949,
+          "cutout": 9949,
+          "original": 18901
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0077",
+      "label": "dog",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0077-main.webp": "fc55324fcb77d1f24351bb66565c34aa23a75a35a75bed6cf77b55ecf139ad33",
+        "vocab-0077-cutout.webp": "9f06ac0bb0db9b8d55a217ebe826f68e19d9e96d224123607185ce4a8911512e",
+        "vocab-0077-original.webp": "841bf24ac26bf2581c945df5ed3a236553f92fa877125e656eaf9eb86631a177"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0077-r2-main.webp",
+      "operation": {
+        "target_hue": 22,
+        "saturation_scale": 0.6,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 14735,
+          "cutout": 14735,
+          "original": 16233
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0078",
+      "label": "dolphin",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0078-main.webp": "bc122c7fc7f445e3c9bfc641146327fdf2c361a53b6ec2c2d72ca1d5a0368c4a",
+        "vocab-0078-cutout.webp": "912e2b0ca6f43f6e14dc697e8bb12c2315878ca9fa99fdeac343d6dd38f7c26a",
+        "vocab-0078-original.webp": "3384c21890076c136245526d87fcc499408518bbe8db29cc4898204525566e1a"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0078-r2-main.webp",
+      "operation": {
+        "target_hue": 0,
+        "saturation_scale": 0,
+        "lightness_lift": 0.1,
+        "changed_pixels": {
+          "main": 28463,
+          "cutout": 28463,
+          "original": 38785
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0079",
+      "label": "duck",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0079-main.webp": "f26a520871f21d45eb31c51cf93f48ea269d6d8991ba70e68f7b635d3ac92099",
+        "vocab-0079-cutout.webp": "bde5ce69a80337a7b14347638aee849eea26b3dbca03eb00dc446fc39cec76b8",
+        "vocab-0079-original.webp": "012e1dcc73640a01f3744f16815add1303bf9e31aa88ccdf09b643d8264c008a"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0079-r2-main.webp",
+      "operation": {
+        "target_hue": 20,
+        "saturation_scale": 0.18,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 8092,
+          "cutout": 8092,
+          "original": 13354
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0082",
+      "label": "fox",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0082-main.webp": "b2dca3dfd6d7ee5637f1d8727ec7220e097f4d1a4dba8f549127432c5de310e3",
+        "vocab-0082-cutout.webp": "8d24181250dbff3a37b2c333add6117f5bbe200b13c76da334f27e6b031da8f5",
+        "vocab-0082-original.webp": "d880f2746c830d0e2d62f1cbe148b5a0c56a3aca71cf3224f3c0c5867b5a9c27"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0082-r2-main.webp",
+      "operation": {
+        "target_hue": 20,
+        "saturation_scale": 0.35,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 20330,
+          "cutout": 20330,
+          "original": 28012
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0085",
+      "label": "goat",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0085-main.webp": "165d1b76d61c950bc8f2d9f4b071a41f92aea693a4239fbb33043fa80bf2af1a",
+        "vocab-0085-cutout.webp": "9690f284d2a60f19efe0b41cc0a3c6f9bd1ac3b5722dfac806869a7f190e309b",
+        "vocab-0085-original.webp": "8223735a75eaa25520c5d0955ea064793f3e20aecf443e2d767e7ea1042070ef"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0085-r2-main.webp",
+      "operation": {
+        "target_hue": 25,
+        "saturation_scale": 0.18,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 24852,
+          "cutout": 24852,
+          "original": 27456
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0088",
+      "label": "horse",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0088-main.webp": "97cce5a23f48d0f899e1bbd518693e10ff14dbe576d7d64dc613ec1f488c14fa",
+        "vocab-0088-cutout.webp": "546c32735d064ce56f2a285d8cbaa7ba912a97ba290f7173aa26f79d4a2ac3c3",
+        "vocab-0088-original.webp": "6da8290f0ee0e7522b993044e07ec97724f640e56327fffe959bf115330f99c9"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0088-r2-main.webp",
+      "operation": {
+        "target_hue": 18,
+        "saturation_scale": 0.45,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 19028,
+          "cutout": 19028,
+          "original": 21885
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0108",
+      "label": "wolf",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0108-main.webp": "3986bd9c0a13bde148747be536090462665d12c23701c2976ff0de697592fa03",
+        "vocab-0108-cutout.webp": "6f79a5f5cdfafe03cffacb4bc1b1ec6fcb7459b3ecece9d7a63a506b297048f2",
+        "vocab-0108-original.webp": "6bf469ca898b6333d12fd11ff60651e19dbb384442b5576d68d09b1ed83afa56"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0108-r2-main.webp",
+      "operation": {
+        "target_hue": 0,
+        "saturation_scale": 0,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 52760,
+          "cutout": 52760,
+          "original": 59204
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0109",
+      "label": "zebra",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0109-main.webp": "81c6f03f7a3571ae617ade0f7d3dd4a62ed1ede5ed91bdedb346d9bb3ef835b4",
+        "vocab-0109-cutout.webp": "3779c3bcee2ffb73cde7416fcc212697e63adfb0ddbda3c34440139c19e1a6db",
+        "vocab-0109-original.webp": "17b4638df2b29e19c4bb85a41558e94e37649b96a864e1f4bcc24eecbe7521be"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0109-r2-main.webp",
+      "operation": {
+        "target_hue": 0,
+        "saturation_scale": 0,
+        "lightness_lift": -0.04,
+        "changed_pixels": {
+          "main": 31227,
+          "cutout": 31227,
+          "original": 36879
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0038",
+      "label": "ear",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0038-main.webp": "59d72cb76570dcf63e5cfb6b6827fa97a96220c317a830bba366d69eccb5a614",
+        "vocab-0038-cutout.webp": "0c32c0e448b706034c95435c93c56cf630307ed4c28e75f8a3f6353b0aab6ea4",
+        "vocab-0038-original.webp": "5fc754153db07627e215bbe4869df374e179a77b2d6c4e63ec8207f17b737ae4"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0038-r2-main.webp",
+      "operation": {
+        "target_hue": 16,
+        "saturation_scale": 0.65,
+        "lightness_lift": 0.23,
+        "changed_pixels": {
+          "main": 22632,
+          "cutout": 22632,
+          "original": 29536
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0039",
+      "label": "elbow",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0039-main.webp": "5e767e0924764807c67602352a9a8c907a1afe34f49cb0d39cbe0c389154db91",
+        "vocab-0039-cutout.webp": "9176d6351a79a737d209b28a3fbec7b0119f726ade61185e5a27103f99ab280f",
+        "vocab-0039-original.webp": "0b2034ae2050a2db2e3dc1b5e7fae6d3390c21b351830b8ae1f128a86e92b6a0"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0039-r2-main.webp",
+      "operation": {
+        "target_hue": 18,
+        "saturation_scale": 0.65,
+        "lightness_lift": 0.25,
+        "changed_pixels": {
+          "main": 10563,
+          "cutout": 10563,
+          "original": 17431
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0041",
+      "label": "face",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0041-main.webp": "4d0ab2638c86f3e517bb99a8f61ae70c7ae88f45f49aaee532033cfe011d58ed",
+        "vocab-0041-cutout.webp": "59b62c50e34e65b52369bb17a1d17203320c6a5970a35b41e92722debba1be9c",
+        "vocab-0041-original.webp": "b4493dda6c025ed0b51bb0bb1ecaa83b1898495f1e07d43b2d6744e5fc74581c"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0041-r2-main.webp",
+      "operation": {
+        "target_hue": 20,
+        "saturation_scale": 0.5,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 35170,
+          "cutout": 35170,
+          "original": 42665
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0745",
+      "label": "teeth",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0745-main.webp": "511fe9fc2ad54ca334da82477b8584d9da018a0f3bc1f1679648597ace274af9",
+        "vocab-0745-cutout.webp": "6b695ae872bb822d75bd1007a104435b6c5b420e5c96931340035a29dd403d3e",
+        "vocab-0745-original.webp": "8ddabf55cc61376fd835f1e38d386e49b14699fa21ef3b984f17fdc2dbd63190"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0745-r2-main.webp",
+      "operation": {
+        "target_hue": 12,
+        "saturation_scale": 0.65,
+        "lightness_lift": 0.23,
+        "changed_pixels": {
+          "main": 67604,
+          "cutout": 67604,
+          "original": 76119
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0420",
+      "label": "attic",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0420-main.webp": "bdc93ef4b208e7d844c36e2c0786ef3b91882391b51f99bbb3a40695a882d351",
+        "vocab-0420-cutout.webp": "55ee321e36f9690d61463645d8d085fd8aff4baba2c6bbf9272b6211832ec763",
+        "vocab-0420-original.webp": "986ff914ac68339cf1bd833a35c8a58e5d1d3bc6b16a9cd691a1124394212e0a"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0420-r2-main.webp",
+      "operation": {
+        "target_hue": 15,
+        "saturation_scale": 0.65,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 47335,
+          "cutout": 47335,
+          "original": 51704
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0421",
+      "label": "balcony",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0421-main.webp": "08bbf3ee8f8ca8f301aa09117dbc72cd513c93ce0bb129ccdd9a2576b0442234",
+        "vocab-0421-cutout.webp": "8a1cd6c6c3662a80f05ab7d14035efba5848728dea3f4e73ef7afa2e8b3996be",
+        "vocab-0421-original.webp": "357f779532c08ab15a059ee792daa460a753a4459364a24de423a1fbc0cc0864"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0421-r2-main.webp",
+      "operation": {
+        "target_hue": 15,
+        "saturation_scale": 0.65,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 45409,
+          "cutout": 45409,
+          "original": 45585
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0422",
+      "label": "basement",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0422-main.webp": "f9cddc8f03c4c8dcc58c520c5d5e870bdf032fe93b51a718984b0983c7f488d5",
+        "vocab-0422-cutout.webp": "2db55659e5a7d41562d81c467ffda6fc6d8ecec6f87cd1a11ae3c936d2fcf20a",
+        "vocab-0422-original.webp": "02e428ec2ee18882cbac09d2939557a6c611e18c79009b4c983272fc0007a250"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0422-r2-main.webp",
+      "operation": {
+        "target_hue": 15,
+        "saturation_scale": 0.65,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 52371,
+          "cutout": 52371,
+          "original": 58906
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0424",
+      "label": "bedroom",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0424-main.webp": "23640294be122f0b2f08170f861adb7d5081577b31e09cca1cd9a4aff3207f14",
+        "vocab-0424-cutout.webp": "8d2bf2a0289b77ef4adb25d95060e3eef0234aae7e2eab6354933ebb0b14d7b7",
+        "vocab-0424-original.webp": "639523a38c3f5a3bcdc170886970363246c6d346269d16672f67de73a896fbb3"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0424-r2-main.webp",
+      "operation": {
+        "target_hue": 15,
+        "saturation_scale": 0.5,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 41721,
+          "cutout": 41721,
+          "original": 53579
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0425",
+      "label": "ceiling",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0425-main.webp": "558d9d55512d6dfd3ba1cb43b59ec16770775dcd784947d4981193bfcd3013bb",
+        "vocab-0425-cutout.webp": "b173d6a01e2762611d2eea77736d24042a798398e17a78d69d202ff90cee08cd",
+        "vocab-0425-original.webp": "18cfbae540e27501143894ecac19e8cd44408dc9029bc3f9f5a0a6715391121f"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0425-r2-main.webp",
+      "operation": {
+        "target_hue": 24,
+        "saturation_scale": 0.35,
+        "lightness_lift": 0.1,
+        "changed_pixels": {
+          "main": 130443,
+          "cutout": 130443,
+          "original": 144888
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0426",
+      "label": "cellar",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0426-main.webp": "4e4a85feda7a8af6d10291c37145372654c807a9d0e0276feaa63b2380807669",
+        "vocab-0426-cutout.webp": "025277afa96c59e0803e9831d15ac78aefca3ec49922fdda282cad669264d93c",
+        "vocab-0426-original.webp": "c319401c729b66a6594016d4d95d9a39e096e3635bdd204b9807ecd9318ece5b"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0426-r2-main.webp",
+      "operation": {
+        "target_hue": 18,
+        "saturation_scale": 0.35,
+        "lightness_lift": 0.08,
+        "changed_pixels": {
+          "main": 90597,
+          "cutout": 90597,
+          "original": 106383
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0427",
+      "label": "chimney",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0427-main.webp": "c5484c5a9f73ee304ebb422416cc06684d2f072198e850773cbc7e08ac977fb7",
+        "vocab-0427-cutout.webp": "a9dd44d3018b746bd8c097565734045c5381eaf08e6229bc78e5a1e138ad8a5c",
+        "vocab-0427-original.webp": "db19b1f3967b5d14923cf0c50ad188c224d1fa56ec9ab7d90eee2ccf9ce750b5"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0427-r2-main.webp",
+      "operation": {
+        "target_hue": 15,
+        "saturation_scale": 0.65,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 34477,
+          "cutout": 34477,
+          "original": 35410
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0428",
+      "label": "dining room",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0428-main.webp": "b30f8d52a9e4b3f325ef86c679ce78a8fbdb86e19fddd98cc8d4c6894836a3e0",
+        "vocab-0428-cutout.webp": "9f6e95b9d413323f85ae763d1eb570a01779a5e1a58e0b8f2743afa5bd8afd51",
+        "vocab-0428-original.webp": "bae5907655756d220821e8a8c641b479e76f0fb48b0c9baeea08e9470d3d8f74"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0428-r2-main.webp",
+      "operation": {
+        "target_hue": 18,
+        "saturation_scale": 0.5,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 25247,
+          "cutout": 25247,
+          "original": 26484
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0429",
+      "label": "door",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0429-main.webp": "db830474c89f307bbd5de4248ef7ffff55e941b58da14f890aef1fc459877fe4",
+        "vocab-0429-cutout.webp": "256ad3f115dd175df0adc5ab1216fdf5434db27e99c072ef1f444886236d08a7",
+        "vocab-0429-original.webp": "e14293ab175cebce53a39f86e362f27a652a7d47fd591a9d84049b3046482cd3"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0429-r2-main.webp",
+      "operation": {
+        "target_hue": 22,
+        "saturation_scale": 0.5,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 83633,
+          "cutout": 83633,
+          "original": 87471
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0430",
+      "label": "doorbell",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0430-main.webp": "e97baea5bebba635196aac0f9d65df06331aaef01acc895c6f3fd65466da0daf",
+        "vocab-0430-cutout.webp": "29f732a3a0669175a660f52c7352c7a9e3dea675466653c1805b05d7a49e8e1a",
+        "vocab-0430-original.webp": "3dff951cbd230329aeeec33697a2c8fefd12d623ba903249deb63d43da92396b"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0430-r2-main.webp",
+      "operation": {
+        "target_hue": 24,
+        "saturation_scale": 0.25,
+        "lightness_lift": 0.1,
+        "changed_pixels": {
+          "main": 96898,
+          "cutout": 96898,
+          "original": 99232
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0432",
+      "label": "garage",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0432-main.webp": "be46afb5dc88e87900bc8787988920a4141330dea118fb02e071772ab20dc3e2",
+        "vocab-0432-cutout.webp": "ac85158809ae3fef16828d3122c765576cc53ac798e48ce5d0e2012262797962",
+        "vocab-0432-original.webp": "7b721c2e3be6f2712ae6de58f9cefbc735096429e496f17498b013681ba00cca"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0432-r2-main.webp",
+      "operation": {
+        "target_hue": 15,
+        "saturation_scale": 0.65,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 79478,
+          "cutout": 79478,
+          "original": 82225
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0433",
+      "label": "house",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0433-main.webp": "01eae416ca45fcfecd24f528b007717dd2c5116b8317720a33961e9fb57aafc5",
+        "vocab-0433-cutout.webp": "db7dc40d871716ef57f21bf2028f7ed708ca892caa3808715a37a6a72c2fb588",
+        "vocab-0433-original.webp": "05d4d2874f8bc10ed8681c9b1ab1639aac4ed1174b92a523760d9057e66ba6c2"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0433-r2-main.webp",
+      "operation": {
+        "target_hue": 15,
+        "saturation_scale": 0.65,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 43081,
+          "cutout": 43081,
+          "original": 47097
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0434",
+      "label": "living room",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0434-main.webp": "611710876e3e06bad8bdba2b2ecb443c66243b815e66c20b6146abd5cd003cc0",
+        "vocab-0434-cutout.webp": "a4a4c06d606b1069aa74cd68195cef8d19930c713ef6f5b4b2a9b80b571b83e5",
+        "vocab-0434-original.webp": "5ef1d2c33c1b309fcaab99e912a01e5c8fbd420416647c1f6f89bb54bd26a965"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0434-r2-main.webp",
+      "operation": {
+        "target_hue": 15,
+        "saturation_scale": 0.55,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 48419,
+          "cutout": 48419,
+          "original": 60684
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0435",
+      "label": "roof",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0435-main.webp": "7c9d13f700cfa0835b4025cf93940890c621b520662a78afdd0ee0944e33b8a0",
+        "vocab-0435-cutout.webp": "efa6852187a594132826b327a5d8e0ace2b49eebe6fc6603b6f442115aabd73b",
+        "vocab-0435-original.webp": "57032d2f63d1b5eab6cc88131ee20edba52c8ab55ae71ce189ecffac416df558"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0435-r2-main.webp",
+      "operation": {
+        "target_hue": 15,
+        "saturation_scale": 0.65,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 67644,
+          "cutout": 67644,
+          "original": 74510
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0436",
+      "label": "room",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0436-main.webp": "a2bdd6dd0a51eed168e8e85e2df98ec036ba274031bc8d5228a75fb839f9ab13",
+        "vocab-0436-cutout.webp": "a12bbe3cf285ced43753cdad56b24d281b8a70ed0a615d8ba37854e18bbf9138",
+        "vocab-0436-original.webp": "fdc4e27e7c89417bb938bfd61766d78abdea22e87e4476dfe230615dd9793e49"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0436-r2-main.webp",
+      "operation": {
+        "target_hue": 24,
+        "saturation_scale": 0.35,
+        "lightness_lift": 0.1,
+        "changed_pixels": {
+          "main": 91337,
+          "cutout": 91337,
+          "original": 94386
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0437",
+      "label": "stairs",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0437-main.webp": "1ccff48c4524d7e4e9650adf8ee144d618f28afff5f77ebf9f94fab2959606e5",
+        "vocab-0437-cutout.webp": "4f4d36c99558a625a1c52e305daa3c002a1acb0d55c7ea00ed5ee33088f6f044",
+        "vocab-0437-original.webp": "d1b58108f12469a08174c429de144864bcfcecbc83c50d8af973aec254bde25b"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0437-r2-main.webp",
+      "operation": {
+        "target_hue": 22,
+        "saturation_scale": 0.5,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 60818,
+          "cutout": 60818,
+          "original": 68604
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0438",
+      "label": "terrace",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0438-main.webp": "06c42e7c87494c042ac425a7781b60d845433149a13aba2c8b198b4ec947a3f2",
+        "vocab-0438-cutout.webp": "7f908cfbb73c9369d0ac59fdff9466c5044243a5023127929713e5808e469894",
+        "vocab-0438-original.webp": "dbca8e554462ac0eeb885724c55332b0548d0a00fc1a856b60ab2a353b7f3e72"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0438-r2-main.webp",
+      "operation": {
+        "target_hue": 22,
+        "saturation_scale": 0.5,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 23735,
+          "cutout": 23735,
+          "original": 25550
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0439",
+      "label": "wall",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0439-main.webp": "6bcbd984596b214a52f0e0c6b710a21a2da7c896ba0979dbc8e1b90ef14e2d4e",
+        "vocab-0439-cutout.webp": "73df3a50c514bb82feb9b59d7163a88a49e5f6b196ed203c5491ed96b18b3344",
+        "vocab-0439-original.webp": "5747baaba87d57c2ac9fbdae01558021ed1273e52ea07d04c8cef67b37a7c0ec"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0439-r2-main.webp",
+      "operation": {
+        "target_hue": 13,
+        "saturation_scale": 0.45,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 23279,
+          "cutout": 23279,
+          "original": 24056
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0440",
+      "label": "window",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0440-main.webp": "d71be5126e886e3b87201668ee314f89e39d0aef18985bb6ea6595504d52bba6",
+        "vocab-0440-cutout.webp": "b68ca746e4f21500b512e29ce53ae6eb87fbf0c23ecaed6a41457e2da6a26b49",
+        "vocab-0440-original.webp": "6c6bf8c8fbe5a2f018f4cc605610e675a46c050f06cf6163639cfbcb0b7a131e"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0440-r2-main.webp",
+      "operation": {
+        "target_hue": 205,
+        "saturation_scale": 0.06,
+        "lightness_lift": 0.12,
+        "changed_pixels": {
+          "main": 83363,
+          "cutout": 83363,
+          "original": 91843
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0466",
+      "label": "stove",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0466-main.webp": "4335aa37307e811f18f99f09f85818db9ebd620aac8991d6af9b3fb2562a9fa6",
+        "vocab-0466-cutout.webp": "d68de34308d79378e12aba5f65faaf59ac2ef5883b1ccdf46c61822c6e1933bd",
+        "vocab-0466-original.webp": "24786f3743a54a0888b98ec192f2afb2a8f2cd86e89fa39fd280d2018f6a774b"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0466-r2-main.webp",
+      "operation": {
+        "target_hue": 0,
+        "saturation_scale": 0,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 44827,
+          "cutout": 44827,
+          "original": 45608
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0315",
+      "label": "firefighter",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0315-main.webp": "66bb9d2626a82bb9b0da06ea14621c23d553533e1388571f7cf20c4bac37499a",
+        "vocab-0315-cutout.webp": "47bfbc3a8718f7621ce251a6390b96d8254a40715e0fb8885f67845a8377e6e1",
+        "vocab-0315-original.webp": "ce8639a32feb08e0e2bf3c0c7cb55fd8f9bf891600a50eb94ad0a4fb4ffa0618"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0315-r2-main.webp",
+      "operation": {
+        "target_hue": 8,
+        "saturation_scale": 0.7,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 37062,
+          "cutout": 37062,
+          "original": 42089
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0131",
+      "label": "wood",
+      "kind": "color-only",
+      "method": "localized-color-correction",
+      "files": {
+        "vocab-0131-main.webp": "314f42965748ceffb9ae2a927f5f27a67f513ded8a502d648e8eba6b60eda42d",
+        "vocab-0131-cutout.webp": "300157614b54f1eeac64ceca137809705f9f59bb56da926b17df60c63ca73eb1",
+        "vocab-0131-original.webp": "9895d010da1c9905995ff471b636f5fd15ca7529de4a1f4d4f3decfca72fc10a"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0131-r2-main.webp",
+      "operation": {
+        "target_hue": 25,
+        "saturation_scale": 0.65,
+        "lightness_lift": 0,
+        "changed_pixels": {
+          "main": 42864,
+          "cutout": 42864,
+          "original": 59192
+        },
+        "alpha_identical": true,
+        "unselected_pixels_identical": true,
+        "geometry_identical": true
+      }
+    },
+    {
+      "word": "vocab-0076",
+      "label": "cow",
+      "kind": "mask-repair",
+      "method": "localized-mask-repair",
+      "files": {
+        "vocab-0076-main.webp": "d4c3eafc3ceda67b43ca77fc40e7f950aed8f2892bdfb611f9a87269a305dcd0",
+        "vocab-0076-cutout.webp": "baa41fabbdba0ab8615f53ef358495f59b0b73467678100ebbfaa414690b8895",
+        "vocab-0076-original.webp": "fc02ac097f21d8fe680f42621b890100f2e272150b5a259cc2dfb6b0f9fd9713"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0076-r2-main.webp",
+      "operation": {
+        "polygon": [
+          [
+            298,
+            94
+          ],
+          [
+            303,
+            82
+          ],
+          [
+            321,
+            77
+          ],
+          [
+            339,
+            79
+          ],
+          [
+            354,
+            86
+          ],
+          [
+            366,
+            101
+          ],
+          [
+            373,
+            120
+          ],
+          [
+            379,
+            142
+          ],
+          [
+            385,
+            162
+          ],
+          [
+            391,
+            185
+          ],
+          [
+            389,
+            198
+          ],
+          [
+            377,
+            212
+          ],
+          [
+            362,
+            218
+          ],
+          [
+            346,
+            212
+          ],
+          [
+            338,
+            196
+          ],
+          [
+            331,
+            177
+          ],
+          [
+            317,
+            167
+          ],
+          [
+            303,
+            146
+          ],
+          [
+            296,
+            118
+          ]
+        ],
+        "preserved_original": true
+      }
+    },
+    {
+      "word": "vocab-0286",
+      "label": "gin",
+      "kind": "liquid-color",
+      "method": "localized-liquid-desaturation",
+      "files": {
+        "vocab-0286-main.webp": "db56bd6a996c6d8e6f1edeb1aaf3c7574c4bf671782d224b35ff68cf660fea33",
+        "vocab-0286-cutout.webp": "27cbfa099c342429ce69b83286f87371567b88216f75da6ec300eb2864b8a50e",
+        "vocab-0286-original.webp": "d34e7b051651d60a9e74269adb5b46898246bac243d873caf7ec7bfc86ad6f9e"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0286-r2-main.webp",
+      "operation": {
+        "region": [
+          512,
+          512
+        ],
+        "alpha_unchanged": true,
+        "change": "Clear colorless gin; berries and glass outside the liquid retained"
+      }
+    },
+    {
+      "word": "vocab-0598",
+      "label": "heart attack",
+      "kind": "medical-cross",
+      "method": "local-symmetric-medical-cross",
+      "files": {
+        "vocab-0598-main.webp": "42e073bd7bad54c99eabe07f4bc586858960ba6edd15c35af22789063b1c852c",
+        "vocab-0598-cutout.webp": "0a3c08565af60a95d0803c8522ea9fe495654e30b369130926ad3c9ddf16bf7e",
+        "vocab-0598-original.webp": "d1acb163dce8c527a7aec280c51663e1197825d6ac7d4ecb413dfaaf12dfb4d0"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0598-r2-main.webp",
+      "operation": {
+        "box": [
+          278,
+          135,
+          488,
+          440
+        ],
+        "center": [
+          399,
+          269
+        ],
+        "size": 138,
+        "arm_width": 46,
+        "change": "Equal-length Greek medical cross; surrounding subject retained"
+      }
+    },
+    {
+      "word": "vocab-0614",
+      "label": "stroke",
+      "kind": "medical-cross",
+      "method": "local-symmetric-medical-cross",
+      "files": {
+        "vocab-0614-main.webp": "6d2c388e57000ded0d17551b50ce2cbc092480625798931ef25fae0cdac9fc4a",
+        "vocab-0614-cutout.webp": "2bd1b267e128ba7a50e391dfd9573a2f8dc3ff1918645fdfe01c32784a248124",
+        "vocab-0614-original.webp": "f1340fdb40fb60d66ab35d8f794be84051f0ea31fc3cf032007d7cb2ae9f6af8"
+      },
+      "published_main": "content/data/image-review-vocabulary-samples/media/vocab-0614-r2-main.webp",
+      "operation": {
+        "box": [
+          312,
+          110,
+          509,
+          441
+        ],
+        "center": [
+          411,
+          266
+        ],
+        "size": 138,
+        "arm_width": 46,
+        "change": "Equal-length Greek medical cross; surrounding subject retained"
+      }
+    }
+  ],
+  "production_audit": {
+    "updated": 94,
+    "color_only": 54,
+    "content_or_mask": 40,
+    "approved_preserved": 572,
+    "unchanged_rows": 576,
+    "old_media_unchanged": 2011,
+    "other_collection_files_unchanged": 2361,
+    "old_history_retained": 2101,
+    "backup": "/opt/content/backups/app-illustrations-round2-20261203T142640Z",
+    "catalog_sha256": "18f0fe49b67e639db53374daa1a0ef7c14f6eed120799c8727dba358cd4771c1",
+    "commit": "43c8b8949c842ab4438a954d394ead5e051dda41",
+    "verified_at": "2026-12-03T14:35:43.765679+00:00",
+    "https": "Dashboard and health 200; private catalog and package 401"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "vocabulary_json_exact_match": true,
+  "approved_images_referenced": 666,
+  "images_checked": [
+    {
+      "id": 57,
+      "status": 200,
+      "approved_bytes_match": true
+    },
+    {
+      "id": 152,
+      "status": 200,
+      "approved_bytes_match": true
+    },
+    {
+      "id": 186,
+      "status": 200,
+      "approved_bytes_match": true
+    },
+    {
+      "id": 192,
+      "status": 200,
+      "approved_bytes_match": true
+    },
+    {
+      "id": 315,
+      "status": 200,
+      "approved_bytes_match": true
+    },
+    {
+      "id": 429,
+      "status": 200,
+      "approved_bytes_match": true
+    },
+    {
+      "id": 430,
+      "status": 200,
+      "approved_bytes_match": true
+    },
+    {
+      "id": 580,
+      "status": 200,
+      "approved_bytes_match": true
+    },
+    {
+      "id": 614,
+      "status": 200,
+      "approved_bytes_match": true
+    },
+    {
+      "id": 644,
+      "status": 200,
+      "approved_bytes_match": true
+    },
+    {
+      "id": 722,
+      "status": 200,
+      "approved_bytes_match": true
+    },
+    {
+      "id": 40,
+      "status": 200,
+      "approved_bytes_match": true
+    },
+    {
+      "id": 1,
+      "status": 200,
+      "approved_bytes_match": true
+    },
+    {
+      "id": 744,
+      "status": 200,
+      "approved_bytes_match": true
+    }
+  ]
+}

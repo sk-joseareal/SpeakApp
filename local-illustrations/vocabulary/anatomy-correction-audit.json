@@ -1,0 +1,28 @@
+{
+  "reason": "La revisora detecta brazos invertidos en sample-05. No reutilizar esta postura.",
+  "rejected": [
+    {
+      "run": "sample-05",
+      "reason": "Mano detrás del cuello y orientación del brazo confusa/invertida."
+    },
+    {
+      "run": "sample-06",
+      "reason": "La mano acaba en la cabeza y la boca no llega al codo."
+    },
+    {
+      "run": "sample-07",
+      "reason": "La mano toca el pelo y el gesto no representa tos en el codo."
+    },
+    {
+      "run": "sample-08",
+      "reason": "La revisora vuelve a detectar inversión de brazos."
+    },
+    {
+      "run": "sample-10",
+      "reason": "Se conserva la silueta invertida de sample-08; no publicar."
+    }
+  ],
+  "status": "frontal-proposal-pending-human-review",
+  "selected": "outputs/sample-13/vocab-0590.png",
+  "method": "Frontal reference-guided generation in sample-11, followed by local hand color correction. Both shoulders visible; simplified cough covering mouth with a hand."
+}

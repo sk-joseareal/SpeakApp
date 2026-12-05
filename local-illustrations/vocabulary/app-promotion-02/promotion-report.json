@@ -1,0 +1,61 @@
+{
+  "validation": {
+    "approved_local_images": 670,
+    "new_images": [
+      423,
+      431,
+      685,
+      717
+    ],
+    "previous_666_images_identical": true,
+    "only_four_image_urls_changed": true,
+    "vocabulary_content_preserved": true,
+    "twenty_color_words_preserved": true,
+    "pre_existing_local_changes_preserved": true,
+    "source_catalog_sha256": "73f2e25842179d95df1e1a97b6475e595c146bb2b16fb8e400dcb0caa8eb3d7c"
+  },
+  "production-audit": {
+    "approved_images": 670,
+    "new_images": [
+      423,
+      431,
+      685,
+      717
+    ],
+    "previous_666_images_identical": true,
+    "unrelated_www_files_unchanged": 7023,
+    "vocabulary_content_preserved": true,
+    "existing_server_changes_preserved": true,
+    "commit": "193dea726e2920fcf15e450c441a04bb10744272",
+    "backup": "/opt/speakapp/var/vocabulary-images-complete-backup-20261204T103539Z"
+  },
+  "https-validation": {
+    "vocabulary_json_exact_match": true,
+    "approved_images_referenced": 670,
+    "images_checked": [
+      {
+        "key": "vocab-0423",
+        "status": 200,
+        "approved_bytes_match": true
+      },
+      {
+        "key": "vocab-0431",
+        "status": 200,
+        "approved_bytes_match": true
+      },
+      {
+        "key": "vocab-0685",
+        "status": 200,
+        "approved_bytes_match": true
+      },
+      {
+        "key": "vocab-0717",
+        "status": 200,
+        "approved_bytes_match": true
+      }
+    ]
+  },
+  "commit": "193dea726e2920fcf15e450c441a04bb10744272",
+  "web_deployed": true,
+  "native_distribution": "Included in www for the next native build; no store release performed"
+}

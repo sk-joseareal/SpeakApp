@@ -1,0 +1,661 @@
+# ID | Concrete visual subject. Food and objects are not anthropomorphic.
+722|Two natural white chicken eggs in a small plain ceramic bowl, one cracked eggshell showing golden yolk.
+146|A wedge of ivory blue cheese with irregular blue-green veins through its cut face, on a white plate.
+147|A small open bowl of cottage cheese, clearly visible moist white curds and lumpy granular texture.
+148|A plain tub of smooth white cream cheese with a small spreading knife and a smear on toast.
+149|Five tiny slender silver anchovy fish, narrow elongated bodies, pointed heads and natural small eyes.
+151|Three beige clam shells, oval smooth concentric ridges, one open bivalve showing soft flesh. These are shells, not fish.
+152|Four small round cockle shells with pronounced radiating ribs and scalloped edges, one slightly open. No fish.
+153|One natural reddish-brown crab, broad flat oval shell, two claws and eight walking legs, no tail or fish fins.
+154|One reddish-brown freshwater crayfish with two large claws, narrow segmented body, walking legs and fan-shaped tail.
+155|One silver gilthead sea bream in side view, deep oval body and a small gold band between its eyes.
+156|One natural gray-green cod fish with pale belly, three dorsal fins and a small chin barbel.
+157|One long slender silver-gray hake fish with a large head, pointed jaws and pale belly.
+158|One broad oval flat halibut fish lying flat, both natural eyes on its upper dark side.
+159|Three slender silvery herring fish with blue-gray backs, forked tails and no cartoon features.
+160|Three large natural pink-gray king prawns, curved segmented bodies, long antennae and small legs, no claws.
+161|One natural red-brown lobster with two very large front claws, long antennae and a segmented tail.
+162|One silver mackerel fish with dark wavy stripes across its blue-green back and a forked tail.
+163|One monkfish with a very broad flattened mottled brown head, wide mouth and narrow tapering tail.
+164|Five dark blue-black elongated mussel shells, one open shell showing orange mussel flesh. No fish.
+165|One natural reddish-purple octopus, rounded head and exactly eight curling arms with visible suckers.
+166|One rough irregular gray oyster shell opened to reveal cream-colored flesh, resting on its cupped lower shell.
+167|One freshwater perch fish with olive-green sides, dark vertical bars, spiny dorsal fin and orange-red lower fins.
+168|Three medium pink prawns with curved segmented bodies, antennae and thin legs, recognizable crustaceans.
+169|One whole silver salmon with dark spots on its upper body, beside a small pink salmon fillet.
+170|Four small silver sardines with darker blue-gray backs, narrow bodies and forked tails.
+171|One streamlined silver sea bass fish with a gray back, natural small eye and two dorsal fins.
+172|A small seafood assortment of an open clam, a dark mussel, a pink prawn and a red crab claw.
+173|Several small pink shrimp with short curved segmented bodies, antennae and fan-shaped tails.
+174|One natural pale pink squid, long pointed mantle, two side fins and a cluster of short arms and two longer tentacles.
+175|One sole flatfish, elongated flattened oval brown body with both eyes on the same upper side.
+176|One natural silver-gray swordfish, streamlined body, long straight sword-like bill and crescent tail.
+177|One rainbow trout with silver-green sides, a pink lateral stripe and small dark spots.
+178|One robust silver tuna with a dark back, pointed fins and crescent-shaped tail.
+179|One broad almost diamond-shaped mottled brown turbot flatfish, both eyes visible on its upper side.
+180|An unbranded edible beef steak with light marbling on a plain white plate, food only, no living cow.
+181|A golden roasted chicken portion with browned skin on a plain white plate, food only, no living bird.
+182|A sliced cooked duck breast with golden skin on a small white plate, no living duck.
+183|A small serving of cooked goat meat in plain brown chunks on a white plate, no live goat.
+184|A roasted goose breast portion with crisp brown skin on a white plate, no living bird.
+185|A few folded pink ham slices with a thin pale edge on a plain white plate.
+186|A clean edible kidney cut in half showing its kidney-bean shape and pale inner structure, no blood.
+187|Two cooked lamb chops with small curved rib bones on a white plate, food only.
+188|A few clean brown liver slices on a white plate, recognizable offal food, no blood.
+189|Five round cooked meatballs in a little tomato sauce on a plain plate.
+190|A cooked pork chop with browned edges on a white plate, no living pig.
+191|A small cooked rabbit meat portion with a leg bone on a white plate, no living rabbit.
+192|A short rack of cooked ribs with parallel bones visible and browned meat, no blood.
+193|A browned roast meat joint with two carved slices showing the cooked interior.
+194|Three browned cylindrical sausages with gently curved ends on a white plate.
+195|One grilled steak with browned sear marks and a small cut piece beside it.
+196|A small bowl of thick brown stew with visible meat cubes, carrots and potatoes.
+197|A small golden roast turkey with a carved breast slice, food only, no living turkey.
+198|A golden brown loaf of bread with two soft slices beside it.
+199|A small mound of fine golden breadcrumbs in a plain shallow bowl.
+200|A dense dark brown rye loaf with a cut slice showing its compact crumb.
+201|A wheat bread loaf and a few wheat ears beside it; show wheat bread without implying whole-grain certification.
+202|A soft rectangular white bread loaf with pale slices and a thin golden crust.
+203|A breakfast bowl containing golden cereal flakes with a little white milk.
+204|A small nest of thin pale noodles on a white plate, clearly separate strands.
+205|A small bowl of pale rolled oat flakes beside a few oat stalks.
+206|A small pile of dry pasta shapes, penne tubes and spirals, natural golden color.
+207|A small white bowl of separate cooked white rice grains.
+208|A small round golden bread roll with a split top and soft crumb visible.
+209|A triangular sandwich of two bread slices with visible lettuce, cheese and tomato layers.
+210|A small plate of long golden spaghetti strands coiled together with a little red sauce.
+211|Two square slices of toasted bread with crisp golden brown surfaces.
+212|Several brown almonds, one cracked shell and an ivory almond kernel.
+213|Three round brown hazelnuts, one opened shell showing its pale kernel.
+214|Two beige textured peanut shells and several pink-brown peanut kernels.
+215|A small pile of long pale ivory pine nuts beside one pine cone.
+216|A handful of striped gray sunflower seeds, one opened to show its pale kernel.
+217|One textured brown walnut shell split into two halves with its wrinkled kernel.
+743|Several beige pistachio shells split open to show green-purple kernels.
+218|A pale yellow rectangular pat of butter with a small curled butter shaving.
+219|A plain clear bottle of golden cooking oil with a small golden puddle beside it.
+220|A plain glass olive-oil bottle with golden-green oil and two green olives beside it.
+221|A small plain bowl of smooth ivory mayonnaise with a short spoonful visible.
+222|A plain open margarine tub with pale yellow spread and a small spreading knife, no label.
+223|A small bowl of thick golden yellow mustard with a little dollop on a spoon.
+224|A plain clear bottle of amber vinegar beside a small shallow dish of vinegar.
+225|A small plain bowl of smooth red tomato sauce with a spoon, generic sauce.
+226|A few thin square beige crackers with small perforations and lightly salted surfaces.
+227|A small pile of thin golden potato crisps with curved irregular shapes.
+228|Several green and black olives in a small plain dish, one cut olive showing its pit.
+229|A small bowl of irregular white popped popcorn with a few golden kernels.
+230|A fresh green basil sprig with broad smooth oval leaves.
+231|Two long pointed red chili peppers with green stems, one sliced to show seeds.
+232|Three rolled brown cinnamon sticks beside a little cinnamon powder.
+233|A few whole dark-brown clove spice buds with nail-like stalks and rounded heads, not metal nails.
+234|A small fresh coriander sprig with delicate rounded lobed green leaves.
+235|A small mound of slender brown cumin seeds in a plain shallow spoon.
+236|A fresh dill sprig with very fine feathery green leaves.
+237|A fresh mint sprig with serrated oval green leaves and visible veins.
+238|One whole brown nutmeg and a cut half with its marbled inner pattern.
+239|An oregano sprig with small paired oval green leaves, beside a few dried oregano flakes.
+240|A small bunch of curly parsley with distinct frilled green leaves.
+241|A small mound of black peppercorns with a few cracked grains, spice only.
+242|A rosemary sprig with slender stiff needle-like green leaves on a woody stem.
+243|A small mound of fine white salt crystals in a shallow plain dish.
+244|A sage sprig with soft gray-green elongated oval leaves and textured surfaces.
+246|A tarragon sprig with narrow smooth lance-shaped green leaves.
+247|A thyme sprig with tiny paired green leaves on slender woody stems.
+248|Two orange-brown turmeric roots, one cut to reveal a vivid orange interior, beside a little turmeric powder.
+249|Three round golden biscuits with small chocolate chips and a crisp crumb.
+250|A slice of golden sponge cake with a soft airy interior and a little white icing.
+251|A brown chocolate bar with a few scored squares broken off.
+252|Two thin pale golden crepes folded on a white plate.
+253|One small flan, pale yellow custard with a glossy caramel top and a little caramel sauce.
+254|One round golden doughnut with a central hole and a simple light glaze.
+255|A plain small honey jar with golden honey and a wooden honey dipper.
+256|One scoop of pale vanilla ice cream in a small waffle cone.
+257|A plain open jam jar with red fruit jam and a spoonful beside it.
+258|Several small pale almond marzipan pieces, one cut to show its dense interior.
+259|A small fruit pie with golden pastry lattice and one slice showing fruit filling.
+262|A small plain bowl of smooth creamy pudding, no packaging.
+263|A small bowl of creamy rice pudding with visible rice grains and a light cinnamon dusting.
+264|A small mound of white sugar crystals with two white sugar cubes.
+265|Three wrapped hard sweets in simple unbranded colorful wrappers, one unwrapped candy.
+266|A golden square waffle with a clear grid of deep square pockets.
+267|A soft white swirl of whipped cream on a small white saucer.
+268|A small mound of brown cocoa powder with one split cocoa pod and a few cocoa beans.
+269|A small plain coffee cup with dark brown coffee and gentle steam.
+270|A plain glass of golden fruit juice with an orange and an apple beside it.
+271|A plain glass of pale amber apple juice with a cut apple beside it.
+272|A plain glass of orange juice with half an orange beside it.
+273|A plain glass of pale orange peach juice with a cut peach beside it.
+274|A plain glass of yellow pineapple juice with a pineapple slice beside it.
+275|A plain glass of deep red tomato juice with one cut tomato beside it.
+276|A plain mug of thick brown hot chocolate with gentle steam and a chocolate square.
+277|A plain glass of pale cloudy lemonade with lemon slices and a few ice cubes.
+278|A plain glass filled with opaque white milk, no label or carton.
+279|A plain glass of amber fizzy soft drink with bubbles and ice, no brand.
+294|A plain clear glass of water with many small rising bubbles, sparkling water, no label.
+280|A plain tea cup with amber tea, a small tea bag tag without writing and gentle steam.
+281|A plain transparent glass of still clear water, no bubbles or label.
+282|A plain beer glass filled with golden amber beer and a white foam head, no people or labels.
+283|A plain rounded snifter glass holding a little amber brandy, no bottle label or people.
+284|A plain glass of golden cider with a cut apple beside it, no brand or people.
+285|A simple stemmed cocktail glass with a colorful drink and a small citrus garnish, no people.
+286|A plain short glass with clear gin, ice and a few juniper berries beside it, no label.
+287|A small plain stemmed glass of dark ruby port wine, no label or people.
+288|A plain short glass of amber rum with a small sugarcane segment beside it, no people.
+289|A small plain sherry glass containing pale golden sherry, no label or people.
+290|A plain small shot glass containing clear vodka, no label or people.
+291|A plain low tumbler containing amber whisky and two ice cubes, no label or people.
+292|A plain stemmed glass containing deep red wine with a small grape cluster beside it.
+668|One natural red apple with a short brown stem and green leaf.
+670|Two small orange apricots, one cut in half revealing its brown stone.
+669|One green artichoke with tightly layered pointed fleshy leaves.
+676|Three long fresh green asparagus spears with compact pointed tips.
+677|One glossy deep purple aubergine with a green leafy calyx, one cut slice showing pale flesh.
+671|One ripe yellow banana, partly peeled to reveal pale flesh.
+678|One fresh green broccoli head with a thick stem and tightly packed florets.
+679|Several small round green Brussels sprouts, one cut in half showing layered leaves.
+686|One round pale green cabbage, cut to show tightly folded leaves.
+687|One white cauliflower head surrounded by broad green leaves.
+672|A small assortment of natural red raspberries, dark blackberries and blue blueberries.
+683|Three ripe blackberries with glossy dark purple clustered drupelets and a green leaf.
+684|A few round dusty-blue blueberries with small crown-shaped blossom ends.
+673|Two orange carrots with long tapered roots and leafy green tops.
+675|A small bunch of pale green celery stalks with ribbed stems and leafy tops.
+688|One yellow corn cob with neat rows of kernels and a partly peeled green husk.
+674|Two glossy red cherries joined by their long green stems.
+681|One long dark green courgette with a pale cut round slice.
+689|One elongated dark green cucumber with a few pale green round slices.
+682|Three oval wrinkled brown dates, one opened to show its long stone.
+685|One purple fig cut in half revealing red-pink flesh and many tiny seeds.
+690|One white garlic bulb with a few peeled ivory cloves beside it.
+692|A compact bunch of green grapes with one green vine leaf.
+691|A yellow-pink grapefruit cut in half to show its pink segmented flesh.
+693|One long leek with a white cylindrical lower stem and broad dark green leaves.
+694|One bright yellow lemon and a cut half showing pale yellow segments.
+695|One head of fresh green lettuce with broad loosely folded leaves.
+696|One small bright green lime and a cut half showing greenish segments.
+697|One ripe red-yellow mango and a cut cheek with golden orange flesh.
+698|One round cantaloupe melon with a netted tan rind, cut to show orange flesh and seeds.
+699|Three small white button mushrooms, one cut in half showing its pale stem and gills.
+700|One brown onion with papery skin and a cut half showing concentric pale layers.
+701|One orange fruit with pebbled orange skin and a cut half showing citrus segments.
+702|One fuzzy pink-orange peach with a cut half showing its brown stone.
+703|One green pear with a narrow neck, broad rounded base and short brown stem.
+704|Two fresh green pea pods, one opened to reveal a row of round green peas.
+705|One glossy red bell pepper with green stalk and a cut half showing pale seeds.
+706|One whole pineapple with a rough golden diamond-patterned skin and spiky green crown.
+707|Two purple plums, one cut in half revealing golden flesh and a small stone.
+708|Two natural brown potatoes with a few small eyes and pale flesh on one cut slice.
+709|One round orange pumpkin with deep vertical ribs and a short green-brown stalk.
+710|Three small red radishes with white tips and leafy green tops.
+711|Three bright red raspberries with hollow centers and clustered small drupelets.
+712|A small bunch of fresh dark green spinach leaves with slender stems.
+713|Three ripe red strawberries with yellow seeds and green leafy tops.
+714|One elongated reddish sweet potato cut to show orange flesh.
+715|One small tangerine with part of its orange peel removed to reveal easy-separated segments.
+716|Two ripe red tomatoes with green calyxes, one cut showing seeds.
+717|One round white turnip with a purple top and green leafy stems.
+718|A watermelon wedge with green striped rind, vivid red flesh and black seeds.
+1|An ash tree with gray-brown bark, airy rounded crown and a separate pinnate leaf made of paired pointed leaflets.
+2|A beech tree with a smooth gray trunk, dense rounded crown and a separate oval green leaf with wavy edges.
+3|A birch tree with white bark, dark horizontal markings and a separate small triangular serrated leaf.
+4|A cedar tree with a broad tiered evergreen crown and a separate short branch of clustered green needles.
+5|A chestnut tree with a broad crown, one long serrated leaf and one spiny husk containing brown chestnuts.
+6|An elm tree with a vase-shaped branching crown and a separate asymmetrical oval serrated leaf.
+7|A fir tree with a straight trunk, conical evergreen crown and a separate sprig of short flat needles.
+8|A maple tree with a rounded crown, one large lobed maple leaf and a pair of winged seeds.
+10|A palm tree with a tall ringed trunk and a crown of long arching green fronds.
+11|A tall redwood with reddish fibrous bark, a narrow conical evergreen crown and a small needle-covered twig.
+12|A willow tree with long drooping green branches and a separate narrow lance-shaped leaf.
+13|A small bluebell plant with slender green leaves and drooping blue bell-shaped flowers along an arching stem.
+14|One brown plant bulb cut to show its layered inside, with a tiny green shoot and a few roots.
+15|A compact rounded green bush with many small branches emerging close to the soil.
+16|A green cactus with upright thick ribbed stems, small spines and one tiny flower.
+17|One pink carnation with densely ruffled petals, a slender stem and narrow green leaves.
+18|One yellow dandelion flower and one round white dandelion seed head with its delicate parachute seeds.
+19|One yellow daffodil flower with a central trumpet and six surrounding petals, long green leaves.
+20|A white daisy flower with narrow white petals around a golden yellow center.
+21|A small heather sprig with many tiny purple-pink bell flowers on woody stems.
+22|A holly sprig with glossy spiny dark green leaves and a few red berries.
+23|A climbing ivy sprig with pointed lobed green leaves along a thin trailing stem.
+24|One pansy flower with broad purple and yellow petals and a dark central face-like pattern intrinsic to the flower.
+25|One natural red rose with layered folded petals, a green stem and serrated leaves.
+26|A short grapevine branch with lobed green leaves, curling tendrils and a small grape cluster.
+64|One natural olive-green American alligator, broad U-shaped snout, low scaly body, four short legs and a long tail.
+65|One small dark brown ant with three distinct body sections, six jointed legs and two antennae.
+67|One brown bat with two membranous wings stretched out, small ears and a furry body.
+70|One friendly orange domestic cat sitting upright, pointed ears, whiskers, four paws and a curled tail.
+71|One small yellow canary perched on a short plain branch, natural beak, feet and feathered wings.
+72|One tan dromedary camel with a single hump, long neck, long legs and broad padded feet.
+73|One slender tan cheetah with small black spots, dark tear lines below its eyes and a long tail.
+76|One black-and-white dairy cow with small horns, a broad muzzle, four hooves and a visible udder.
+77|One friendly brown domestic dog sitting upright, floppy ears, a natural canine muzzle and a wagging tail.
+78|One smooth gray dolphin with a curved dorsal fin, short beak and horizontal tail flukes.
+79|One natural mallard duck with a green head, brown chest, gray body, orange webbed feet and a broad bill.
+82|One reddish-orange fox with pointed ears, a white chest and a thick white-tipped tail.
+83|One green frog sitting with folded long hind legs, smooth skin and round natural eyes.
+84|One tan giraffe with brown patches, a very long neck, long legs and two small horn-like ossicones.
+85|One white-and-brown goat with two backward-curving horns, a small beard and cloven hooves.
+86|One white goose with a long curved neck, an orange bill and orange webbed feet.
+87|One small golden-brown hamster with rounded ears, short paws and full cheek pouches.
+88|One chestnut horse standing naturally on four legs, dark mane, long tail and hooves.
+89|One tan kangaroo standing on strong hind legs, small forearms, long ears and a thick balancing tail.
+90|One golden male lion with a broad brown mane, large paws and a tufted tail.
+91|One tan meerkat standing upright, dark eye patches, small forepaws and a thin tail.
+92|One small brown monkey sitting naturally, long curling tail, rounded ears and grasping hands.
+93|One orange-brown orangutan with long shaggy hair, very long arms and a rounded face, no tail.
+95|One green parrot with a curved beak, natural feathered wings and a long tapered tail.
+96|One pale pink pig with a round body, short legs, a broad snout and a small curled tail.
+97|One living white rabbit sitting naturally, long upright ears, four paws and a short fluffy tail.
+98|One gray rat with a pointed snout, rounded ears and a long thin hairless tail.
+99|One gray rhinoceros with a heavy body, thick folded skin and two horns on its snout.
+100|One rooster with a red comb, red wattles, brown feathers and a high arched dark tail.
+101|One natural gray shark with a pale underside, triangular dorsal fin and a heterocercal tail.
+102|One sheep with fluffy off-white wool, a dark small face and four short legs with hooves.
+103|One green snake coiled naturally, long continuous limbless body and a small forked tongue.
+104|One red-brown squirrel holding an acorn, small rounded ears and a large bushy tail.
+105|One orange tiger with black stripes, white cheeks, large paws and a long striped tail.
+106|One living brown turkey with a broad fan-shaped tail and a small red wattle.
+107|One blue-gray humpback whale with long pectoral flippers and broad horizontal tail flukes.
+108|One gray wolf standing naturally, pointed ears, long canine muzzle and a thick bushy tail.
+109|One zebra with a horse-like body, a short upright mane and distinct black-and-white stripes.
+27|A close view of a natural bare foot and lower shin, with the ankle joint gently highlighted in warm orange.
+28|One anatomically natural human arm from shoulder to fingertips, relaxed and clearly attached, no extra joints.
+29|An educational adult upper-torso crop with one arm gently raised, the armpit softly highlighted, nonsexual framing.
+30|An adult upper torso viewed from behind, wearing a plain sleeveless top, the broad back softly highlighted.
+31|One clean ivory long bone with rounded ends, simplified educational anatomy, no blood.
+32|One simplified pale pink human brain with two hemispheres and recognizable folded grooves, no gore.
+33|A respectful simplified anatomical adult torso diagram with one breast region softly highlighted, neutral educational framing, no erotic pose.
+34|A close educational crop of an adult abdomen with a clearly visible natural belly button.
+35|A friendly adult face in three-quarter view with one cheek softly highlighted, not the mouth or jaw.
+36|A front-view adult upper torso in a plain sleeveless shirt, chest area softly highlighted, arms relaxed.
+37|A friendly adult face in side view, lower central chin gently highlighted, distinct from the neck.
+38|One natural human outer ear with its curved helix and inner folds, small skin surround.
+39|A natural arm bent at a right angle, elbow joint softly highlighted, shoulder and hand correctly connected.
+41|One friendly adult face from the front with normal eyes, nose, mouth and ears, no accessories.
+44|One natural bare human foot in side view, heel, arch and exactly five toes visible.
+744|A matching pair of natural bare human feet, exactly two feet with five toes each.
+45|A friendly adult face from the front, forehead between eyebrows and hairline softly highlighted.
+46|A simple thick lock of natural brown human hair with visible flowing strands, no face needed.
+47|One natural human open hand, exactly five fingers, correct thumb placement and a visible wrist.
+48|One friendly adult human head in three-quarter view, whole skull, face, ears and hair visible.
+49|One simplified anatomical red human heart with its main vessels, educational and non-graphic, not a love symbol.
+50|An adult torso and upper legs in plain shorts, one hip region gently highlighted, neutral educational view.
+51|A simple side-view human head with the lower jaw softly highlighted, clearly distinct from the upper skull.
+52|One natural human leg from hip to foot, knee and ankle correctly aligned, plain shorts at the top.
+53|A close educational view of natural pink human lips, normal closed mouth and a small skin surround.
+54|A friendly human mouth slightly open, natural lips and white teeth, no tongue protruding.
+55|One natural human nose in three-quarter view, two nostrils, bridge and small skin surround.
+56|A friendly adult head and upper torso, neck gently highlighted between jaw and shoulders.
+57|An adult upper torso in a plain sleeveless shirt, one shoulder joint softly highlighted, not the armpit.
+58|A non-graphic simplified torso cutaway showing the internal J-shaped stomach as the sole highlighted organ.
+60|One clean white molar tooth with a broad crown and two roots, educational anatomy, no blood.
+745|A natural row of white teeth in a simple friendly open mouth, normal arrangement, no extra rows.
+62|A friendly adult torso in a plain blue shirt, hand resting over the external belly, no internal organ diagram.
+63|A natural hand and lower forearm with the wrist joint softly highlighted between hand and arm.
+420|A small house-roof cutaway showing an attic room directly under sloping roof beams, one small window.
+421|A small projecting balcony with a railing attached to the exterior wall of a house.
+422|A simple house cutaway showing a basement room below ground level with a short staircase.
+423|A small uncluttered bathroom vignette with a white bathtub, washbasin and mirror, no person.
+424|A small uncluttered bedroom vignette with one made bed, bedside table and wardrobe.
+425|A simple room cutaway viewed slightly upward, the horizontal ceiling softly highlighted above the walls.
+426|A small underground cellar with stone walls, a shelf and a few unbranded bottles, not an attic.
+427|A small sloping roof section with a brick chimney stack rising above it.
+428|A small dining room vignette with one dining table and four chairs, no food or people.
+429|One plain royal-blue door standing visibly open in a simple door frame.
+430|One small doorbell button mounted beside a simple door-frame edge, no text.
+431|A small room corner with the horizontal tiled floor softly highlighted below two upright walls.
+432|A compact garage with its wide door open and one plain car partly visible inside.
+433|One small friendly house with a sloping roof, front door and two windows, no written sign.
+434|A small living-room vignette with a blue sofa, low coffee table and a simple floor lamp.
+435|A small house top showing a clearly defined sloping tiled roof, roof is the focal point.
+436|A simple empty room cutaway with floor, two walls, one window and an open doorway.
+437|A short indoor staircase with distinct horizontal steps and a simple handrail.
+438|A small open terrace with a low railing, outdoor chair and potted plant, no roof overhead.
+439|One upright plain brick-and-plaster wall segment, with a small floor strip for orientation.
+440|One white-framed window with clear panes and two open shutters, no lettering.
+442|One plain kitchen rubbish bin with a foot pedal and a slightly raised lid.
+443|One countertop blender with a clear jug, lid, handle and a simple motor base.
+444|One empty white ceramic bowl with a round open top and visible curved inside.
+445|One plain drip coffee maker with a glass coffee pot beneath its filter housing.
+446|One stainless steel colander with many drainage holes, two short handles and a broad rim.
+447|One small white ceramic cup with a loop handle and an empty open top.
+448|One plain kitchen cupboard with two cabinet doors, one open to show shelves inside.
+449|A short kitchen countertop section with a flat pale work surface above simple lower cabinets.
+450|A small neatly arranged set of a metal knife, fork and spoon, whole shapes visible.
+451|One rectangular wooden cutting board with a handle and visible wood grain, no food.
+452|One empty round white dinner plate in three-quarter view with a shallow raised rim.
+453|One white dishwasher with its front door open and two wire dish racks visible.
+454|One folded woven kitchen dish towel with simple blue stripes.
+455|One stainless steel dinner fork with four straight tines and a long handle.
+456|One plain upright freezer with its door open, showing drawers and a little frost.
+457|One dark shallow frying pan with a long handle and a broad circular cooking surface.
+458|One plain clear drinking glass with a cylindrical body and thick transparent base.
+459|One clean kitchen knife with a straight metal blade and dark handle, no person or food.
+460|One kitchen oven with a front glass door, interior shelf and simple blank controls.
+461|One white refrigerator with its door open, visible shelves and a separate small freezer compartment.
+462|A small unbranded rubbish bag beside a few discarded paper scraps, clean simplified illustration.
+463|One small metal saucepan with a long handle and a matching lid placed beside it.
+464|One white kitchen sink basin with a drain and a simple metal tap above it.
+465|One stainless steel tablespoon with an oval bowl and a long smooth handle.
+466|One kitchen gas hob with four circular burners and a simple front control panel.
+467|One standalone curved metal water tap with a lever and a short spout, no sink needed.
+468|One small ceramic teapot with a lid, curved spout and loop handle.
+469|One plain two-slot toaster with two bread slices partly visible at the top.
+470|One simple rectangular serving tray with a flat base and shallow raised sides.
+471|One empty clear wine glass with a rounded bowl, thin stem and circular foot.
+472|One cushioned blue armchair with two armrests, a backrest and four short legs.
+473|One tall freestanding bookcase with side panels and several shelves filled with books.
+474|One wall-mounted bookshelf with a few upright books and simple supporting brackets.
+475|One simple wooden chair with a backrest, a seat and four correctly placed legs.
+476|One simple round wall clock with two hands and blank tick marks, no written numerals.
+477|One low rectangular coffee table with four short legs, no dining chairs.
+478|One soft square orange cushion with gently rounded corners and a small center crease.
+479|One indoor brick fireplace with an open hearth, a mantel and a small contained orange flame.
+480|One small framed painting showing a simple painted landscape, no text or signature.
+481|One plain printed photograph showing a tiny natural landscape, white border, no text.
+482|One small empty photo frame standing on a support, the frame is the subject.
+483|One wooden rocking chair with two curved rocker runners under its legs.
+484|One small woven rectangular rug lying flat, with a simple blue-and-orange geometric pattern.
+485|One simple wall shelf supported by two brackets, a single plain plant pot on top.
+486|One three-seat blue sofa with a backrest, two armrests and short legs.
+487|A matching pair of plain black audio speakers with visible circular speaker cones.
+488|One ordinary rectangular wooden table with a flat top and four straight legs.
+489|One plain flat-screen television on two small feet, blank dark screen, no logos.
+490|One small round alarm clock with two bells on top and two plain hands, no numerals.
+492|A neat folded stack of bedding including a sheet, a blanket and a pillowcase, no full bed.
+493|One small bedside table beside a partial bed edge, one drawer and a small lamp, table is the focus.
+494|A neatly made bed corner covered by a thin patterned bedspread, bedspread layer is the focus.
+495|One thick folded wool blanket with a soft woven surface and short fringe.
+496|One wooden chest of drawers with four stacked drawers and simple round handles.
+497|One small writing desk with a flat work surface, a drawer and four legs.
+498|One thick white quilted duvet folded back to show its padded square sections.
+499|One thick rectangular mattress with softly rounded corners and stitched edges, no bed frame.
+500|One soft white rectangular pillow with a small seam around its edge.
+501|A neatly folded stack of white bed sheets with one corner gently draped open.
+502|One tall freestanding wardrobe with two doors, one open to show a rail and clothes hangers.
+503|One clean white bathtub with a broad oval opening and simple taps, no person.
+504|One small rectangular absorbent bathmat with a soft textured surface.
+505|One white ceramic bidet with a low oval basin and a small tap, no person.
+506|One plain comb with a straight spine and many evenly spaced narrow teeth.
+508|One hairbrush with a rounded bristled head and a short handle.
+509|One blue hair dryer with a short nozzle, pistol-shaped handle and a black cord.
+510|One woven laundry basket with two handles and a few folded plain garments inside.
+511|One oval wall mirror with a simple frame and a neutral pale reflective surface.
+512|One plain bathroom weighing scale with a flat top and a small blank display.
+514|One simple shower head above a small shower tray with a few thin water streams, no person.
+515|One pale rectangular soap bar with rounded corners and a few small soap bubbles.
+516|One clean white ceramic toilet with a cistern, bowl and raised seat, no person.
+517|One white toilet paper roll with a short sheet unrolled and visible cardboard center.
+518|One simple toothbrush with a blue handle and a compact white bristle head.
+519|One plain toothpaste tube without writing, cap beside it and a small white toothpaste curl.
+520|One neatly folded fluffy white bathroom towel with a small plain blue stripe.
+110|One royal-blue school backpack with shoulder straps, a top handle and a front zip pocket.
+111|A small stack of three closed books with plain colored covers and visible white page edges.
+112|One plain pocket calculator with a blank dark display and a grid of unlabeled square buttons.
+113|One simple rectangular white pencil eraser with softly rounded worn corners, no wrapper.
+114|One plain orange document folder partly open with a few blank white papers inside.
+549|One plain school glue bottle with a narrow nozzle and an orange cap, no writing.
+115|One spiral-bound notebook with a blue cover and blank white pages, no lettering.
+116|A small stack of clean blank white paper sheets with one corner gently curling upward.
+117|One silver wire paper clip with its characteristic two nested elongated loops and open interior.
+118|One simple blue ballpoint pen with a clip and a small pointed writing tip.
+119|One yellow wooden pencil with a sharpened graphite tip and a pink eraser.
+120|One small blue zippered pencil case partly open, a pencil and pen visible inside.
+548|One small metal pencil sharpener with a visible blade and a circular pencil opening.
+121|One straight wooden school ruler with simple unlabeled tick marks, no letters or numerals.
+122|One pair of scissors with two steel blades joined at a pivot and two orange finger loops.
+123|One small thin aluminum sheet partly bent upward, matte pale silver surface and clean edge.
+124|One brown corrugated cardboard sheet with a clearly visible wavy fluted cross-section.
+125|One fluffy white cotton boll beside a small plain woven cotton fabric swatch.
+126|One thick clear glass sample with softly green-tinted edges, a simple checker pattern visible behind it.
+127|One warm-brown leather swatch with fine grain texture and a clean cut edge.
+128|One plain silver-gray metal sheet with a reflective folded edge, no rust or branding.
+129|One smooth translucent orange plastic sheet with a softly bent edge.
+130|One flexible dark rubber strip bent into a U shape, matte smooth surface.
+131|One small cut wooden block showing warm brown grain and growth rings on its end.
+132|One brushed steel sample with a polished silver-gray edge and matte cut surface, no rust.
+133|One plain white passenger airplane in three-quarter view, two wings, tail fins and landing wheels.
+135|One small wooden rowing boat with an open hull and two oars, no sail or motor.
+136|One plain blue city bus with large windows, two doors and correctly placed wheels.
+137|One cable-hauled funicular railway car on steep inclined rails, a cable between the rails, not an aerial gondola.
+138|One small plain blue passenger car with four wheels, windows and headlights, no logo.
+139|One compact ferry boat with a broad vehicle deck, ramp and cabin above, no branding.
+140|One plain motorcycle with two wheels, a saddle, fuel tank, engine and handlebars.
+141|One small motor scooter with a step-through frame, two wheels, a seat and a front leg shield.
+142|One modern passenger train engine with one short carriage on a small rail section.
+143|One city tram with a long windowed body, small rail wheels and an overhead pantograph.
+144|One plain delivery truck with a cab, rectangular cargo box and correctly placed wheels.
+381|One unworn hooded anorak with a short front opening and a roomy weatherproof shape.
+382|One unworn kitchen apron with neck loop, two waist ties and a front pocket.
+383|One plain brown leather belt with a metal buckle and a row of adjustment holes.
+384|One unworn light-colored blouse with long sleeves, a soft collar and front buttons, no body.
+385|One plain unworn bra with two cups, shoulder straps and a back band, no body.
+386|One matching pair of brown ankle boots with sturdy soles and short shafts.
+387|One simple orange bow tie with two symmetrical folded wings and a small central knot.
+388|One plain blue baseball cap with a curved brim and rounded crown, no logo.
+389|One unworn knitted cardigan with front buttons, long sleeves and a V-shaped neckline.
+390|One unworn long warm coat with lapels, long sleeves and front buttons.
+391|One simple unworn knee-length dress with a fitted upper section and flared skirt.
+392|One simple unworn superhero costume with a plain tunic and cape, no person or logo.
+393|One unworn winter glove with a separate thumb and four finger sections, no hand inside.
+394|One plain wide-brimmed hat with a rounded crown and a simple band.
+395|One unworn blue jacket with lapels, long sleeves and two front pockets.
+396|One pair of blue denim jeans with two trouser legs, pockets and a waistband, no body.
+397|One unworn knitted pullover sweater with long sleeves and a round neck, no front opening.
+398|One neatly arranged pajama set with a long-sleeved top and matching long trousers.
+399|One unworn yellow raincoat with a hood and front fastenings.
+400|One matching pair of simple brown sandals with open toes, straps and flat soles.
+401|One long soft orange scarf loosely folded, with short fringe at its ends.
+402|One unworn blue collared shirt with front buttons and long sleeves.
+403|One matching pair of plain brown closed-toe shoes with low heels.
+404|One unworn pair of blue shorts with a waistband, two short leg openings and pockets.
+405|One unworn orange skirt with a waistband and a gently flared hem.
+406|One pair of soft indoor slippers with closed toes and open backs.
+407|One matching pair of simple blue socks with ribbed cuffs, heels and toes.
+408|One matching pair of unworn sheer stockings, two separate long leg pieces, no body.
+409|One unworn blue business suit with a jacket and matching trousers arranged together.
+410|One plain unworn one-piece swimming costume with shoulder straps, no body.
+411|One unworn blue T-shirt with short sleeves and a round neckline.
+412|One simple orange necktie with a small knot and a pointed lower end.
+413|One pair of unworn opaque tights with a joined waistband and two full legs with feet.
+414|One plain blue tracksuit set with a zip-front sports jacket and matching trousers.
+415|One matching pair of white trainers with laces, cushioned soles and no logos.
+416|One unworn pair of plain blue trousers with a waistband and two long legs.
+417|One unworn black tuxedo jacket with satin lapels, white shirt front and a small bow tie.
+418|One simple pair of plain unworn cotton underpants, no body or erotic framing.
+419|One unworn waistcoat with a V-neck, front buttons and small pockets, no sleeves.
+343|One adult archer standing naturally, drawing a simple bow toward a small circular target, correct arm connections.
+344|One adult holding a badminton racket beside a visible white feather shuttlecock, simple court vignette.
+345|One adult baseball player holding a wooden bat beside a small white stitched baseball, no logo.
+346|One adult gently dribbling an orange basketball with one hand beside a simple basketball hoop.
+347|A small green billiards table with three colored balls and one adult aiming a cue, no written numbers.
+348|One adult boxer in a simple balanced stance with two red boxing gloves and correctly connected arms.
+349|One adult rolling a bowling ball toward a short set of white bowling pins, simple clear action.
+350|One adult seated in a narrow canoe, holding a single-bladed paddle naturally over a little blue water.
+351|One adult riding a simple bicycle, two hands on the handlebars and two feet correctly placed on pedals.
+352|One adult diving headfirst from a short springboard toward a small swimming pool, arms extended together overhead, no scuba gear.
+353|One adult sitting beside water holding a fishing rod with a line extending into the water.
+354|One adult kicking a black-and-white football with one foot, ordinary football kit, no logos.
+355|One adult golfer standing beside a small golf ball and holding a golf club, simple natural posture.
+356|One adult handball player holding a small ball in one raised hand near a small goal outline.
+358|One adult sitting naturally on a brown horse, both hands holding reins and feet in stirrups.
+359|One adult ice-hockey player holding a hockey stick beside a black puck, wearing skates and a plain helmet.
+360|One adult gliding on ice skates with arms lightly spread for balance, a small pale ice surface.
+361|One adult jogging at a relaxed pace in plain sports clothes, natural arm and leg positions.
+362|Two adult judo practitioners in plain white judo uniforms practicing a simple standing grip, no throw or twisted limbs.
+363|One adult karate practitioner in a plain white gi performing a simple straight punch in a balanced stance.
+364|One adult martial-arts practitioner in a plain training uniform holding a simple balanced guard stance.
+365|One adult wearing inline skates with wheels in a single row, simple upright balanced pose.
+366|One adult seated in a narrow rowing boat, holding two oars mounted on opposite sides.
+367|One adult rugby player holding an oval rugby ball in both arms while standing, no logos.
+368|One adult running with a clearly extended stride and naturally bent arms, plain sportswear.
+369|One small sailboat with a white triangular sail and one adult safely seated inside, a little blue water.
+370|One adult scuba diver underwater with a mask, regulator, air cylinder and fins, a few bubbles.
+372|One adult standing on two parallel skis, holding two ski poles, simple snow patch and plain helmet.
+373|One adult floating at the water surface with a mask, snorkel tube and fins, no air cylinder or scuba regulator.
+375|One adult swimming a simple front crawl in a small patch of blue water, natural arm placement.
+376|One adult tennis player holding a tennis racket beside a clearly visible yellow tennis ball.
+377|One adult athlete running along a simple track lane beside a small hurdle, generic track and field.
+378|One adult volleyball player preparing to strike a white-and-blue volleyball near a simple net.
+379|One adult water-polo player in a plain cap, upper body above water, holding a ball in one raised hand.
+380|Two adult wrestlers in plain training clothes facing each other in a simple standing grapple, no contorted bodies.
+620|One adult actor on a tiny stage holding a simple theatrical mask beside a plain curtain.
+621|A small board game on a table with colored playing pieces and a pair of dice, no written labels.
+622|One adult hand using a calligraphy pen above a blank sheet with a few abstract ink strokes, no readable letters.
+623|One adult seated at a computer writing code represented by simple unlabeled colored lines on a screen, no readable text.
+624|One adult cooking at a small counter, stirring a saucepan with one spoon, natural hands and arms.
+625|One adult pair of hands using a single crochet hook and a small yarn loop beside a yarn ball.
+626|One adult dancer in a simple balanced dance pose with naturally connected arms and legs, no acrobatics.
+627|One adult hand drawing a small simple flower with a pencil on plain paper, no letters.
+628|One embroidery hoop holding plain fabric with a small stitched flower and a needle with thread.
+629|A small neutral tabletop arrangement of playing cards, a die and a few generic counters, no money amounts or promotional framing.
+646|One adult gardener planting a small green plant in soil using a hand trowel, simple garden patch.
+650|One adult safely suspended beneath a triangular hang glider, whole wing and harness visible against a minimal sky patch.
+630|A small tabletop arrangement of beads, a partially assembled necklace and plain jewelry pliers.
+631|A partly completed jigsaw puzzle showing a simple landscape, with a few loose interlocking puzzle pieces.
+632|One adult juggling three small colored balls in a clear arc, exactly two arms and two hands.
+633|Two knitting needles forming stitches in a small blue knitted swatch, a yarn ball beside them.
+634|One adult stage magician holding a plain wand beside a black top hat, no text or rabbit anatomy tricks.
+635|A small model airplane being assembled on a plain table, a few separate wooden pieces and simple glue.
+636|One adult painting a small landscape on an easel with a brush and a plain palette.
+649|One adult hanging safely under an open round parachute, visible suspension lines and harness.
+648|One adult holding a plain camera up to take a photograph, camera strap around the neck, no logos.
+637|One adult shaping a small clay bowl on a pottery wheel, both hands naturally touching the clay.
+638|One adult seated comfortably reading an open blue book with blank pages.
+639|An open scrapbook with a few small unlettered photos and colorful paper shapes, scissors beside it.
+640|One adult sculpting a small abstract clay form on a stand using a simple wooden modeling tool.
+641|One adult using a plain sewing machine to stitch a small piece of fabric, natural hand placement.
+642|One adult singing with mouth open beside a simple microphone, no headphones or written lyrics.
+647|An open stamp album with small unlettered colored stamp designs, tweezers and two loose stamps.
+643|One adult seated holding a video-game controller, a simple screen showing abstract game shapes, no brands.
+644|One adult hand writing simple abstract strokes in a notebook with a pen, no readable letters.
+645|One adult seated in a simple cross-legged yoga pose on a plain mat, hands on knees, natural anatomy.
+295|One adult actor standing beside a small stage curtain and holding a plain theatrical mask, full body visible.
+296|One adult archaeologist kneeling beside a partly uncovered clay pot and holding a small excavation brush.
+297|One adult architect standing at a table with a small house model and rolled blank plans.
+298|One adult astronaut standing in a plain white spacesuit with helmet visor and a small life-support backpack.
+299|One adult baker in a plain apron holding a tray of golden bread rolls, full body visible.
+300|One adult banker standing behind a small bank counter with a plain calculator and unmarked banknote stack.
+301|One adult biologist in a white laboratory coat looking through a microscope beside a small plant sample.
+302|One adult bus driver seated naturally at the steering wheel of a simple bus cabin.
+303|One adult businessperson in a plain suit holding a briefcase beside a small office desk.
+304|One adult butcher in a plain apron standing behind a clean counter with a small meat cut, no blood.
+305|One adult carpenter using a hand plane on a wooden board at a simple workbench.
+306|One adult cashier standing beside a plain cash register on a shop counter, no brand or prices.
+308|One adult cleaner holding a mop beside a simple bucket, full body and two hands visible.
+309|One adult cook in a plain apron stirring a pot with one spoon at a small hob.
+310|One adult chef wearing a white chef coat and tall white toque, holding a plain covered serving dish.
+311|One adult dentist in a white coat beside a small dental chair and a simple tooth model, no patient procedure.
+312|One adult designer seated at a desk with a plain drawing tablet and simple color swatches.
+313|One adult electrician in plain work clothes holding insulated pliers beside a safe closed electrical box.
+314|One adult farmer in simple work clothes holding a small basket of freshly harvested vegetables.
+315|One adult firefighter wearing protective clothing and a plain helmet, holding a hose nozzle, no flames or distress.
+316|One adult florist arranging natural flowers in a plain vase on a small counter.
+317|One adult fisherman standing beside a small fishing net and a basket containing a silver fish.
+318|One adult gardener holding pruning shears beside a small green shrub and a watering can.
+319|One adult hairdresser standing beside a salon chair, holding scissors and a comb, no extra hands.
+320|One adult journalist holding a microphone and a small blank notebook, full body visible.
+321|One adult lawyer in a plain business suit beside a small desk and a simple balanced scales symbol.
+322|One adult librarian standing beside a bookcase and holding one closed book, no shop counter.
+323|One adult truck driver seated naturally at the steering wheel of a truck cabin, a little truck front visible.
+324|One adult mechanic in plain overalls holding a spanner beside a small car wheel.
+325|One adult nanny reading a picture book to one seated child, simple safe scene with natural limbs.
+293|One adult nurse in plain light-colored scrubs with a stethoscope, standing beside a small care trolley.
+326|One adult photographer holding a plain camera with both hands beside a simple tripod.
+327|One adult plumber holding a pipe wrench beside a simple exposed sink pipe assembly.
+328|One adult police officer in a plain blue uniform and cap, no readable badges or weapons.
+329|One adult postal worker holding an envelope and carrying a mail bag beside a simple mailbox.
+330|One adult programmer seated at a computer with unlabeled colored code lines on its screen, no readable text.
+331|One adult psychologist seated facing one adult client in two simple chairs, calm neutral consultation, no diagnostic signs.
+332|One adult receptionist standing behind a small reception desk with a plain telephone and blank computer screen.
+333|One adult shop salesperson showing a plain boxed item across a small counter, no prices or logos.
+334|One adult secretary seated at an office desk with a plain telephone and a stack of blank papers.
+335|One adult seamstress using a sewing machine beside a dressmaker's mannequin, no exposed bodies.
+336|One adult singer standing at a simple microphone, mouth open, no headphones or written lyrics.
+338|One adult taxi driver seated behind a steering wheel, a small plain yellow taxi roof light visible without writing.
+339|One adult teacher standing beside a small chalkboard with simple geometric shapes, no letters or words.
+340|One adult veterinarian in a plain white coat examining a calm seated dog, exactly two human arms and four dog legs.
+341|One adult waiter wearing a plain apron and carrying a tray with one cup, full body visible.
+342|One adult writer seated at a desk with a pen and an open blank notebook, no readable writing.
+651|A broad city avenue lined with a few buildings and trees, two traffic lanes and a clear sidewalk.
+652|A small bakery storefront with bread loaves visible through its window, no written sign.
+653|A small stone arch bridge spanning a narrow strip of blue water, whole arch visible.
+654|A small butcher's shop exterior with a clean display counter and simple meat cuts visible inside, no blood or sign.
+655|A small cafe exterior with two outdoor chairs, a round table and a cup emblem without writing.
+656|A small pharmacy shop exterior with a simple green cross emblem and unlabelled medicine boxes inside, no text.
+657|A small church building with a pitched roof, entrance and a modest bell tower.
+658|A small clothing shop exterior with simple garments displayed behind a window, no written sign.
+659|A small dental clinic exterior with a simple tooth emblem above the door, no written sign.
+660|A small fishmonger's shop exterior with silver fish displayed cleanly on a counter, no writing or faces on fish.
+661|A compact hospital building with an entrance canopy and a simple medical cross emblem, no text.
+662|A small ice-cream kiosk with an ice-cream cone emblem and a simple service window, no writing.
+664|A small stone public monument on a plinth, a simple abstract statue, no inscriptions.
+665|A compact modern office building with several rows of windows and a simple glass entrance.
+666|A compact police-station building with a plain shield emblem above its entrance, no words or readable insignia.
+667|A small post office exterior with a simple envelope emblem and a mailbox, no written sign.
+575|One adult with a mild uncomfortable expression, resting a hand over a sore forearm, generic ache cue, no diagnosis.
+576|A respectful close crop of an adult face with a few small red acne spots on the cheeks, no exaggerated lesions.
+577|One adult gently holding a tissue beside a small pollen-bearing flower, generic allergy context, no diagnosis.
+578|One adult seated calmly holding a plain inhaler near the chest, contextual asthma vocabulary cue, no emergency or diagnostic signs.
+579|One adult standing with one hand resting naturally on the lower back and a mild uncomfortable expression.
+580|One adult with a white mobility cane walking calmly, respectful upright posture, no injury scene.
+581|A close view of a heel with one small pale raised blister, clean non-graphic skin.
+582|A calm adult consultation with a clinician and a small neutral lung model on a table, contextual bronchitis cue, no diagnostic detail.
+583|A close view of a natural forearm with one small purple bruise, no blood or severe injury.
+584|A friendly adult head with one small rounded bump on the forehead, mild expression, no blood.
+585|A close view of a small pink superficial burn patch on an adult forearm, non-graphic, no fire scene.
+586|A neutral respectful healthcare consultation between an adult and a clinician, contextual cancer vocabulary only, no invented visible disease signs.
+587|A friendly adult with a few small red spots on the face and arms, non-graphic chickenpox vocabulary cue, no diagnosis.
+588|One adult holding a tissue near the nose and wearing a plain scarf, ordinary cold vocabulary cue, not cold weather alone.
+589|One adult seated with one hand resting on the abdomen and a mild uncomfortable expression, contextual constipation cue, no toilet use shown.
+591|A close view of an adult finger with a tiny clean cut covered by a small plaster, no blood.
+592|One adult with a mild uncomfortable expression resting a hand on the abdomen beside a closed bathroom door, contextual cue only, no bodily fluids.
+593|A neutral adult healthcare consultation beside a simple medical cross symbol, generic disease context, no visible diagnostic signs.
+594|One adult tilting the head slightly and resting a hand gently over one ear, mild discomfort.
+595|One adult resting in a chair with a small plain thermometer beside them, mildly flushed cheeks, no written temperature.
+596|One adult resting under a blanket with tissues nearby and a mild tired expression, contextual flu vocabulary, no diagnosis.
+597|One adult forearm protected in a simple clean white cast and sling, contextual fracture cue, no exposed injury.
+598|A simplified non-graphic anatomical heart beside a neutral medical cross, contextual heart-attack vocabulary only, no diagnostic ECG or emergency advice.
+599|One tired adult resting in bed under a plain blanket, a tissue box nearby, generic ill or sick cue.
+600|A calm adult healthcare consultation with a clinician, generic illness context, no disease-specific visible signs.
+601|A small neutral medical-cross icon beside a simplified skin patch with a few mild red dots, contextual infection cue, not diagnostic.
+602|A simplified non-graphic knee area with a soft pink highlight around the joint, contextual inflammation vocabulary cue, no diagnosis.
+603|One adult wearing a small clean arm sling and a plaster on one forearm, generic injury context, no blood.
+604|One adult gently scratching a forearm with the opposite hand, natural anatomy and a mild itchy expression.
+605|A respectful neutral adult consultation with a clinician, contextual leukemia vocabulary only, no invented visible signs or diagnostic blood image.
+606|A friendly adult with a few small reddish spots on the face and upper arms, non-graphic contextual measles cue, requires written term.
+607|A friendly adult face with softly highlighted swollen cheek areas near the jaw, non-graphic mumps vocabulary cue, not diagnosis.
+608|A close view of a forearm with a small patch of mild pink rash, non-graphic skin.
+609|A close view of an adult forearm with one short healed pale scar, no fresh wound.
+610|A close view of an adult forearm with two tiny shallow pink scratch lines, no blood.
+611|One adult gently resting a hand on the front of the throat with a mild uncomfortable expression.
+612|One natural foot and lower shin with a simple elastic ankle bandage, mild pink ankle highlight, no deformity.
+613|One adult resting a hand over the upper abdomen and leaning slightly forward with mild discomfort, natural anatomy.
+614|A neutral simplified brain model beside a medical cross, contextual stroke vocabulary only, no diagnostic or symptom claims.
+615|A close view of a natural ankle with a small area of softly highlighted swelling, no injury deformity.
+616|One adult gently touching one cheek near the jaw with a mildly pained expression, a small simple tooth cue nearby.
+617|One adult leaning slightly toward a plain basin with a hand on the abdomen, contextual vomit cue, no bodily fluids.
+618|A close view of an adult forearm with a small clean wound covered by a plaster, no blood or exposed tissue.
+550|One accordion with a pleated bellows section, piano keys on one side and small round buttons on the other.
+551|One electric bass guitar with a long neck, four strings and four tuning pegs, plain solid body, no logo.
+552|One brown bassoon with a long folded wooden body, silver keys and a small curved metal bocal with reed.
+553|One wooden cello with four strings, curved body, tall neck, bow and a short floor endpin.
+554|One black clarinet with a straight narrow body, silver keys, a flared bell and a single-reed mouthpiece.
+555|A matching pair of round golden cymbals with central hand straps, slightly overlapping.
+556|One large wooden double bass with four strings, tall neck, broad curved body and a floor endpin.
+557|One simple cylindrical drum with two pale drumheads and a pair of wooden drumsticks.
+558|One compact drum kit with a bass drum, snare, two toms and two cymbals, whole kit visible.
+559|One silver transverse concert flute with a long straight tube, side embouchure hole and aligned round keys.
+560|One golden French horn with tightly coiled tubing, a broad flared bell and three valve levers.
+562|One small rectangular harmonica with a silver cover and a row of blowing holes along one long edge.
+563|One wooden harp with a triangular frame, curved neck and many parallel vertical strings.
+564|One plain electronic keyboard with clearly alternating black and white piano keys on a simple stand.
+565|One black oboe with a slender body, silver keys and a narrow double reed at the top.
+566|One small upright piano with a keyboard of black and white keys, simple pedals and a matching bench.
+567|One golden saxophone with curved lower bow, flared bell, keys and a small black mouthpiece.
+568|One round tambourine with a pale drumhead and paired metal jingles around its wooden frame.
+569|One golden trombone with a long U-shaped sliding section and a flared bell.
+570|One golden trumpet with three valves, a curved tube and a flared bell.
+571|One large golden tuba with broad coiled tubing, valves and a large upward-facing bell.
+572|One wooden violin with a small curved body, four strings, a chin rest and a separate bow.
+573|One xylophone with a row of different-length wooden bars on a simple frame and two mallets.

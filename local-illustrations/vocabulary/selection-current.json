@@ -1,0 +1,95 @@
+{
+  "status": "corrected-samples-pending-review",
+  "catalog_source_sha256": "0c4754701a68f0462680d33d9c67fc61abb1586e9e02f1692234b88e8df3232b",
+  "style_id": "sessions-rounded-3d-v1",
+  "generated_originals": 10,
+  "generated_variants": 2,
+  "total_generation_seconds": 317.97,
+  "selected": [
+    {
+      "id": 145,
+      "key": "vocab-0145",
+      "path": "outputs/sample-01/vocab-0145.png",
+      "png_sha256": "f42c42ccf3668f08e55b8f09ce5070a2361aa81d7e95a67cc6f5ebb6b0b0ce2c",
+      "webp_sha256": "6d7abf2fb3e2e99123c95fb0743d25abffad177e9130a9eb2935ff15b62f36c4",
+      "review_status": "pending-human-approval"
+    },
+    {
+      "id": 9,
+      "key": "vocab-0009",
+      "path": "outputs/sample-01/vocab-0009.png",
+      "png_sha256": "4e6c72955590cd0d671a1aadc8aaaf5be50b512b0c2ed4cf4d7b350993231a27",
+      "webp_sha256": "a123fca90dd058cbca6d32bd020dd019c8756baf4b6a7e701e5edaedd28b0eae",
+      "review_status": "pending-human-approval"
+    },
+    {
+      "id": 80,
+      "key": "vocab-0080",
+      "path": "outputs/sample-01/vocab-0080.png",
+      "png_sha256": "a6e405f45052b0f318e74234a2d0b27ea0fd50426090e3b46834dab2dc947f3f",
+      "webp_sha256": "e0e141329efbe517608292aac7abc9f00aa5c8fbdf4a4072e3ca5759382cfa6b",
+      "review_status": "pending-human-approval"
+    },
+    {
+      "id": 40,
+      "key": "vocab-0040",
+      "path": "outputs/sample-01/vocab-0040.png",
+      "png_sha256": "7b4251d6daccb8ac97adf8846cde62dc188a7969c046a83c026b5a5c8927450b",
+      "webp_sha256": "0e46c690c250f6788676019c704556b27e9a69d1e82559679c3ad4852121607a",
+      "review_status": "pending-human-approval"
+    },
+    {
+      "id": 491,
+      "key": "vocab-0491",
+      "path": "outputs/sample-01/vocab-0491.png",
+      "png_sha256": "f2dc6841a4428e785f7128df78a451ba2c11ef3cd4e607b6f9852b8f51eb1f80",
+      "webp_sha256": "47b9f0e605b099c83cd7c034571c6fae31ae35399f7224fb9106644209226ca7",
+      "review_status": "pending-human-approval"
+    },
+    {
+      "id": 307,
+      "key": "vocab-0307",
+      "path": "outputs/sample-04/vocab-0307.png",
+      "png_sha256": "9ecb10d42d8f31bb935a0cd975bb3ac8231e1732d438ad94463cbf37eb882fdb",
+      "webp_sha256": "309fdb1b2e50fc3a22f4d4fb753a2af53781f3ac8cad1aa4cba9d2faa4dc4b35",
+      "review_status": "pending-human-approval",
+      "previous_path": "outputs/sample-02/vocab-0307.png"
+    },
+    {
+      "id": 663,
+      "key": "vocab-0663",
+      "path": "outputs/sample-01/vocab-0663.png",
+      "png_sha256": "59bf5ff5ae540d6b5502afc5de56131e7724c4d5920b28eb3ece181423a4e03a",
+      "webp_sha256": "aedcd5e594dda7cd2881e030fb16aa6f4e27a5d70e1421dcec0c75a950e16be0",
+      "review_status": "pending-human-approval"
+    },
+    {
+      "id": 134,
+      "key": "vocab-0134",
+      "path": "outputs/sample-01/vocab-0134.png",
+      "png_sha256": "6c345eed38608956cb2f9262fea8c804e9dfd8fa2e5fd272d76cad801992ae92",
+      "webp_sha256": "5fe126f18eb6dcf3e3945d733f2cb150ce649a9e17071dad4d5e98d334730fbe",
+      "review_status": "pending-human-approval"
+    },
+    {
+      "id": 590,
+      "key": "vocab-0590",
+      "path": "outputs/sample-13/vocab-0590.png",
+      "png_sha256": "3f8a5695bf5cc777800c7dfbcf6e3efaea23c9dbf32a63173c78186058a7d316",
+      "webp_sha256": "ef13c29cbc7b1b1aebd492882e5525d1c33307b20c51dfbc3788f419259cbaff",
+      "review_status": "pending-human-approval",
+      "previous_path": "outputs/sample-05/vocab-0590.png"
+    },
+    {
+      "id": 561,
+      "key": "vocab-0561",
+      "path": "outputs/sample-01/vocab-0561.png",
+      "png_sha256": "2c9cb57bd38d3c404224f4310efb3ed243bcd60a0c39f0587a6b6b0ddfd573a5",
+      "webp_sha256": "a4ca40b7b36c4ff5e7f6960aae46e8a00cbaeb26c1a5df3dd9dabadb3741397b",
+      "review_status": "pending-human-approval"
+    }
+  ],
+  "needs_revision_ids": [],
+  "app_assets_changed": false,
+  "production_deployed": false
+}

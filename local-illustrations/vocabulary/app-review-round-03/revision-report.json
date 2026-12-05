@@ -1,0 +1,128 @@
+{
+  "updated": 10,
+  "approved_preserved": 656,
+  "unchanged_rows": 660,
+  "old_referenced_media_preserved": 2105,
+  "offline_files_checked": 768,
+  "catalog_sha256": "d50b57fa2ca7d7ef5ca4fe47a8b99178158d01be3d8fa00a22e045d267318bad",
+  "mode": "local MLX / MFLUX; no remote image generation",
+  "generation_manifest": "generation-plan.json; refinements.json; outputs/*.run.json",
+  "ready_for_human_review": true,
+  "validation": {
+    "image_review_tests": "3 passed",
+    "local_dashboard": {
+      "corrected": 10,
+      "approved": 656,
+      "pending_total": 14,
+      "all_main_and_previous_media": 200,
+      "all_images_size": [
+        512,
+        512
+      ]
+    },
+    "offline_reviewer": {
+      "visible_corrected": 10,
+      "previous_images_linked": 10,
+      "package_crc_and_contents": "passed"
+    }
+  },
+  "corrections": [
+    {
+      "key": "vocab-0057",
+      "name": "shoulder",
+      "kind": "regenerated",
+      "request": "Está completamente mal."
+    },
+    {
+      "key": "vocab-0152",
+      "name": "cockles",
+      "kind": "local-edit",
+      "request": "En realidad son mas bien grises o color 'arena', no?"
+    },
+    {
+      "key": "vocab-0186",
+      "name": "kidney",
+      "kind": "local-edit",
+      "request": "se parecen mas, pero el interior es demasiado claro."
+    },
+    {
+      "key": "vocab-0192",
+      "name": "ribs",
+      "kind": "regenerated",
+      "request": "No parecen costillas, la verdad."
+    },
+    {
+      "key": "vocab-0315",
+      "name": "firefighter",
+      "kind": "local-edit",
+      "request": "El casco ahora es marrón, debe ser rojo, las rayas del traje también."
+    },
+    {
+      "key": "vocab-0429",
+      "name": "door",
+      "kind": "regenerated",
+      "request": "La puerta es muy rara."
+    },
+    {
+      "key": "vocab-0430",
+      "name": "doorbell",
+      "kind": "regenerated",
+      "request": "Eso no es un timbre."
+    },
+    {
+      "key": "vocab-0580",
+      "name": "blind",
+      "kind": "local-edit",
+      "request": "Gafas mal colocadas."
+    },
+    {
+      "key": "vocab-0614",
+      "name": "stroke",
+      "kind": "local-edit",
+      "request": "La parte azul del cerebro quedaria bien en rojo."
+    },
+    {
+      "key": "vocab-0644",
+      "name": "writing",
+      "kind": "regenerated",
+      "request": "La mano está mal."
+    }
+  ],
+  "git_commit": "1b94822",
+  "dashboard": "https://admin.curso-ingles.com/?tab=image-review&collection=vocabulary-samples",
+  "production": {
+    "updated": 10,
+    "unchanged_rows": 660,
+    "approved_preserved": 656,
+    "old_media_unchanged": 2293,
+    "other_collection_files_unchanged": 2361,
+    "old_history_retained": 2767,
+    "active": [
+      {
+        "status": "aprobar",
+        "total": 656
+      }
+    ],
+    "backup": "/opt/content/backups/app-illustrations-round3-20261203T190056Z",
+    "catalog_sha256": "d50b57fa2ca7d7ef5ca4fe47a8b99178158d01be3d8fa00a22e045d267318bad"
+  },
+  "https": [
+    {
+      "path": "/?tab=image-review&collection=vocabulary-samples",
+      "status": 200
+    },
+    {
+      "path": "/content/health",
+      "status": 200
+    },
+    {
+      "path": "/content/admin/image-review/collections/vocabulary-samples/catalog",
+      "status": 401
+    },
+    {
+      "path": "/content/admin/image-review/collections/vocabulary-samples/package",
+      "status": 401
+    }
+  ],
+  "deployed": true
+}

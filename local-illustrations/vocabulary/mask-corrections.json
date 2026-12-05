@@ -1,0 +1,511 @@
+{
+  "vocab-0433": {
+    "reason": "Paredes blancas opacas de la casa; polígonos interiores comprobados contra el original.",
+    "opaque_polygons": [
+      [
+        [
+          120,
+          248
+        ],
+        [
+          253,
+          130
+        ],
+        [
+          344,
+          266
+        ],
+        [
+          405,
+          255
+        ],
+        [
+          405,
+          401
+        ],
+        [
+          393,
+          417
+        ],
+        [
+          339,
+          428
+        ],
+        [
+          145,
+          414
+        ],
+        [
+          122,
+          399
+        ]
+      ]
+    ],
+    "source_sha256": "395589b03c86c5bd50dd8a8a696e0d9682a9c342456d117a4a9ca5b47c0ff851"
+  },
+  "vocab-0437": {
+    "reason": "Pared blanca de la escalera; conservar la superficie sin rellenar espacios externos.",
+    "opaque_polygons": [
+      [
+        [
+          111,
+          260
+        ],
+        [
+          315,
+          88
+        ],
+        [
+          315,
+          146
+        ],
+        [
+          283,
+          149
+        ],
+        [
+          282,
+          182
+        ],
+        [
+          258,
+          185
+        ],
+        [
+          258,
+          216
+        ],
+        [
+          226,
+          222
+        ],
+        [
+          226,
+          254
+        ],
+        [
+          193,
+          258
+        ],
+        [
+          191,
+          297
+        ],
+        [
+          155,
+          302
+        ],
+        [
+          154,
+          342
+        ],
+        [
+          111,
+          352
+        ],
+        [
+          109,
+          392
+        ]
+      ]
+    ],
+    "source_sha256": "b46c173fc33b08e4279ef2be5a9e8c75356b484872c679b4ea5165d70c67e2fc"
+  },
+  "vocab-0438": {
+    "reason": "Plataforma y barrotes blancos opacos de la terraza, manteniendo los huecos entre barrotes.",
+    "opaque_polygons": [
+      [
+        [
+          55,
+          385
+        ],
+        [
+          69,
+          374
+        ],
+        [
+          134,
+          359
+        ],
+        [
+          374,
+          359
+        ],
+        [
+          435,
+          376
+        ],
+        [
+          447,
+          389
+        ],
+        [
+          438,
+          402
+        ],
+        [
+          397,
+          411
+        ],
+        [
+          184,
+          417
+        ],
+        [
+          59,
+          402
+        ],
+        [
+          54,
+          394
+        ]
+      ]
+    ],
+    "opaque_lines": [
+      {
+        "start": [
+          174,
+          258
+        ],
+        "end": [
+          342,
+          257
+        ],
+        "width": 9
+      },
+      {
+        "start": [
+          209,
+          262
+        ],
+        "end": [
+          209,
+          359
+        ],
+        "width": 7
+      },
+      {
+        "start": [
+          241,
+          262
+        ],
+        "end": [
+          241,
+          359
+        ],
+        "width": 7
+      },
+      {
+        "start": [
+          272,
+          262
+        ],
+        "end": [
+          272,
+          359
+        ],
+        "width": 7
+      },
+      {
+        "start": [
+          301,
+          262
+        ],
+        "end": [
+          301,
+          359
+        ],
+        "width": 7
+      },
+      {
+        "start": [
+          332,
+          262
+        ],
+        "end": [
+          332,
+          359
+        ],
+        "width": 7
+      },
+      {
+        "start": [
+          364,
+          283
+        ],
+        "end": [
+          364,
+          359
+        ],
+        "width": 7
+      }
+    ],
+    "source_sha256": "74347ca4092eca851a037a1ba27ce644ef77b0df3f84dd15ebd7f3ce4700e811"
+  },
+  "vocab-0481": {
+    "reason": "Borde blanco opaco izquierdo del marco, retirado parcialmente por la segmentación.",
+    "source_sha256": "ebb07b81a7985c2e775ac6424e3e105cd036f5ef8f0433c24035eb21cb87295b",
+    "opaque_lines": [
+      {
+        "start": [
+          74,
+          87
+        ],
+        "end": [
+          74,
+          408
+        ],
+        "width": 17
+      }
+    ]
+  },
+  "vocab-0354": {
+    "reason": "Conservar las superficies blancas del balón de fútbol.",
+    "opaque_ellipses": [
+      {
+        "center": [
+          145,
+          407
+        ],
+        "axes": [
+          45,
+          45
+        ]
+      }
+    ],
+    "source_sha256": "eff88654d57c29e0dd60f5f2e2713c838cc9360600f1fc44065cde0d54e14b37"
+  },
+  "vocab-0355": {
+    "reason": "Conservar el balón blanco de golf.",
+    "opaque_ellipses": [
+      {
+        "center": [
+          356,
+          420
+        ],
+        "axes": [
+          29,
+          29
+        ]
+      }
+    ],
+    "source_sha256": "e28d036c243b043038d47a87961e9cb17be7ecbe429f48d7913fd48ba7162113"
+  },
+  "vocab-0359": {
+    "reason": "Conservar la pala blanca del stick de hockey.",
+    "opaque_polygons": [
+      [
+        [
+          172,
+          338
+        ],
+        [
+          193,
+          371
+        ],
+        [
+          232,
+          374
+        ],
+        [
+          242,
+          369
+        ],
+        [
+          255,
+          368
+        ],
+        [
+          264,
+          378
+        ],
+        [
+          270,
+          394
+        ],
+        [
+          266,
+          407
+        ],
+        [
+          247,
+          415
+        ],
+        [
+          224,
+          415
+        ],
+        [
+          202,
+          407
+        ],
+        [
+          187,
+          396
+        ],
+        [
+          176,
+          378
+        ],
+        [
+          165,
+          352
+        ]
+      ]
+    ],
+    "source_sha256": "ff34ec09a281558477f20aec15251df2191b596e6143241de983138cd6fbbe8b"
+  },
+  "vocab-0356": {
+    "reason": "Conservar la barra inferior blanca de la portería.",
+    "opaque_lines": [
+      {
+        "start": [
+          300,
+          400
+        ],
+        "end": [
+          429,
+          400
+        ],
+        "width": 14
+      }
+    ],
+    "source_sha256": "45d01562af183a45519bebea9f70e6420098c48ba0f901601c60776f24560069"
+  },
+  "vocab-0349": {
+    "reason": "Conservar bolos y bola blancos, omitidos por la segmentación.",
+    "opaque_ellipses": [
+      {
+        "center": [
+          364,
+          333
+        ],
+        "axes": [
+          10,
+          12
+        ]
+      },
+      {
+        "center": [
+          364,
+          351
+        ],
+        "axes": [
+          6,
+          16
+        ]
+      },
+      {
+        "center": [
+          364,
+          391
+        ],
+        "axes": [
+          18,
+          31
+        ]
+      },
+      {
+        "center": [
+          416,
+          333
+        ],
+        "axes": [
+          10,
+          12
+        ]
+      },
+      {
+        "center": [
+          416,
+          352
+        ],
+        "axes": [
+          6,
+          16
+        ]
+      },
+      {
+        "center": [
+          416,
+          392
+        ],
+        "axes": [
+          18,
+          31
+        ]
+      },
+      {
+        "center": [
+          444,
+          339
+        ],
+        "axes": [
+          11,
+          13
+        ]
+      },
+      {
+        "center": [
+          444,
+          358
+        ],
+        "axes": [
+          7,
+          17
+        ]
+      },
+      {
+        "center": [
+          444,
+          405
+        ],
+        "axes": [
+          21,
+          31
+        ]
+      },
+      {
+        "center": [
+          393,
+          339
+        ],
+        "axes": [
+          11,
+          13
+        ]
+      },
+      {
+        "center": [
+          393,
+          358
+        ],
+        "axes": [
+          6,
+          17
+        ]
+      },
+      {
+        "center": [
+          393,
+          406
+        ],
+        "axes": [
+          20,
+          31
+        ]
+      },
+      {
+        "center": [
+          336,
+          403
+        ],
+        "axes": [
+          23,
+          25
+        ]
+      }
+    ],
+    "source_sha256": "6377b822f0e65bc3205c57465cebfffc5efe7de9d9bd251a47640f226c025209"
+  }
+}

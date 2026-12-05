@@ -16,7 +16,7 @@ import {
 import { goToSpeak } from '../nav.js';
 import { getSpeakSessionAudioPayload } from '../data/speak-audio.js';
 import { getPictogramAsset } from '../data/pictogram-images.js?v=3bf8a42d3cff';
-import { QuickPracticeFlow } from '../quick-practice-flow.js?v=9';
+import { QuickPracticeFlow } from '../quick-practice-flow.js?v=19';
 import {
   getAppCopyNarrationPayload,
   getHomeCopy,
@@ -2170,8 +2170,8 @@ class PageHome extends HTMLElement {
     const routes = getRoutes();
     this.classList.toggle('home-quick-mode', this.trainingMode === 'quick');
     const modeLabels = uiLocale === 'es'
-      ? { quick: 'Práctica rápida', guided: 'Modo guiado', description: 'Entrena tu oído: escucha una palabra y elige cuál has oído.', routes: 'Rutas de entrenamiento', modules: 'secuencias', premium: 'Premium' }
-      : { quick: 'Quick practice', guided: 'Guided mode', description: 'Train your ear: listen to a word and choose what you heard.', routes: 'Training routes', modules: 'sequences', premium: 'Premium' };
+      ? { quick: 'Práctica rápida', guided: 'Modo guiado', description: 'Entrena tu oído: escucha una palabra y elige cuál has oído.', routes: 'Rutas de entrenamiento', modules: 'módulos', premium: 'Premium' }
+      : { quick: 'Quick practice', guided: 'Guided mode', description: 'Train your ear: listen to a word and choose what you heard.', routes: 'Training routes', modules: 'modules', premium: 'Premium' };
     this.currentPlanMessage = this.trainingMode === 'quick' ? modeLabels.description : (copy.planMessage || '');
     const planBubbleHtml = this.trainingMode === 'quick' ? modeLabels.description : planRestHtml;
     const modeSelectorMarkup = `
@@ -2693,7 +2693,13 @@ class PageHome extends HTMLElement {
       if (!started) return { started: false, percent: null, tone: 'neutral' };
       const total = sessions.reduce((sum, session) => sum + getSessionPercent(session), 0);
       const percent = Math.round(total / sessions.length);
-      return { started: true, percent, tone: getScoreTone(percent) };
+      const sessionTones = sessions.map((session) => hasSessionAttempts(session)
+        ? getScoreTone(getSessionPercent(session))
+        : 'neutral');
+      const allGood = sessionTones.every((tone) => tone === 'good');
+      const allBad = sessionTones.every((tone) => tone === 'bad');
+      const tone = allGood ? 'good' : allBad ? 'bad' : 'okay';
+      return { started: true, percent, tone };
     };
 
     function getLastResumeTarget() {
@@ -2734,7 +2740,38 @@ class PageHome extends HTMLElement {
         0
       );
       const percent = Math.round(total / modules.length);
-      return { started: true, percent, tone: getScoreTone(percent) };
+      const allGood = moduleProgress.every((entry) => entry.started && entry.tone === 'good');
+      const allBad = moduleProgress.every((entry) => entry.started && entry.tone === 'bad');
+      return {
+        started: true,
+        percent,
+        tone: allGood ? 'good' : allBad ? 'bad' : 'okay',
+        unlockTone: getScoreTone(percent)
+      };
+    };
+
+    const getQuickPracticeRoutePercent = (route) => {
+      const modules = Array.isArray(route?.modules) ? route.modules : [];
+      if (!modules.length) return { started: false, percent: null, tone: 'neutral' };
+      const modulePercents = modules.map((module) => {
+        const sessions = Array.isArray(module?.sessions) ? module.sessions : [];
+        if (!sessions.length) return 0;
+        const sessionPercentTotal = sessions.reduce((sum, session) => {
+          const total = Math.min(4, session?.speak?.spelling?.words?.length || 0);
+          const progress = this.quickPracticeProgress[`${route.id}:${session.id}`];
+          const score = progress?.completed && total > 0
+            ? Math.max(0, Math.min(total, Number(progress.firstTry) || 0))
+            : 0;
+          return sum + (total > 0 ? score / total * 100 : 0);
+        }, 0);
+        return sessionPercentTotal / sessions.length;
+      });
+      const started = modules.some((module) => (module.sessions || []).some((session) =>
+        Boolean(this.quickPracticeProgress[`${route.id}:${session.id}`]?.completed)
+      ));
+      if (!started) return { started: false, percent: null, tone: 'neutral' };
+      const percent = Math.round(modulePercents.reduce((sum, value) => sum + value, 0) / modulePercents.length);
+      return { started: true, percent, tone: getScoreTone(percent), unlockTone: getScoreTone(percent) };
     };
 
     const showSessionPercentages = this.areSessionPercentagesVisible();
@@ -2790,7 +2827,9 @@ class PageHome extends HTMLElement {
       return totals;
     };
 
-    const routeProgressList = routes.map((route) => getRoutePercent(route));
+    const routeProgressList = routes.map((route) => this.trainingMode === 'quick'
+      ? getQuickPracticeRoutePercent(route)
+      : getRoutePercent(route));
     const isDebug = Boolean(window.r34lp0w3r && window.r34lp0w3r.speakDebug);
     const roadmapEnabled = isTrainingRoadmapEnabled();
     const roadmapMarkerSize = getTrainingRoadmapMarkerSize();
@@ -2814,7 +2853,7 @@ class PageHome extends HTMLElement {
       if (route.disponible === false && !premiumPlanUser) return false;
       if (idx === 0) return true;
       const prev = routeProgressList[idx - 1];
-      return prev && prev.tone === 'good';
+      return prev && (prev.unlockTone || prev.tone) === 'good';
     });
     const resumeTarget = getLastResumeTarget();
 
@@ -2879,21 +2918,32 @@ class PageHome extends HTMLElement {
             const routeUnlocked = routeIndex === 0 || routeUnlockList[routeIndex] === true;
             const isPremiumLockedRoute = route.disponible === false && !premiumPlanUser;
             const modules = Array.isArray(route.modules) ? route.modules : [];
+            const isPerfectSession = (session) => {
+              const total = Math.min(4, session?.speak?.spelling?.words?.length || 0);
+              const progress = this.quickPracticeProgress[`${route.id}:${session.id}`];
+              return total > 0 && Boolean(progress?.completed) && Number(progress.firstTry) >= total;
+            };
             const completedModules = modules.filter((module) => {
               const sessions = Array.isArray(module.sessions) ? module.sessions : [];
-              return sessions.length > 0 && sessions.every((session) => Boolean(this.quickPracticeProgress[`${route.id}:${session.id}`]?.completed));
+              return sessions.length > 0 && sessions.every(isPerfectSession);
             }).length;
             const moduleStatusBars = modules.map((module) => {
               const sessions = Array.isArray(module.sessions) ? module.sessions : [];
-              const isComplete = sessions.length > 0 && sessions.every((session) => Boolean(this.quickPracticeProgress[`${route.id}:${session.id}`]?.completed));
-              const isStarted = sessions.some((session) => Boolean(this.quickPracticeProgress[`${route.id}:${session.id}`]));
-              const totalWords = sessions.reduce((sum, session) => sum + Math.min(4, session?.speak?.spelling?.words?.length || 0), 0);
-              const firstTry = sessions.reduce((sum, session) => sum + (Number(this.quickPracticeProgress[`${route.id}:${session.id}`]?.firstTry) || 0), 0);
-              const state = isComplete
-                ? (totalWords > 0 && firstTry / totalWords >= 0.75 ? 'complete' : 'needs-practice')
-                : !isStarted
-                  ? 'unstarted'
-                  : 'in-progress';
+              const results = sessions.map((session) => {
+                const progress = this.quickPracticeProgress[`${route.id}:${session.id}`];
+                const total = Math.min(4, session?.speak?.spelling?.words?.length || 0);
+                if (!progress?.completed) return 'unstarted';
+                if (total > 0 && Number(progress.firstTry) >= total) return 'perfect';
+                return Number(progress.firstTry) > 0 ? 'attempted' : 'failed';
+              });
+              const isComplete = results.length > 0 && results.every((state) => state === 'perfect');
+              const allFailed = results.length > 0 && results.every((state) => state === 'failed');
+              const isStarted = results.some((state) => state !== 'unstarted');
+              const fullyAttempted = results.length > 0 && results.every((state) => state !== 'unstarted');
+              const state = isComplete ? 'complete'
+                : allFailed ? 'failed'
+                  : fullyAttempted ? 'needs-practice'
+                    : isStarted ? 'in-progress' : 'unstarted';
               return `<span class="quick-practice-module-indicator is-${state}" aria-hidden="true"></span>`;
             }).join('');
             const moduleProgressMarkup = routeUnlocked
@@ -3036,12 +3086,30 @@ class PageHome extends HTMLElement {
             showLockedRouteToast(routeIndex);
             return;
           }
-          const module = Array.isArray(route.modules) ? route.modules[0] : null;
-          const session = module && Array.isArray(module.sessions) ? module.sessions[0] : null;
+          const modules = Array.isArray(route.modules) ? route.modules : [];
+          const firstIncompleteModuleIndex = modules.findIndex((module) =>
+            (module.sessions || []).some((session) => {
+              const total = Math.min(4, session?.speak?.spelling?.words?.length || 0);
+              const progress = this.quickPracticeProgress[`${route.id}:${session.id}`];
+              return !(total > 0 && progress?.completed && Number(progress.firstTry) >= total);
+            })
+          );
+          const moduleIndex = firstIncompleteModuleIndex >= 0 ? firstIncompleteModuleIndex : 0;
+          const module = modules[moduleIndex];
+          const sessions = Array.isArray(module?.sessions) ? module.sessions : [];
+          const firstIncompleteSessionIndex = sessions.findIndex((session) =>
+            (() => {
+              const total = Math.min(4, session?.speak?.spelling?.words?.length || 0);
+              const progress = this.quickPracticeProgress[`${route.id}:${session.id}`];
+              return !(total > 0 && progress?.completed && Number(progress.firstTry) >= total);
+            })()
+          );
+          const sessionIndex = firstIncompleteSessionIndex >= 0 ? firstIncompleteSessionIndex : 0;
+          const session = sessions[sessionIndex];
           if (!module || !session) return;
           this._quickPracticeFlow?.destroy();
           this._quickPracticeFlow = null;
-          this.quickPracticeModuleView = { routeId: route.id, moduleIndex: 0, sessionIndex: 0, v7: true };
+          this.quickPracticeModuleView = { routeId: route.id, moduleIndex, sessionIndex, v7: true };
           this._suppressNextHomeSelectionRender = true;
           setSelection({ routeId: route.id, moduleId: module.id, sessionId: session.id });
           this.render();

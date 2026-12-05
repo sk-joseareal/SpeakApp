@@ -1,0 +1,15 @@
+{
+  "approved_local_images": 670,
+  "new_images": [
+    423,
+    431,
+    685,
+    717
+  ],
+  "previous_666_images_identical": true,
+  "only_four_image_urls_changed": true,
+  "vocabulary_content_preserved": true,
+  "twenty_color_words_preserved": true,
+  "pre_existing_local_changes_preserved": true,
+  "source_catalog_sha256": "73f2e25842179d95df1e1a97b6475e595c146bb2b16fb8e400dcb0caa8eb3d7c"
+}

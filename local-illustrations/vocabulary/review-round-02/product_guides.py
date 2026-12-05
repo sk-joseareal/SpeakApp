@@ -1,0 +1,14 @@
+from pathlib import Path
+from PIL import Image,ImageDraw
+R=Path(__file__).resolve().parent/'guides'
+im=Image.new('RGB',(768,768),'white');d=ImageDraw.Draw(im)
+d.ellipse((110,245,650,575),fill='#a96d40');d.rectangle((110,345,650,410),fill='#a96d40');d.ellipse((110,180,650,510),fill='#cf9660');d.ellipse((128,195,632,495),fill='#f2eee3')
+for x,y in [(157,439),(249,505),(380,532),(511,505),(604,439)]:
+ d.rounded_rectangle((x-30,y-26,x+30,y+26),radius=8,fill='#433126')
+ for yy in [y-10,y+9]:d.ellipse((x-26,yy-5,x+26,yy+5),fill='#cbd0d1',outline='#7f8587',width=2)
+im.save(R/'tambourine-shape.png')
+im=Image.new('RGB',(768,768),'white');d=ImageDraw.Draw(im)
+d.polygon([(160,340),(350,430),(350,630),(160,540)],fill='#d78aa3');d.polygon([(350,430),(610,260),(610,460),(350,630)],fill='#b95f83');d.polygon([(160,340),(420,170),(610,260),(350,430)],fill='#efb5c9')
+d.polygon([(252,352),(471,204),(513,222),(292,378)],fill='#702c49');d.polygon([(220,330),(443,185),(480,203),(259,352)],fill='#c7cbce');d.line([(222,332),(444,187)],fill='#f2f4f4',width=3);d.ellipse((344,253,365,273),fill='#737b80');d.line([(348,263),(361,263)],fill='#303638',width=3);d.ellipse((205,410,286,496),fill='#632238');d.ellipse((219,422,278,486),fill='#88344f')
+im.save(R/'sharpener-shape.png')
+p=R.parent/'edit.py';s=p.read_text();s=s.replace("else 'stockings-shape.png' if a.id==408 else 'stomach-shape.png'","else 'stockings-shape.png' if a.id==408 else 'tambourine-shape.png' if a.id==568 else 'sharpener-shape.png' if a.id==548 else 'stomach-shape.png'");s=s.replace('assert a.id in [47,58,408]','assert a.id in [47,58,408,548,568]');anchor="lock=json.loads((LOCAL/'style-lock.json').read_text())";s=s.replace(anchor,"if a.id==548:prompt='Transform this original shape guide into a realistic studio photograph of one ordinary small pink plastic manual pencil sharpener. Preserve the compact wedge geometry and single pencil entry hole in the short front face. The steel razor blade lies FLAT and flush on the sloping top face, held by one small screw; it does not stand vertically or stick outside the device. Real plastic and brushed metal texture, simple natural soft light and white background, whole object visible, no text or logo.'\nif a.id==568:prompt='Transform this original musical instrument shape guide into a realistic professional product photograph of one wooden tambourine. Preserve the thin round wooden rim, taut pale drum skin, and open rectangular slots around the rim. Each visible slot contains a PAIR of thin flat silver metal jingles stacked horizontally, loose metal discs held through their centers. Real wood grain and metal texture, soft studio light and white background. Keep the paired jingles inside the slots, no tuning rods, external bells or snare mechanism. A shallow tambourine, never a deep drum.'\n"+anchor);p.write_text(s)

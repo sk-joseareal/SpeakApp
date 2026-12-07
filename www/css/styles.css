@@ -11646,6 +11646,8 @@ page-home.qp7-active > ion-content.qp7-content { flex: 1 1 0; height: 0; min-hei
 .qp7-result { display: flex; align-items: center; gap: 8px; min-height: 43px; padding: 7px 10px; border-radius: 12px; background: #fff6e9; color: #a66521; text-align: left; }
 .qp7-result.is-good { background: #f0f8e9; color: #418329; }
 .qp7-result span { flex: 1; color: #354154; font-weight: 600; }
+.qp7-next-module { display: grid; gap: 3px; margin: 0; color: #758099; font-size: 13px; font-weight: 700; }
+.qp7-next-module strong { color: #253148; font-size: 16px; }
 .qp7-actions { display: grid; gap: 8px; width: 100%; margin-top: 0; }
 @keyframes qp7-pulse { to { transform: scale(1.08); opacity: .8; } }
 @keyframes qp7-countdown { to { width: 100%; } }

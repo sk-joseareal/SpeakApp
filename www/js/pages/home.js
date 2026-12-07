@@ -56,6 +56,7 @@ const HOME_EXPANDED_ROUTE_KEY = 'appv5:home-expanded-route-id';
 const HOME_TRAINING_MODE_KEY = 'appv5:training-mode';
 const HOME_QUICK_PRACTICE_PROGRESS_KEY = 'appv5:quick-practice-progress';
 const HOME_QUICK_PRACTICE_OWNER_KEY = 'appv5:quick-practice-progress-owner';
+const HOME_QUICK_PRACTICE_RESET_AT_KEY = 'appv5:quick-practice-reset-at';
 const HOME_STATE_AUTH_SIGNATURE = 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx';
 const HOME_RETURN_SCROLL_KEY = 'appv5:home-return-scroll-top';
 const HOME_RETURN_VIEW_KEY = 'appv5:home-return-view-state';
@@ -192,6 +193,11 @@ class PageHome extends HTMLElement {
         return {};
       }
     })();
+    this._quickPracticeResetAt = (() => {
+      try { return Math.max(0, Number(localStorage.getItem(HOME_QUICK_PRACTICE_RESET_AT_KEY)) || 0); }
+      catch (_) { return 0; }
+    })();
+    this._quickPracticeSyncRequestId = 0;
     this.expandedRouteId = (() => { try { const v = localStorage.getItem(HOME_EXPANDED_ROUTE_KEY); return v !== null ? v : null; } catch { return null; } })();
     this.expandedModuleId = '';
     this.currentUiLocale = 'en';
@@ -251,7 +257,23 @@ class PageHome extends HTMLElement {
     this.classList.toggle('is-card-padded', isFreeRideCardPadded());
     preloadHeroMascotFrames();
     this.syncQuickPracticeProgressFromBackend();
-    this._quickPracticeUserChangeHandler = () => this.syncQuickPracticeProgressFromBackend();
+    this._quickPracticeUserChangeHandler = () => {
+      const auth = this.getQuickPracticeAuth();
+      if (!auth) {
+        // Invalidate requests that started before logout. The next login must
+        // fetch the server reset marker before uploading any cached progress.
+        this._quickPracticeSyncRequestId += 1;
+        this._quickPracticeSyncUserId = null;
+        this._quickPracticeSyncPending = false;
+        return;
+      }
+      const owner = localStorage.getItem(HOME_QUICK_PRACTICE_OWNER_KEY);
+      if (owner && owner !== auth.id) {
+        this.quickPracticeProgress = {};
+        this._quickPracticeResetAt = 0;
+      }
+      this.syncQuickPracticeProgressFromBackend();
+    };
     window.addEventListener('app:user-change', this._quickPracticeUserChangeHandler);
     this._quickPracticeOnlineHandler = () => this.syncQuickPracticeProgressToBackend();
     window.addEventListener('online', this._quickPracticeOnlineHandler);
@@ -568,8 +590,8 @@ class PageHome extends HTMLElement {
         const next = { completed: Boolean(value.completed), firstTry: Math.max(0, Number(value.firstTry) || 0),
           lastPlayedAt: Math.max(0, Number(value.lastPlayedAt) || 0) };
         if (!previous || next.lastPlayedAt >= previous.lastPlayedAt) {
-          merged[key] = { ...next, completed: next.completed || Boolean(previous && previous.completed) };
-        } else if (next.completed) previous.completed = true;
+          merged[key] = next;
+        }
       }
     }
     return merged;
@@ -580,9 +602,13 @@ class PageHome extends HTMLElement {
     const endpoint = window.trainingStateConfig && window.trainingStateConfig.quickPlayEndpoint;
     if (!auth || !endpoint || this._quickPracticeSyncUserId === auth.id) return;
     this._quickPracticeSyncUserId = auth.id;
+    const requestId = ++this._quickPracticeSyncRequestId;
     try {
       const owner = localStorage.getItem(HOME_QUICK_PRACTICE_OWNER_KEY);
-      if (owner && owner !== auth.id) this.quickPracticeProgress = {};
+      if (owner && owner !== auth.id) {
+        this.quickPracticeProgress = {};
+        this._quickPracticeResetAt = 0;
+      }
       const url = new URL(endpoint, window.location.origin);
       url.searchParams.set('user_id', auth.id);
       url.searchParams.set('token', auth.token);
@@ -591,9 +617,20 @@ class PageHome extends HTMLElement {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const payload = await response.json();
       if (payload && payload.error) throw new Error(payload.error);
-      this.quickPracticeProgress = this.mergeQuickPracticeProgress(this.quickPracticeProgress, payload && payload.progress);
+      if (requestId !== this._quickPracticeSyncRequestId || this.getQuickPracticeAuth()?.id !== auth.id) return;
+      const serverProgress = payload && payload.progress || {};
+      const serverResetAt = Math.max(0, Number(serverProgress.resetAt) || 0);
+      if (serverResetAt !== this._quickPracticeResetAt) {
+        // A reset marker change is authoritative even when local timestamps
+        // look newer (device clocks and cached sessions are not a reset policy).
+        this.quickPracticeProgress = this.mergeQuickPracticeProgress(serverProgress);
+        this._quickPracticeResetAt = serverResetAt;
+      } else {
+        this.quickPracticeProgress = this.mergeQuickPracticeProgress(this.quickPracticeProgress, serverProgress);
+      }
       localStorage.setItem(HOME_QUICK_PRACTICE_PROGRESS_KEY, JSON.stringify(this.quickPracticeProgress));
       localStorage.setItem(HOME_QUICK_PRACTICE_OWNER_KEY, auth.id);
+      localStorage.setItem(HOME_QUICK_PRACTICE_RESET_AT_KEY, String(this._quickPracticeResetAt));
       this.syncQuickPracticeProgressToBackend();
       if (this.isConnected && this.trainingMode === 'quick') this.render();
     } catch (error) {
@@ -611,6 +648,8 @@ class PageHome extends HTMLElement {
       return;
     }
     this._quickPracticeSyncInFlight = true;
+    const syncUserId = auth.id;
+    const resetAt = this._quickPracticeResetAt;
     try {
       const url = new URL(endpoint, window.location.origin);
       url.searchParams.set('user_id', auth.id);
@@ -619,13 +658,22 @@ class PageHome extends HTMLElement {
       const response = await fetch(url.toString(), { method: 'POST', headers: {
         Authorization: HOME_STATE_AUTH_SIGNATURE, 'Content-Type': 'application/json'
       }, body: JSON.stringify({ user_id: auth.id, token: auth.token, timestamp: Math.round(Date.now() / 1000),
-        progress: { format: 1, sessions: this.mergeQuickPracticeProgress(this.quickPracticeProgress) } }) });
+        progress: { format: 1, resetAt, sessions: this.mergeQuickPracticeProgress(this.quickPracticeProgress) } }) });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const payload = await response.json();
       if (payload && payload.error) throw new Error(payload.error);
-      this.quickPracticeProgress = this.mergeQuickPracticeProgress(this.quickPracticeProgress, payload && payload.progress);
+      if (this.getQuickPracticeAuth()?.id !== syncUserId) return;
+      const serverProgress = payload && payload.progress || {};
+      const serverResetAt = Math.max(0, Number(serverProgress.resetAt) || 0);
+      if (serverResetAt !== resetAt) {
+        this.quickPracticeProgress = this.mergeQuickPracticeProgress(serverProgress);
+        this._quickPracticeResetAt = serverResetAt;
+      } else {
+        this.quickPracticeProgress = this.mergeQuickPracticeProgress(this.quickPracticeProgress, serverProgress);
+      }
       localStorage.setItem(HOME_QUICK_PRACTICE_PROGRESS_KEY, JSON.stringify(this.quickPracticeProgress));
       localStorage.setItem(HOME_QUICK_PRACTICE_OWNER_KEY, auth.id);
+      localStorage.setItem(HOME_QUICK_PRACTICE_RESET_AT_KEY, String(this._quickPracticeResetAt));
     } catch (error) {
       console.warn('[quick-practice] progress sync failed:', error);
     } finally {

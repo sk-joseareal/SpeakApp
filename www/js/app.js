@@ -8,7 +8,7 @@ import { setupInterstitialAds } from './interstitial-ads.js';
 import { trackAnalyticsEvent, trackAnalyticsScreen } from './analytics.js';
 import './push-navigation.js';
 import './pages/onboarding.js';
-import './pages/home.js?v=30';
+import './pages/home.js?v=31';
 import './pages/reference.js?v=16';
 import './pages/speak.js?v=3';
 import './pages/profile.js';

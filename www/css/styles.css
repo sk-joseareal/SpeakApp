@@ -11626,7 +11626,8 @@ page-home.qp7-active > ion-content.qp7-content { flex: 1 1 0; height: 0; min-hei
   .qp7-screen.is-review .qp7-chips { gap: 3px; }
 }
 .qp7-review-heading { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 2px; }
-.qp7-review-audio { width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center; border-radius: 50%; background: #edf2ff; color: #3267e9; }
+.qp7-review-audio { appearance: none; width: 40px; height: 40px; flex: 0 0 40px; padding: 0; border: 0; display: grid; place-items: center; border-radius: 50%; background: #edf2ff; color: #3267e9; cursor: pointer; }
+.qp7-review-audio:focus-visible { outline: 2px solid #3267e9; outline-offset: 2px; }
 .qp7-review-audio ion-icon { font-size: 20px; }
 .qp7-review-heading h1 { color: #20283d; font-size: clamp(22px, 3.4vh, 28px); font-weight: 900; }
 .qp7-review-score { align-self: center; padding: 5px 14px; border-radius: 20px; background: #fff0df; color: #a94e00; font-weight: 800; }

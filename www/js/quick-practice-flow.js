@@ -408,7 +408,7 @@ export class QuickPracticeFlow {
           : destination.type === 'module'
             ? `${this.copy('Siguiente módulo:', 'Next module:')} ${this.localized(this.modules[destination.moduleIndex], 'title')}`
             : this.copy('Volver a las rutas', 'Back to routes');
-      body = `<main class="qp7-panel qp7-review"><div class="qp7-review-heading"><span class="qp7-review-audio"><ion-icon name="volume-high" aria-hidden="true"></ion-icon></span><h1>${escapeHtml(this.soundLabel())}</h1></div><p class="qp7-hint">${this.copy('Toca para repasar', 'Tap to review')}</p><div class="qp7-grid">${this.words.map((word, index) => this.tile(word, index, true)).join('')}</div><button type="button" class="qp7-primary${this.reviewPaused ? '' : ' is-counting'}" data-qp7="next"><span>${escapeHtml(nextLabel)}</span></button></main>`;
+      body = `<main class="qp7-panel qp7-review"><div class="qp7-review-heading"><button type="button" class="qp7-review-audio" data-qp7="review-sound" aria-label="${escapeHtml(this.copy(`Escuchar ${this.soundLabel()}`, `Play ${this.soundLabel()}`))}"><ion-icon name="volume-high" aria-hidden="true"></ion-icon></button><h1>${escapeHtml(this.soundLabel())}</h1></div><p class="qp7-hint">${this.copy('Toca para repasar', 'Tap to review')}</p><div class="qp7-grid">${this.words.map((word, index) => this.tile(word, index, true)).join('')}</div><button type="button" class="qp7-primary${this.reviewPaused ? '' : ' is-counting'}" data-qp7="next"><span>${escapeHtml(nextLabel)}</span></button></main>`;
     } else {
       const total = this.sessions.reduce((sum, session) => sum + (Number(this.progress(session)?.firstTry) || 0), 0);
       const max = this.sessions.reduce((sum, session) => sum + Math.min(4, session?.speak?.spelling?.words?.length || 0), 0);
@@ -455,6 +455,10 @@ export class QuickPracticeFlow {
     else if (action === 'start') this.startSession();
     else if (action === 'answer') this.answer(index);
     else if (action === 'listen' && !this.playing && !this.activeMark?.correct) { this.replays += 1; this.playRound(); }
+    else if (action === 'review-sound') {
+      const expected = String(this.session?.speak?.sound?.expected || '').trim();
+      if (expected) this.playWord(expected);
+    }
     else if (action === 'review-word') {
       this.clearTimer();
       this.reviewPaused = true;

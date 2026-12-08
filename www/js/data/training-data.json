@@ -2,10 +2,10 @@
   "routes": [
     {
       "id": "route1",
-      "title_en": "Sound Journey 1",
-      "title_es": "Ruta Sonidos 1",
-      "note_en": "Master the Essential Sounds",
-      "note_es": "Sonidos esenciales",
+      "title_en": "Essential Sounds",
+      "title_es": "Sonidos esenciales",
+      "note_en": "The foundation of pronunciation",
+      "note_es": "La base de la pronunciación",
       "active": true,
       "disponible": true,
       "moduleIds": [
@@ -17,10 +17,10 @@
     },
     {
       "id": "route2",
-      "title_en": "Sound Journey 2",
-      "title_es": "Ruta Sonidos 2",
-      "note_en": "Speak More Clearly and Naturally",
-      "note_es": "Habla más claro y natural",
+      "title_en": "Intermediate Sounds",
+      "title_es": "Sonidos intermedios",
+      "note_en": "Clarity and naturalness",
+      "note_es": "Claridad y naturalidad",
       "active": true,
       "disponible": false,
       "moduleIds": [
@@ -32,10 +32,10 @@
     },
     {
       "id": "route3",
-      "title_en": "Sound Journey 3",
-      "title_es": "Ruta Sonidos 3",
-      "note_en": "Speak with Fluency and Precision",
-      "note_es": "Habla con fluidez y precisión",
+      "title_en": "Advanced Sounds",
+      "title_es": "Sonidos avanzados",
+      "note_en": "Fluency and precision",
+      "note_es": "Fluidez y precisión",
       "active": true,
       "disponible": false,
       "moduleIds": [

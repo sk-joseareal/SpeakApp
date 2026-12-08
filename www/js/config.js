@@ -10,7 +10,7 @@
 
   window.appMeta = window.appMeta || {
     version: window.APP_VERSION || '5.0.7',
-    build: window.APP_BUILD || '999005059'
+    build: window.APP_BUILD || '999005060'
   };
 
   const requestTelemetryMetaReady = (async () => {

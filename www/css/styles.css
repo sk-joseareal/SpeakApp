@@ -11425,7 +11425,7 @@ page-home.qp7-active > ion-content.qp7-content { flex: 1 1 0; height: 0; min-hei
   width: min(100%, 430px);
   margin-inline: auto;
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) 148px;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
   align-items: start;
   gap: 8px;
   min-height: 78px;
@@ -11435,7 +11435,7 @@ page-home.qp7-active > ion-content.qp7-content { flex: 1 1 0; height: 0; min-hei
   background: #fff; color: #294577; font-size: 24px;
   margin-top: 10px;
 }
-.qp7-header-center { position: absolute; left: 50%; top: 0; width: max-content; max-width: calc(100% - 260px); transform: translateX(-50%); min-width: 0; text-align: center; display: grid; gap: 2px; }
+.qp7-header-center { position: absolute; left: 50%; top: 0; width: max-content; max-width: calc(100% - 80px); transform: translateX(-50%); min-width: 0; text-align: center; display: grid; gap: 2px; }
 .qp7-route-title { color: #53617a; font-size: 14px; font-weight: 700; line-height: 1.15; }
 .qp7-header-center > strong { font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .qp7-counter {
@@ -11444,10 +11444,6 @@ page-home.qp7-active > ion-content.qp7-content { flex: 1 1 0; height: 0; min-hei
   background: #ffffffd9; color: #315ab3;
   font-size: 13px; font-weight: 800;
 }
-.qp7-module-nav { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 10px; }
-.qp7-module-nav button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #294577; font-size: 22px; box-shadow: 0 2px 6px #27487818; }
-.qp7-module-nav button:disabled { opacity: .3; }
-.qp7-module-count { min-width: 34px; text-align: center; color: #315ab3; font-size: 14px; font-weight: 800; }
 .qp7-chips { display: flex; justify-content: center; gap: 5px; }
 .qp7-chip {
   min-width: 36px; height: 28px; padding: 0 7px; border-radius: 20px;
@@ -11483,12 +11479,11 @@ page-home.qp7-active > ion-content.qp7-content { flex: 1 1 0; height: 0; min-hei
 .qp7-screen.is-intro { padding-inline: 12px; }
 .qp7-screen.is-intro .qp7-header,
 .qp7-screen.is-intro .qp7-panel { width: 100%; max-width: none; }
-.qp7-screen.is-intro .qp7-header { grid-template-columns: 48px minmax(0, 1fr) 148px; min-height: 78px; }
+.qp7-screen.is-intro .qp7-header { grid-template-columns: 48px minmax(0, 1fr) 48px; min-height: 78px; }
 .qp7-screen.is-intro .qp7-header > button,
 .qp7-screen.is-intro .qp7-counter { width: 48px; height: 48px; }
 .qp7-screen.is-intro .qp7-header > button { position: absolute; top: 50%; left: 0; margin-top: 0; transform: translateY(-50%); }
-.qp7-screen.is-intro .qp7-header-center { top: 50%; max-width: calc(100% - 260px); transform: translate(-50%, -50%); }
-.qp7-screen.is-intro .qp7-module-nav { position: absolute; top: 50%; right: 0; margin-top: 0; transform: translateY(-50%); }
+.qp7-screen.is-intro .qp7-header-center { top: 50%; max-width: calc(100% - 80px); transform: translate(-50%, -50%); }
 .qp7-screen.is-intro .qp7-chip { min-width: 32px; height: 25px; font-size: 12px; }
 .qp7-screen.is-intro .qp7-chip:not(.is-perfect):not(.is-attempted):not(.is-failed) { background: #e6eaf2; color: #59667e; }
 .qp7-screen.is-intro .qp7-chip.is-perfect { background: #e4f5d9; color: #397522; }
@@ -11523,15 +11518,12 @@ page-home.qp7-active > ion-content.qp7-content { flex: 1 1 0; height: 0; min-hei
 .qp7-screen.is-game .qp7-header,
 .qp7-screen.is-review .qp7-header,
 .qp7-screen.is-summary .qp7-header { min-height: 78px; }
-.qp7-screen.is-game .qp7-module-nav,
-.qp7-screen.is-review .qp7-module-nav,
-.qp7-screen.is-summary .qp7-module-nav { position: absolute; top: 50%; right: 0; margin-top: 0; transform: translateY(-50%); }
 .qp7-screen.is-game .qp7-header > button,
 .qp7-screen.is-review .qp7-header > button,
 .qp7-screen.is-summary .qp7-header > button { position: absolute; top: 50%; left: 0; margin-top: 0; transform: translateY(-50%); }
 .qp7-screen.is-game .qp7-header-center,
 .qp7-screen.is-review .qp7-header-center,
-.qp7-screen.is-summary .qp7-header-center { top: 0; width: max-content; max-width: calc(100% - 260px); }
+.qp7-screen.is-summary .qp7-header-center { top: 0; width: max-content; max-width: calc(100% - 80px); }
 .qp7-screen.is-game,
 .qp7-screen.is-review,
 .qp7-screen.is-summary { min-height: 0; height: 100%; overflow: hidden; }
@@ -11540,25 +11532,13 @@ page-home.qp7-active > ion-content.qp7-content { flex: 1 1 0; height: 0; min-hei
 .qp7-screen.is-summary .qp7-panel { flex: 1 1 0; min-height: 0; }
 
 @media (max-width: 420px) {
-  .qp7-screen.is-intro .qp7-header-center { max-width: calc(100% - 150px); }
-  .qp7-screen.is-intro .qp7-module-nav button { width: 32px; height: 32px; font-size: 18px; }
-  .qp7-screen.is-intro .qp7-module-count { min-width: 24px; font-size: 12px; }
-  .qp7-screen.is-intro .qp7-module-nav { gap: 3px; }
+  .qp7-screen.is-intro .qp7-header-center { max-width: calc(100% - 72px); }
   .qp7-screen.is-intro .qp7-header > button { width: 40px; height: 40px; }
   .qp7-screen.is-intro .qp7-chip { min-width: 29px; height: 24px; padding: 0 4px; font-size: 11px; }
   .qp7-screen.is-intro .qp7-chips { gap: 3px; }
   .qp7-screen.is-game .qp7-header-center,
   .qp7-screen.is-review .qp7-header-center,
-  .qp7-screen.is-summary .qp7-header-center { max-width: calc(100% - 192px); }
-  .qp7-screen.is-game .qp7-module-nav button,
-  .qp7-screen.is-review .qp7-module-nav button,
-  .qp7-screen.is-summary .qp7-module-nav button { width: 32px; height: 32px; font-size: 18px; }
-  .qp7-screen.is-game .qp7-module-count,
-  .qp7-screen.is-review .qp7-module-count,
-  .qp7-screen.is-summary .qp7-module-count { min-width: 24px; font-size: 12px; }
-  .qp7-screen.is-game .qp7-module-nav,
-  .qp7-screen.is-review .qp7-module-nav,
-  .qp7-screen.is-summary .qp7-module-nav { gap: 3px; }
+  .qp7-screen.is-summary .qp7-header-center { max-width: calc(100% - 72px); }
   .qp7-screen.is-game .qp7-header > button,
   .qp7-screen.is-review .qp7-header > button,
   .qp7-screen.is-summary .qp7-header > button { width: 40px; height: 40px; }
@@ -11634,25 +11614,25 @@ page-home.qp7-active > ion-content.qp7-content { flex: 1 1 0; height: 0; min-hei
 .qp7-review .qp7-hint { color: #758099; font-size: 13px; }
 .qp7-review-speaker { position: absolute; top: 9px; right: 9px; color: #3267e9; }
 .qp7-review .qp7-tile img { height: min(156px, 72%); }
-.qp7-review .qp7-primary.is-counting { position: relative; overflow: hidden; background: #75a0f4; }
-.qp7-review .qp7-primary.is-counting::before { content: ''; position: absolute; inset: 0; width: 0; background: #2559d7; animation: qp7-countdown 4s linear forwards; }
 .qp7-review .qp7-primary span { position: relative; }
-.qp7-summary { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; background: #fff; border: 2px solid #b8dfac; text-align: center; }
-.qp7-screen.is-summary .qp7-panel { flex: 1 1 0; min-height: 0; }
-.qp7-summary h2 { margin: 0 0 4px; font-size: 17px; }
-.qp7-total { width: 100%; display: grid; gap: 2px; padding: 12px; box-sizing: border-box; border-radius: 16px; background: #fff1df; color: #ad681e; }
+.qp7-summary { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(5px, .9vh, 9px); padding: clamp(12px, 1.8vh, 20px); background: #fff; border: 2px solid #b8dfac; text-align: center; }
+.qp7-screen.is-summary { min-height: 100%; height: auto; overflow-y: auto; }
+.qp7-screen.is-summary .qp7-panel { flex: 1 0 auto; min-height: 0; }
+.qp7-summary .qp7-avatar { display: block; flex: 0 0 auto; width: clamp(68px, 10vh, 96px); height: clamp(68px, 10vh, 96px); max-width: 100%; }
+.qp7-summary h1 { font-size: clamp(20px, 2.7vh, 24px); line-height: 1.12; }
+.qp7-summary h2 { margin: 0; font-size: 15px; }
+.qp7-total { width: 100%; display: grid; gap: 2px; padding: 8px; box-sizing: border-box; border-radius: 16px; background: #fff1df; color: #ad681e; }
 .qp7-total.is-good { background: #e9f6e5; color: #3e8329; }
-.qp7-total strong { font-size: 28px; }
-.qp7-results { width: 100%; display: grid; gap: 7px; }
-.qp7-result { display: flex; align-items: center; gap: 8px; min-height: 43px; padding: 7px 10px; border-radius: 12px; background: #fff6e9; color: #a66521; text-align: left; }
+.qp7-total strong { font-size: clamp(22px, 3.2vh, 28px); }
+.qp7-results { width: 100%; display: grid; gap: 5px; }
+.qp7-result { box-sizing: border-box; display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 5px 9px; border-radius: 12px; background: #fff6e9; color: #a66521; text-align: left; }
 .qp7-result.is-good { background: #f0f8e9; color: #418329; }
 .qp7-result span { flex: 1; color: #354154; font-weight: 600; }
 .qp7-next-module { display: grid; gap: 3px; margin: 0; color: #758099; font-size: 13px; font-weight: 700; }
 .qp7-next-module strong { color: #253148; font-size: 16px; }
-.qp7-actions { display: grid; gap: 8px; width: 100%; margin-top: 0; }
+.qp7-actions { display: grid; gap: 6px; width: 100%; margin-top: 0; }
 @keyframes qp7-pulse { to { transform: scale(1.08); opacity: .8; } }
-@keyframes qp7-countdown { to { width: 100%; } }
-@media (prefers-reduced-motion: reduce) { .qp7-listen.is-playing .qp7-listen-disc, .qp7-review .qp7-primary.is-counting::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .qp7-listen.is-playing .qp7-listen-disc { animation: none; } }
 @media (max-height: 700px) {
   .qp7-screen { gap: 5px; }
   .qp7-panel { padding: 10px; }
@@ -11663,10 +11643,10 @@ page-home.qp7-active > ion-content.qp7-content { flex: 1 1 0; height: 0; min-hei
   .qp7-avatar { width: 75px; height: 75px; }
   .qp7-review { gap: 6px; }
   .qp7-review .qp7-grid { min-height: 195px; }
-  .qp7-summary { gap: 5px; }
-  .qp7-summary .qp7-avatar { width: 66px; height: 66px; }
-  .qp7-summary .qp7-total { padding: 8px; }
-  .qp7-summary .qp7-result { min-height: 35px; padding: 3px 8px; }
+  .qp7-summary { gap: 4px; padding: 10px; }
+  .qp7-summary .qp7-avatar { width: 64px; height: 64px; }
+  .qp7-summary .qp7-total { padding: 6px; }
+  .qp7-summary .qp7-result { min-height: 32px; padding: 3px 8px; }
 }
 
 .quick-practice-module-screen {

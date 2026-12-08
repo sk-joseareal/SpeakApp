@@ -16,7 +16,7 @@ import {
 import { goToSpeak } from '../nav.js';
 import { getSpeakSessionAudioPayload } from '../data/speak-audio.js';
 import { getPictogramAsset } from '../data/pictogram-images.js?v=3bf8a42d3cff';
-import { QuickPracticeFlow } from '../quick-practice-flow.js?v=22';
+import { QuickPracticeFlow } from '../quick-practice-flow.js?v=23';
 import {
   getAppCopyNarrationPayload,
   getHomeCopy,

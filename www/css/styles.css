@@ -11428,15 +11428,25 @@ page-home.qp7-active > ion-content.qp7-content { flex: 1 1 0; height: 0; min-hei
   grid-template-columns: 48px minmax(0, 1fr) 48px;
   align-items: start;
   gap: 8px;
-  min-height: 78px;
+  min-height: 92px;
 }
 .qp7-header > button {
   width: 44px; height: 44px; border-radius: 50%;
   background: #fff; color: #294577; font-size: 24px;
   margin-top: 10px;
 }
-.qp7-header-center { position: absolute; left: 50%; top: 0; width: max-content; max-width: calc(100% - 80px); transform: translateX(-50%); min-width: 0; text-align: center; display: grid; gap: 2px; }
-.qp7-route-title { color: #53617a; font-size: 14px; font-weight: 700; line-height: 1.15; }
+.qp7-header-center { position: absolute; left: 50%; top: 0; width: max-content; max-width: calc(100% - 80px); transform: translateX(-50%); min-width: 0; text-align: center; display: grid; gap: 8px; }
+.qp7-session-label {
+  justify-self: center;
+  padding: 3px 11px;
+  border-radius: 20px;
+  background: #ffffffcf;
+  color: #000;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 16px;
+}
+.qp7-session-label > span { color: #294577; }
 .qp7-header-center > strong { font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .qp7-counter {
   width: 44px; height: 44px; border-radius: 50%;
@@ -11479,7 +11489,7 @@ page-home.qp7-active > ion-content.qp7-content { flex: 1 1 0; height: 0; min-hei
 .qp7-screen.is-intro { padding-inline: 12px; }
 .qp7-screen.is-intro .qp7-header,
 .qp7-screen.is-intro .qp7-panel { width: 100%; max-width: none; }
-.qp7-screen.is-intro .qp7-header { grid-template-columns: 48px minmax(0, 1fr) 48px; min-height: 78px; }
+.qp7-screen.is-intro .qp7-header { grid-template-columns: 48px minmax(0, 1fr) 48px; min-height: 92px; }
 .qp7-screen.is-intro .qp7-header > button,
 .qp7-screen.is-intro .qp7-counter { width: 48px; height: 48px; }
 .qp7-screen.is-intro .qp7-header > button { position: absolute; top: 50%; left: 0; margin-top: 0; transform: translateY(-50%); }
@@ -11495,8 +11505,9 @@ page-home.qp7-active > ion-content.qp7-content { flex: 1 1 0; height: 0; min-hei
 .qp7-avatar { width: clamp(80px, 16vh, 130px); height: clamp(80px, 16vh, 130px); object-fit: contain; }
 .qp7-intro h1, .qp7-summary h1 { margin: 0; font-size: clamp(22px, 3.2vh, 28px); }
 .qp7-intro h1 { max-width: 310px; font-weight: 850; line-height: 1.12; }
-.qp7-intro-start { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; color: #53617a; font-size: 14px; }
-.qp7-intro-start strong { display: inline-block; padding: 4px 12px; border-radius: 30px; background: #3267e9; color: #fff; font-size: 13px; white-space: nowrap; }
+.qp7-intro-start { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0; color: #53617a; font-size: 14px; }
+.qp7-intro-start strong { padding: 4px 12px; border-radius: 30px; background: #3267e9; color: #fff; font-size: 13px; overflow-wrap: anywhere; }
+.qp7-intro-session { flex-basis: 100%; text-align: center; color: #000; }
 .qp7-intro-skip { display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: #8992a3; font-size: 13px; font-weight: 500; }
 .qp7-intro-skip input { width: 17px; height: 17px; accent-color: #8793aa; }
 .qp7-steps { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 2px 0 0; }
@@ -11517,7 +11528,7 @@ page-home.qp7-active > ion-content.qp7-content { flex: 1 1 0; height: 0; min-hei
 .qp7-screen.is-summary .qp7-panel { width: 100%; max-width: none; }
 .qp7-screen.is-game .qp7-header,
 .qp7-screen.is-review .qp7-header,
-.qp7-screen.is-summary .qp7-header { min-height: 78px; }
+.qp7-screen.is-summary .qp7-header { min-height: 92px; }
 .qp7-screen.is-game .qp7-header > button,
 .qp7-screen.is-review .qp7-header > button,
 .qp7-screen.is-summary .qp7-header > button { position: absolute; top: 50%; left: 0; margin-top: 0; transform: translateY(-50%); }
@@ -11596,7 +11607,6 @@ page-home.qp7-active > ion-content.qp7-content { flex: 1 1 0; height: 0; min-hei
 .qp7-status.is-wrong .qp7-status-icon { background: #f9dcd7; color: #bf3227; }
 .qp7-review h1, .qp7-review p { text-align: center; margin: 0; }
 .qp7-review h1 { font-size: 24px; }
-.qp7-screen.is-review .qp7-header-center { gap: 5px; }
 .qp7-screen.is-review .qp7-header-center > strong { font-size: 16px; }
 .qp7-screen.is-review .qp7-chip { min-width: 32px; height: 25px; font-size: 12px; }
 .qp7-screen.is-review .qp7-chip.is-active { background: linear-gradient(90deg, #3267e9 var(--qp7-progress), #9bb8f4 var(--qp7-progress)); color: #fff; }

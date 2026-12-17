@@ -9,20 +9,10 @@ const pushStart = pushSource.indexOf("    Push.addListener('pushNotificationActi
 const pushEnd = pushSource.indexOf('\n    });', pushStart) + '\n    });'.length;
 const deferred = () => { let resolve; const promise = new Promise(r => { resolve = r; }); return { promise, resolve }; };
 
-function memoryStorage() {
-  const data = new Map(), calls = [];
-  return { data, calls,
-    getItem(key) { calls.push('get'); return data.get(key) || null; },
-    setItem(key, value) { calls.push('set'); data.set(key, value); },
-    removeItem(key) { calls.push('remove'); data.delete(key); }
-  };
-}
-
-function harness({ values = '1111', umpWait, readWait, premium = false, adsEnabled = true, platform = 'ios', umpError = false, enableError = false, storage = memoryStorage() } = {}) {
-  let now = 1000, enabled = false, failRead = false, nextMessageId = 0;
+function harness({ values = '1111', umpWait, readWait, premium = false, adsEnabled = true, platform = 'ios', umpError = false, enableError = false } = {}) {
+  let now = 1000, enabled = false, failRead = false;
   const calls = [], resumeListeners = {}, listeners = {};
   const window = {
-    localStorage: storage,
     user: { premium }, interstitialAdsBackendConfig: { enabled: adsEnabled },
     Capacitor: { getPlatform: () => platform, Plugins: {
       P4w4Plugin: { async getUmpConsentModeValues() {
@@ -44,13 +34,13 @@ function harness({ values = '1111', umpWait, readWait, premium = false, adsEnabl
   };
   const context = vm.createContext({ window, console: { warn() {} }, CustomEvent: class {}, Date: class extends Date { static now() { return now; } } });
   return {
-    window, calls, context, storage,
+    window, calls, context,
     load() { vm.runInContext(source, context); return vm.runInContext('initializeAnalytics()', context); },
-    tap(id = `message-${++nextMessageId}`) {
+    tap() {
       let listener;
       Object.assign(context, { Push: { addListener(_name, fn) { listener = fn; } }, logFullObject() {}, Rlog() {}, dispatchPushNotificationDestination() {}, queuePushInboxNotification() {} });
       vm.runInContext(pushSource.slice(pushStart, pushEnd), context);
-      listener({ actionId: 'tap', notification: { id, data: { campaign_name: 'test_campaign' } } });
+      listener({ actionId: 'tap', notification: { data: { campaign_name: 'test_campaign' } } });
     },
     screen(name) { vm.runInContext('trackAnalyticsScreen', context)(name); },
     setValues(value) { values = value; },
@@ -187,74 +177,4 @@ test('concurrent refreshes finish before queued events are dispatched and do not
   await Promise.all([first, second]);
   assert.equal(h.events().length, 1);
   assert.equal(h.events()[0][2], true);
-});
-
-for (const platform of ['ios', 'android']) {
-  test(`${platform}: dedup survives a new WebView/process, including retained cold-start callbacks`, async () => {
-    const storage = memoryStorage();
-    const first = harness({ platform, storage }); await first.load(); first.tap('same-push');
-    assert.equal(first.events().length, 1);
-    assert.equal(first.events()[0][1].params.message_id, 'same-push');
-    const second = harness({ platform, storage }); second.tap('same-push'); await second.load();
-    assert.equal(second.events().length, 0);
-    second.tap('different-push');
-    assert.equal(second.events().length, 1);
-    assert.equal(second.window.getAnalyticsDiagnostics().duplicatePushOpensSkipped, 1);
-  });
-}
-
-test('message IDs are not read or persisted before consent and denial deletes previous history', async () => {
-  const storage = memoryStorage();
-  const wait = deferred(), h = harness({ storage, umpWait: wait.promise });
-  h.tap('pending'); const ready = h.load();
-  assert.equal(storage.calls.length, 0);
-  wait.resolve(); await ready;
-  assert.ok(storage.calls.includes('set'));
-  h.setValues('1112'); await h.window.refreshAnalyticsConsent();
-  assert.equal(storage.data.size, 0);
-  storage.calls.length = 0; h.tap('denied');
-  assert.equal(storage.calls.length, 0);
-  h.setValues('1111'); await h.window.refreshAnalyticsConsent(); h.tap('denied');
-  assert.equal(h.events().length, 1, 'a denied tap must not be replayed after granting');
-});
-
-test('unknown consent never reads or writes message IDs; malformed events cannot bypass the listener', async () => {
-  const h = harness({ values: '1110' }); await h.load(); h.tap('unknown');
-  assert.ok(h.storage.calls.every(call => call === 'remove'));
-  assert.equal(h.events().length, 0);
-  const granted = harness(); await granted.load();
-  for (const params of [{}, { action_id: 'dismiss', message_id: 'x' }, { action_id: 'tap', message_id: '' }]) {
-    granted.window.trackAnalyticsEvent('push_notification_open', params);
-  }
-  assert.equal(granted.events().length, 0);
-});
-
-test('duplicate events queued during consent refresh are deduplicated at dispatch', async () => {
-  const h = harness(); await h.load();
-  const update = h.window.refreshAnalyticsConsent();
-  const params = { action_id: 'tap', message_id: 'duplicated', platform: 'ios' };
-  h.window.trackAnalyticsEvent('push_notification_open', params);
-  h.window.trackAnalyticsEvent('push_notification_open', params);
-  await update;
-  assert.equal(h.events().length, 1);
-});
-
-test('unavailable storage preserves consent and in-memory deduplication', async () => {
-  const unavailable = { getItem() { throw Error('blocked'); }, setItem() { throw Error('blocked'); }, removeItem() { throw Error('blocked'); } };
-  const h = harness({ storage: unavailable }); await h.load();
-  const params = { action_id: 'tap', message_id: 'duplicated', platform: 'ios' };
-  h.window.trackAnalyticsEvent('push_notification_open', params);
-  h.window.trackAnalyticsEvent('push_notification_open', params);
-  assert.equal(h.events().length, 1);
-  h.setValues('1112'); await h.window.refreshAnalyticsConsent();
-  assert.equal(h.window.getAnalyticsDiagnostics().collectionEnabled, false);
-});
-
-test('persisted dedup history is bounded and expires after 28 days', async () => {
-  const storage = memoryStorage(), h = harness({ storage }); await h.load();
-  for (let i = 0; i < 260; i++) h.tap(`id-${i}`);
-  const entries = JSON.parse([...storage.data.values()][0]);
-  assert.equal(entries.length, 256);
-  const later = harness({ storage }); later.advance(29 * 24 * 60 * 60 * 1000); await later.load(); later.tap('id-259');
-  assert.equal(later.events().length, 1);
 });

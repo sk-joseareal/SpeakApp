@@ -1,4 +1,3 @@
-import { recordPracticeActivity } from '../practice-activity.js';
 import { getAppLocale, setAppLocale, getActiveLocale, setLocaleOverride } from '../state.js';
 import {
   ensureTranslationCapabilitiesReady,
@@ -2746,7 +2745,6 @@ class PageFreeRide extends HTMLElement {
 
   setAdvancedAssessmentResult(result, options = {}) {
     this.state.advancedAssessment = result && typeof result === 'object' ? result : null;
-    if (result?.ok === true) recordPracticeActivity('free_practice');
     this.state.advancedAssessmentPending = false;
     this.advancedPhraseWordMeta = [];
     this.advancedSelectedPhraseWordIndex = -1;
@@ -6992,7 +6990,6 @@ class PageFreeRide extends HTMLElement {
     this.state.recordingStopPending = false;
     this.state.isRecording = false;
     this.applyPracticeScore(percent, { skipRender: true });
-    if (Number.isFinite(percent)) recordPracticeActivity('free_practice');
     this.render();
     this.runAdvancedAssessmentIfEnabled(recordedBlob, expected);
   }

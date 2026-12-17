@@ -1,4 +1,3 @@
-import { recordPracticeActivity } from '../practice-activity.js';
 import {
   ensureTrainingData,
   getLocalizedContentField,
@@ -3443,9 +3442,6 @@ class PageSpeak extends HTMLElement {
       stepState[key].transcript = finalTranscript;
       stepState[key].percent = percent;
       stepState[key].recordingError = recordingError;
-      if (finalTranscript && Number.isFinite(percent)) {
-        recordPracticeActivity(key === 'sentence' ? 'training_phrase' : 'training_word');
-      }
       if (key === 'spelling' && selectedWord) {
         setStoredWordResult(currentSessionId, selectedWord, {
           percent,

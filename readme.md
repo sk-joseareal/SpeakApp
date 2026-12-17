@@ -230,3 +230,58 @@ id de clave: '5J64U76FC9' (Está en el nombre del p8)
 id de equipo: 'T4LYZV6KKS' (Lo pone en developer.apple.com A la derecha arriba)
 (Se hace para desarrollo y producción)
 ----------
+
+
+## Imágenes en notificaciones push de iOS
+
+La app en producción es English Course (`com.sokinternet.cursoingles`). El target
+`NotificationService`, incluido en el target `App`, usa el identificador
+`com.sokinternet.cursoingles.NotificationService` y firma automática con el mismo
+equipo. Después de cambios en el Podfile, ejecutar `pod install` en `ios/App`
+y abrir `ios/App/App.xcworkspace`. La extensión y la app deben compartir versión
+y número de compilación al preparar cada actualización.
+
+En Firebase Messaging, introducir una URL HTTPS pública en el campo Imagen y
+`campaign_name` en Datos personalizados. Para envíos mediante API, incluir
+`apns.payload.aps["mutable-content"] = 1`, una alerta visible y
+`apns.fcm_options.image` con la URL. La extensión no modifica el título, texto ni
+los datos usados para medir la apertura. No inicializa Analytics.
+
+Firebase adjunta los formatos habituales; las URLs terminadas en `.webp` se
+descargan con un límite de tiempo, se validan (máximo 1 MiB) y se convierten a PNG
+con un máximo de 1024 píxeles por lado. Si no se puede adjuntar la imagen o se
+agota el tiempo de la extensión, se entrega la notificación original sin imagen.
+
+Antes de publicar, instalar una compilación firmada en un iPhone real y enviar
+una prueba desde Firebase con la URL de la taza:
+`https://speakapp.curso-ingles.com/assets/vocabulary/vocab-0269-9f91b4d6059c.webp`.
+Comprobar la imagen al expandir la notificación, la apertura y `campaign_name` en
+DebugView (con consentimiento permitido). Repetir sin imagen y con una URL
+inexistente: título, texto y apertura deben seguir funcionando. La imagen en
+push requiere que el dispositivo ya tenga instalada esta actualización.
+
+### Push opening Analytics (next update)
+
+`push_notification_open` accepts only Capacitor's `tap` action. Dismissals,
+custom actions and callbacks without a usable message ID are not counted.
+It includes `message_id` (FCM `google.message_id` / `gcm.message_id`, falling
+back to the native notification request ID), `campaign_name` when supplied,
+`action_id`, `platform` and `source`.
+
+Repeated callbacks are suppressed in memory. Once Analytics consent is granted,
+the last 256 counted message IDs are retained locally for up to 28 days to
+prevent replay across app restarts. This Analytics history is neither read nor
+written before permission is granted, and is deleted on denial, unavailable
+consent or consent-read failure. Pending openings stay in memory only, expire
+after two minutes and are discarded on denial. If storage is unavailable,
+deduplication is limited to the running app session.
+
+Android also marks a handled notification launch Intent as consumed so Activity
+recreation cannot emit another tap for that same Intent. This is operational
+state, independent of Analytics permission.
+
+For a device check, compare background and terminated launches in DebugView:
+one `push_notification_open` per tapped message, with `message_id` and the
+expected campaign. Dismissing a notification must not create this event;
+opening while Analytics consent is denied must not send it or replay it after
+permission is granted. Different messages in the same campaign must still count.

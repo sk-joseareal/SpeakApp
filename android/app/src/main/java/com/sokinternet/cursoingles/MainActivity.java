@@ -38,6 +38,7 @@ import org.json.JSONObject;
 
 
 public class MainActivity extends BridgeActivity {
+    private static final String PUSH_OPEN_CONSUMED = "com.sokinternet.cursoingles.PUSH_OPEN_CONSUMED";
     private static final int LEGACY_ANDROID_MAX_SDK = 31;
     private static final String TRANSPARENT_STATUSBAR = "#00000000";
     private static final String TRANSPARENT_NAVBAR = "#00000000";
@@ -405,7 +406,16 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onNewIntent(Intent intent) {
+        // BridgeActivity replays getIntent() when an Activity is recreated.
+        // A consumed push must not become another "tap" without user input.
+        if (intent != null && intent.hasExtra("google.message_id") &&
+            intent.getBooleanExtra(PUSH_OPEN_CONSUMED, false)) {
+            return;
+        }
         super.onNewIntent(intent);
+        if (intent != null && intent.hasExtra("google.message_id")) {
+            intent.putExtra(PUSH_OPEN_CONSUMED, true);
+        }
         setIntent(intent);
         dispatchOpenUrlToWebView(intent, "onNewIntent");
     }

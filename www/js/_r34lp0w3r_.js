@@ -1309,10 +1309,27 @@ async function PushNotificationsInit()
       logFullObject(">#C04#> PushNotifications: pushNotificationActionPerformed. action:",action)
       Rlog()
       Rlog(">#C04#> pushNotificationActionPerformed: action:" + JSON.stringify(action))
+      // Dismissals and custom/background actions are not app opens.
+      if (action?.actionId !== 'tap') return;
       const notification = action && action.notification ? action.notification : action;
       const platform = window.Capacitor && typeof window.Capacitor.getPlatform === 'function'
         ? window.Capacitor.getPlatform()
         : 'unknown';
+      // Prefer FCM's transport ID; on direct APNs pushes Capacitor's request ID
+      // is the stable fallback. Never identify a message by its title/campaign.
+      const messageId = [notification?.data?.['google.message_id'],
+        notification?.data?.['gcm.message_id'], notification?.id]
+        .find(value => typeof value === 'string' && value.trim() && value.trim().length <= 100)?.trim();
+      if (messageId) {
+        // Operational, memory-only protection also covers callbacks retained
+        // before Analytics/consent is ready. Persistent protection is gated by
+        // consent in analytics.js.
+        const handled = window.__handledPushOpenIds = window.__handledPushOpenIds || new Map();
+        const key = `${platform}:${messageId}`;
+        if (handled.has(key)) return;
+        handled.set(key, true);
+        if (handled.size > 256) handled.delete(handled.keys().next().value);
+      }
       // Same custom data key for Firebase Console and admin sends (FCM/APNs).
       const campaignName = typeof notification?.data?.campaign_name === 'string'
         ? notification.data.campaign_name.trim().slice(0, 100)
@@ -1320,12 +1337,15 @@ async function PushNotificationsInit()
       const analyticsParams = {
         source: 'fcm_tap',
         platform,
-        action_id: typeof action?.actionId === 'string' ? action.actionId : 'unknown',
+        action_id: 'tap',
+        message_id: messageId,
         ...(campaignName ? { campaign_name: campaignName } : {})
       };
-      if (typeof window.trackAnalyticsEvent === 'function') {
+      // Keep navigation working for legacy payloads without a usable ID, but
+      // do not record an opening we cannot identify/deduplicate.
+      if (messageId && typeof window.trackAnalyticsEvent === 'function') {
         window.trackAnalyticsEvent('push_notification_open', analyticsParams);
-      } else {
+      } else if (messageId) {
         // The retained native callback may arrive before app.js imports Analytics.
         const pending = window.__pendingPushAnalytics = window.__pendingPushAnalytics || [];
         if (pending.length >= 50) pending.shift();

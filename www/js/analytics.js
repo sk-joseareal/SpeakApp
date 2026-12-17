@@ -10,6 +10,10 @@ let initializing = false;
 let consentDenied = false;
 const MAX_PENDING = 50;
 const MAX_PENDING_AGE_MS = 2 * 60 * 1000;
+const PUSH_OPEN_STORAGE_KEY = 'analytics.pushOpenIds.v1';
+const MAX_PUSH_OPEN_IDS = 256;
+const PUSH_OPEN_ID_TTL_MS = 28 * 24 * 60 * 60 * 1000;
+let recordedPushOpens = new Map();
 let pendingAnalytics = [];
 let lastRequestedScreenName = '';
 let lastAnalyticsUserId;
@@ -21,6 +25,7 @@ const analyticsDiagnostics = {
   nativeCallsSucceeded: 0,
   screenEventsRequested: 0,
   duplicateScreenViewsSkipped: 0,
+  duplicatePushOpensSkipped: 0,
   customEventsRequested: 0,
   droppedEvents: 0,
   lastEvent: null,
@@ -84,6 +89,41 @@ function discardPendingAnalytics() {
   lastRequestedScreenName = '';
 }
 
+function clearStoredPushOpens() {
+  recordedPushOpens.clear();
+  try { window.localStorage?.removeItem(PUSH_OPEN_STORAGE_KEY); } catch (_) { /* Storage may be unavailable. */ }
+}
+
+function rememberPushOpen(params) {
+  // Called only by the consent-granted flush. Never read or persist Analytics
+  // message IDs while consent is unknown or denied.
+  const now = Date.now();
+  try {
+    const stored = JSON.parse(window.localStorage?.getItem(PUSH_OPEN_STORAGE_KEY) || '[]');
+    if (Array.isArray(stored)) {
+      for (const entry of stored.slice(-MAX_PUSH_OPEN_IDS)) {
+        if (typeof entry?.id === 'string' && entry.id.length <= 120 &&
+            Number.isFinite(entry.at) && entry.at <= now && now - entry.at < PUSH_OPEN_ID_TTL_MS) {
+          recordedPushOpens.set(entry.id, entry.at);
+        }
+      }
+    }
+  } catch (_) { /* Fall back to the in-memory guard when storage is unavailable. */ }
+  recordedPushOpens = new Map([...recordedPushOpens].filter(([, at]) => at <= now && now - at < PUSH_OPEN_ID_TTL_MS));
+  const key = `${params.platform || 'unknown'}:${params.message_id}`;
+  if (recordedPushOpens.has(key)) {
+    analyticsDiagnostics.duplicatePushOpensSkipped += 1;
+    return false;
+  }
+  recordedPushOpens.set(key, now);
+  while (recordedPushOpens.size > MAX_PUSH_OPEN_IDS) recordedPushOpens.delete(recordedPushOpens.keys().next().value);
+  try {
+    window.localStorage?.setItem(PUSH_OPEN_STORAGE_KEY,
+      JSON.stringify([...recordedPushOpens].map(([id, at]) => ({ id, at }))));
+  } catch (_) { /* The in-memory guard still prevents duplicate dispatches. */ }
+  return true;
+}
+
 function flushPendingAnalytics() {
   if (initializing || pendingConsentUpdates || analyticsDiagnostics.collectionEnabled !== true) return;
   const items = pendingAnalytics;
@@ -93,6 +133,7 @@ function flushPendingAnalytics() {
       analyticsDiagnostics.droppedEvents += 1;
       continue;
     }
+    if (item.type === 'event' && item.name === 'push_notification_open' && !rememberPushOpen(item.params)) continue;
     const request = item.type === 'screen'
       ? firebaseAnalytics().setCurrentScreen({ screenName: item.name, screenClassOverride: 'AppTab' })
       : firebaseAnalytics().logEvent({ name: item.name, params: item.params });
@@ -110,6 +151,12 @@ function flushPendingAnalytics() {
 }
 
 function enqueueAnalytics(item) {
+  if (item.type === 'event' && item.name === 'push_notification_open' &&
+      (item.params?.action_id !== 'tap' || typeof item.params?.message_id !== 'string' ||
+       !item.params.message_id.trim() || item.params.message_id.length > 100)) {
+    analyticsDiagnostics.droppedEvents += 1;
+    return;
+  }
   if (consentDenied) {
     analyticsDiagnostics.droppedEvents += 1;
     return;
@@ -141,6 +188,7 @@ export function refreshAnalyticsConsent() {
       const { values } = await window.Capacitor.Plugins.P4w4Plugin.getUmpConsentModeValues();
       const decision = analyticsConsentFromUmp(values);
       const granted = decision === true;
+      if (!granted) clearStoredPushOpens();
       if (decision === false) {
         consentDenied = true;
         discardPendingAnalytics();
@@ -160,6 +208,7 @@ export function refreshAnalyticsConsent() {
       setAnalyticsUserId(window.user || null);
       return granted;
     } catch (error) {
+      clearStoredPushOpens();
       discardPendingAnalytics();
       // A failed read must not leave a previously enabled SDK collecting.
       consentDenied = true;

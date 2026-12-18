@@ -16353,3 +16353,61 @@ page-speak.is-sheet-entering .speak-sheet {
   min-height: 0;
 }
 /* ---- end Speak sessions: Lab-style gradient background ---- */
+
+.qp7-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: #53617b;
+  font-size: 13px;
+  line-height: 1.25;
+}
+.qp7-more button {
+  flex: none;
+  min-height: 44px;
+  padding: 6px 12px;
+  background: #e8efff;
+  color: #204ec4;
+  border-radius: 14px;
+  font-weight: 700;
+}
+.qp7-review.qp7-expanded { gap: 6px; overflow-y: auto; }
+.qp7-review.qp7-expanded .qp7-grid { min-height: 200px; }
+.qp7-expanded .qp7-tile img { min-height: 0; }
+.qp7-expanded .qp7-tile strong { max-width: 100%; overflow-wrap: anywhere; }
+.qp7-status .qp7-feedback { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.qp7-feedback small { font-size: 12px; color: #53617b; font-variant-numeric: tabular-nums; }
+
+/* Quick Practice module picker */
+.qp-map-route [hidden] { display: none; }
+.qp-map-head, .qp-map-modules button {
+  background: #fff;
+  border: 1px solid #e4e9f4;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px #24396d0c;
+}
+.qp-map-head { display: flex; align-items: center; gap: 6px; padding: 8px 12px; }
+.qp-map-route button { background: transparent; color: #202c46; text-align: left; font: inherit; }
+.qp-map-head > button:first-child {
+  flex: 1; position: relative; min-width: 0; padding: 4px 30px 4px 0;
+  display: grid; justify-items: start; gap: 3px; line-height: 1.25;
+}
+.qp-map-head strong { font-size: 17px; font-weight: 800; }
+.qp-map-head button > span { font-size: 13px; color: #53617b; }
+.qp-map-head ion-icon, .qp-map-head .route-premium-pill { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+.qp-map-route ion-icon { font-size: 20px; }
+.qp-map-route[data-expanded="true"] .qp-map-head { background: transparent; border-color: transparent; box-shadow: none; padding: 0 2px; }
+.qp-map-route[data-expanded="true"] .qp-map-head ion-icon { transform: translateY(-50%) rotate(180deg); }
+.qp-map-head button[data-map-action] { background: #3165e8; color: white; font-size: 14px; font-weight: 700; padding: 0 15px; min-height: 44px; border-radius: 24px; }
+.qp-map-modules { display: grid; gap: 9px; margin-top: 9px; }
+.qp-map-modules button {
+  display: grid; grid-template-columns: 58px minmax(0, 1fr) 20px; gap: 12px;
+  align-items: center; padding: 7px 12px; font-size: 16px; font-weight: 700;
+  background: white; width: 100%;
+}
+.qp-map-modules img { width: 58px; height: 58px; object-fit: contain; }
+.qp-map-modules button:disabled { color: #647089; background: #f5f7fc; }
+.qp-map-modules button:disabled img { opacity: .65; }
+.qp-map-modules .quick-practice-module-indicators { margin-top: 9px; }
+.qp-map-modules button:enabled:active { background: #e8efff; }

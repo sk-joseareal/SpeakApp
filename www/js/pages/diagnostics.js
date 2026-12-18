@@ -26,6 +26,8 @@ import {
   getTrainingDataLoadInfo
 } from '../data/training-data.js';
 import { ensureReferenceData, getLocalizedMapField, getReferenceCourses } from '../data/reference-data.js';
+import { quickMapEnabled, setQuickMapEnabled } from '../quick-map.js';
+import { extraEnabled, setExtraEnabled } from '../quick-round.js';
 import { isDailyChallengeEnabled, setDailyChallengeEnabled, resetDailyChallenge } from '../daily-challenge.js';
 import { getAnalyticsDiagnostics, refreshAnalyticsConsent, trackAnalyticsEvent } from '../analytics.js';
 import {
@@ -718,6 +720,20 @@ class PageDiagnostics extends HTMLElement {
                 <div class="diag-debug-sub" id="diag-system-bottom-inset-debug-sub"></div>
               </div>
               <ion-toggle id="diag-system-bottom-inset-debug-toggle" aria-label="Zonas del sistema" ${getStoredSystemBottomInsetDebugEnabled() ? 'checked' : ''}></ion-toggle>
+            </div>
+            <div class="diag-debug-toggle" style="margin-top: 10px;">
+              <div class="diag-debug-text">
+                <div class="diag-debug-title">Nueva vista de Práctica rápida (piloto)</div>
+                <div class="diag-debug-sub">Despliega las rutas para elegir módulos y repasar los ya completados.</div>
+              </div>
+              <ion-toggle id="diag-quick-map" aria-label="Nueva vista de Práctica rápida" ${quickMapEnabled() ? 'checked' : ''}></ion-toggle>
+            </div>
+            <div class="diag-debug-toggle" style="margin-top: 10px;">
+              <div class="diag-debug-text">
+                <div class="diag-debug-title">Práctica rápida ampliada (piloto)</div>
+                <div class="diag-debug-sub">Cuatro palabras al azar y rondas adicionales. El historial de palabras se guarda en este dispositivo. Se aplica al empezar la próxima partida.</div>
+              </div>
+              <ion-toggle id="diag-quick-extra" aria-label="Práctica rápida ampliada" ${extraEnabled() ? 'checked' : ''}></ion-toggle>
             </div>
             <div class="diag-debug-toggle" style="margin-top: 10px;">
               <div class="diag-debug-text">
@@ -5032,6 +5048,8 @@ class PageDiagnostics extends HTMLElement {
         event && event.detail ? event.detail.checked : systemBottomInsetDebugToggleEl.checked;
       updateSystemBottomInsetDebugUi(setSystemBottomInsetDebugEnabled(checked));
     });
+    this.querySelector('#diag-quick-map')?.addEventListener('ionChange', event => setQuickMapEnabled(event.detail.checked));
+    this.querySelector('#diag-quick-extra')?.addEventListener('ionChange', event => setExtraEnabled(event.detail.checked));
     this.querySelector('#diag-daily-challenge-toggle')?.addEventListener('ionChange', (event) => {
       const checked = event && event.detail ? event.detail.checked : false;
       setDailyChallengeEnabled(checked);

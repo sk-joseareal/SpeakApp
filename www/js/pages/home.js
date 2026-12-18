@@ -16,7 +16,8 @@ import {
 import { goToSpeak } from '../nav.js';
 import { getSpeakSessionAudioPayload } from '../data/speak-audio.js';
 import { getPictogramAsset } from '../data/pictogram-images.js?v=3bf8a42d3cff';
-import { QuickPracticeFlow } from '../quick-practice-flow.js?v=30';
+import { QUICK_MAP_CHANGED, quickMapEnabled, quickMapState } from '../quick-map.js';
+import { QuickPracticeFlow } from '../quick-practice-flow.js?v=34';
 import {
   getAppCopyNarrationPayload,
   getHomeCopy,
@@ -331,6 +332,10 @@ class PageHome extends HTMLElement {
       this.applyHeaderColor(color);
     };
     window.addEventListener('app:free-ride-header-color-change', this._headerColorHandler);
+    this._quickMapChanged = () => {
+      if (!this.quickPracticeModuleView) this.render();
+    };
+    window.addEventListener(QUICK_MAP_CHANGED, this._quickMapChanged);
     this._dailyChallengeEnabledHandler = () => {
       if (!isDailyChallengeEnabled()) {
         this._dailyChallengeActive = null;
@@ -476,6 +481,7 @@ class PageHome extends HTMLElement {
     this._quickPracticeFlow = null;
     this.classList.remove('qp7-active');
     this.closest('tabs-page')?.classList.remove('quick-practice-focus');
+    window.removeEventListener(QUICK_MAP_CHANGED, this._quickMapChanged);
     if (this._dailyChallengeEnabledHandler) window.removeEventListener(DAILY_CHALLENGE_ENABLED_CHANGE_EVENT, this._dailyChallengeEnabledHandler);
     if (this._dailyChallengeResetHandler) window.removeEventListener(DAILY_CHALLENGE_RESET_EVENT, this._dailyChallengeResetHandler);
     if (this._dailyPracticeReturnHandler) window.removeEventListener('app:daily-practice-return', this._dailyPracticeReturnHandler);
@@ -2437,7 +2443,7 @@ class PageHome extends HTMLElement {
         if (this.quickPracticeModuleView.v7 && !this._dailyChallengeActive) {
           if (!this._quickPracticeFlow || this._quickPracticeFlow.route.id !== moduleRoute.id) {
             this._quickPracticeFlow?.destroy();
-            this._quickPracticeFlow = new QuickPracticeFlow(this, moduleRoute, uiLocale);
+            this._quickPracticeFlow = new QuickPracticeFlow(this, moduleRoute, uiLocale, this.quickPracticeModuleView.selectedModule);
           }
           this._quickPracticeFlow.locale = uiLocale;
           this._quickPracticeFlow.render();
@@ -2958,11 +2964,53 @@ class PageHome extends HTMLElement {
           : (uiLocale === 'es' ? 'Empezar' : 'Start')}</button>
       </div>` : '';
 
+    const map = quickMapEnabled() ? quickMapState(routes, this.quickPracticeProgress, routes.map((route, i) =>
+      (route.disponible !== false || premiumPlanUser) &&
+      (isDebug || i === 0 || getQuickPracticeRoutePercent(routes[i - 1]).unlockTone === 'good')
+    )) : null;
+    const mapCopy = (es, en) => uiLocale === 'es' ? es : en;
+    const wrapQuickRoute = (markup, index, current) => roadmapEnabled
+      ? `<div class="training-roadmap-item${current ? ' is-current' : ''}">
+          <div class="training-roadmap-marker" aria-hidden="true"><span>${index + 1}</span></div>
+          <div class="training-roadmap-content">${markup}</div>
+        </div>`
+      : markup;
+    const mapRoute = (route, i) => {
+      const entry = map.entries[i];
+      const expanded = map.open === i;
+      const action = entry.done ? mapCopy('Repasar', 'Review') : entry.started ? mapCopy('Seguir', 'Continue') : mapCopy('Empezar', 'Start');
+      const premium = route.disponible === false && !premiumPlanUser;
+      const attrs = `type="button" class="quick-practice-route-header" data-route-id="${escapeHtml(route.id)}" data-locked="${entry.unlocked ? 0 : 1}"`;
+      const cards = entry.unlocked ? route.modules.map((module, index) => {
+        const { tones, accessible } = entry.modules[index];
+        const word = module.sessions[0]?.speak?.spelling?.words?.[0];
+        const bars = tones.map(t => `<span class="quick-practice-module-indicator is-${t}"></span>`).join('');
+        const score = tones.filter(t => t !== 'unstarted').length;
+        return `<button ${attrs} data-module-index="${index}" ${accessible ? '' : 'disabled'}>
+          <img alt="" src="${escapeHtml(getPictogramAsset(word).src)}">
+          <span>${escapeHtml(getModuleTitle(module))}
+            <span class="quick-practice-module-indicators" role="img" aria-label="${score}/${tones.length} ${mapCopy('sesiones', 'sessions')}">${bars}</span>
+          </span>
+          <ion-icon aria-hidden="true" name="${accessible ? 'chevron-forward-outline' : 'lock-closed-outline'}"></ion-icon>
+        </button>`;
+      }).join('') : '';
+      return wrapQuickRoute(`<section class="qp-map-route" data-expanded="${expanded}">
+        <div class="qp-map-head">
+          <button ${entry.unlocked ? `type="button" data-map-toggle aria-expanded="${expanded}" aria-controls="qp-modules-${i}"` : attrs}>
+            <strong>${escapeHtml(getRouteTitle(route))}</strong>
+            <span>${escapeHtml(getRouteNote(route))}</span>
+            ${entry.unlocked ? '<ion-icon name="chevron-down-outline"></ion-icon>' : premium ? '<span class="route-premium-pill"><img src="assets/icons/premium-crown-lilac.png" alt="Premium"></span>' : '<ion-icon name="lock-closed-outline"></ion-icon>'}
+          </button>
+          ${entry.unlocked ? `<button ${attrs} data-map-action ${expanded ? '' : 'hidden'}>${action}</button>` : ''}
+        </div>
+        <div class="qp-map-modules" id="qp-modules-${i}" ${expanded ? '' : 'hidden'}>${cards}</div>
+      </section>`, i, expanded);
+    };
     const quickRoutesMarkup = `
       <section class="quick-practice-routes" aria-label="${modeLabels.routes}">
         ${dailyCardMarkup}
         <div class="quick-practice-route-list">
-          ${routes.map((route, routeIndex) => {
+          ${map ? routes.map(mapRoute).join('') : routes.map((route, routeIndex) => {
             const routeUnlocked = routeIndex === 0 || routeUnlockList[routeIndex] === true;
             const isPremiumLockedRoute = route.disponible === false && !premiumPlanUser;
             const modules = Array.isArray(route.modules) ? route.modules : [];
@@ -3023,12 +3071,7 @@ class PageHome extends HTMLElement {
                 ${moduleProgressMarkup}
               </div>
             `;
-            return roadmapEnabled
-              ? `<div class="training-roadmap-item${route.id === activeRoute.id ? ' is-current' : ''}">
-                  <div class="training-roadmap-marker" aria-hidden="true"><span>${routeIndex + 1}</span></div>
-                  <div class="training-roadmap-content">${routeMarkup}</div>
-                </div>`
-              : routeMarkup;
+            return wrapQuickRoute(routeMarkup, routeIndex, route.id === activeRoute.id);
           }).join('')}
         </div>
       </section>
@@ -3122,6 +3165,21 @@ class PageHome extends HTMLElement {
         setSelection({ routeId: route.id, moduleId: module.id, sessionId: session.id });
         this.render();
       });
+      this.querySelectorAll('[data-map-toggle]').forEach(toggle => {
+        toggle.addEventListener('click', () => {
+          const opening = toggle.getAttribute('aria-expanded') !== 'true';
+          this.querySelectorAll('[data-map-toggle]').forEach(item => {
+            const expanded = opening && item === toggle;
+            const section = item.closest('.qp-map-route');
+            section.dataset.expanded = String(expanded);
+            if (opening) section.closest('.training-roadmap-item')?.classList.toggle('is-current', expanded);
+            item.setAttribute('aria-expanded', String(expanded));
+            section.querySelector('[data-map-action]').hidden = !expanded;
+            section.querySelector('.qp-map-modules').hidden = !expanded;
+          });
+          toggle.scrollIntoView({ block: 'nearest' });
+        });
+      });
       this.querySelectorAll('.quick-practice-route-header').forEach((button) => {
         button.addEventListener('click', () => {
           const routeIndex = routes.findIndex((item) => item.id === button.dataset.routeId);
@@ -3135,7 +3193,9 @@ class PageHome extends HTMLElement {
           const firstIncompleteModuleIndex = modules.findIndex((module) =>
             (module.sessions || []).some((session) => !this.quickPracticeProgress[`${route.id}:${session.id}`]?.completed)
           );
-          const moduleIndex = firstIncompleteModuleIndex >= 0 ? firstIncompleteModuleIndex : 0;
+          const selectedModule = button.hasAttribute('data-module-index') ? Number(button.dataset.moduleIndex) : undefined;
+          if (selectedModule !== undefined && !map?.entries[routeIndex].modules[selectedModule]?.accessible) return;
+          const moduleIndex = selectedModule ?? Math.max(0, firstIncompleteModuleIndex);
           const module = modules[moduleIndex];
           const sessions = Array.isArray(module?.sessions) ? module.sessions : [];
           const firstIncompleteSessionIndex = sessions.findIndex((session) =>
@@ -3146,7 +3206,7 @@ class PageHome extends HTMLElement {
           if (!module || !session) return;
           this._quickPracticeFlow?.destroy();
           this._quickPracticeFlow = null;
-          this.quickPracticeModuleView = { routeId: route.id, moduleIndex, sessionIndex, v7: true };
+          this.quickPracticeModuleView = { routeId: route.id, moduleIndex, sessionIndex, selectedModule, v7: true };
           this._suppressNextHomeSelectionRender = true;
           setSelection({ routeId: route.id, moduleId: module.id, sessionId: session.id });
           this.render();

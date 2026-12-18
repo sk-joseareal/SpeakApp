@@ -16,9 +16,14 @@ export function setQuickMapArt(style) {
   localStorage.setItem(ART_KEY, artStyles.includes(style) ? style : 'words');
   window.dispatchEvent(new Event(QUICK_MAP_CHANGED));
 }
+const illustratedModules = {
+  route1: ['module-1', 'module-2', 'module-3', 'module-4'],
+  route2: ['module-5', 'module-6', 'module-7', 'module-8'],
+  route3: ['module-9', 'module-10', 'module-11', 'module-12']
+};
 export function moduleIllustration(routeId, moduleId, fallback) {
   const style = quickMapArt();
-  if (style === 'words' || routeId !== 'route1' || !/^module-[1-4]$/.test(moduleId)) return fallback;
+  if (style === 'words' || !illustratedModules[routeId]?.includes?.(moduleId)) return fallback;
   return `assets/quick-practice/modules/${style}-${moduleId}.webp`;
 }
 

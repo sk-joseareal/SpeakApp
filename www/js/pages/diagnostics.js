@@ -26,7 +26,7 @@ import {
   getTrainingDataLoadInfo
 } from '../data/training-data.js';
 import { ensureReferenceData, getLocalizedMapField, getReferenceCourses } from '../data/reference-data.js';
-import { quickMapEnabled, setQuickMapEnabled, quickMapArt, setQuickMapArt } from '../quick-map.js?v=2';
+import { quickMapEnabled, setQuickMapEnabled, quickMapArt, setQuickMapArt } from '../quick-map.js?v=3';
 import { extraEnabled, setExtraEnabled } from '../quick-round.js';
 import { isDailyChallengeEnabled, setDailyChallengeEnabled, resetDailyChallenge } from '../daily-challenge.js';
 import { getAnalyticsDiagnostics, refreshAnalyticsConsent, trackAnalyticsEvent } from '../analytics.js';
@@ -730,7 +730,7 @@ class PageDiagnostics extends HTMLElement {
             </div>
             <div class="diag-debug-toggle" style="margin-top: 10px;">
               <div class="diag-debug-text">
-                <label for="diag-map-art" class="diag-debug-title">Ilustraciones de Sonidos esenciales</label>
+                <label for="diag-map-art" class="diag-debug-title">Ilustraciones de los módulos</label>
                 <div class="diag-debug-sub">Solo en la nueva vista de Práctica rápida.</div>
               </div>
               <select id="diag-map-art" class="diag-select" style="max-width: 46%">

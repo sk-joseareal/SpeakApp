@@ -160,3 +160,27 @@ for (const extra of [true,false]) test('manual module review preserves resume an
   assert.equal(review.moduleIndex, 1);
   assert.equal(review.sessionIndex, 3);
 });
+
+test('module illustrations default to words and both optional sets cover every route', () => {
+  let style;
+  const { moduleIllustration } = vm.runInNewContext(
+    fs.readFileSync(path.join(root, 'js/quick-map.js'), 'utf8').replace(/^export /gm, '') + '\n({moduleIllustration})',
+    { localStorage: { getItem: () => style } }
+  );
+  const { routes } = require('../www/js/data/training-data.json');
+  const files = new Set();
+  for (const route of routes) {
+    for (const id of route.moduleIds) {
+      style = null;
+      assert.equal(moduleIllustration(route.id, id, 'word'), 'word');
+      for (style of ['objects', 'mascot']) {
+        const src = moduleIllustration(route.id, id, 'word');
+        assert.equal(src, `assets/quick-practice/modules/${style}-${id}.webp`);
+        assert.equal(fs.readFileSync(path.join(root, src)).toString('ascii', 8, 12), 'WEBP');
+        files.add(src);
+      }
+    }
+  }
+  assert.equal(files.size, 24);
+  assert.equal(moduleIllustration('route3', 'module-13', 'word'), 'word');
+});

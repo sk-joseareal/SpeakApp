@@ -26,7 +26,7 @@ import {
   getTrainingDataLoadInfo
 } from '../data/training-data.js';
 import { ensureReferenceData, getLocalizedMapField, getReferenceCourses } from '../data/reference-data.js';
-import { quickMapEnabled, setQuickMapEnabled } from '../quick-map.js';
+import { quickMapEnabled, setQuickMapEnabled, quickMapArt, setQuickMapArt } from '../quick-map.js?v=2';
 import { extraEnabled, setExtraEnabled } from '../quick-round.js';
 import { isDailyChallengeEnabled, setDailyChallengeEnabled, resetDailyChallenge } from '../daily-challenge.js';
 import { getAnalyticsDiagnostics, refreshAnalyticsConsent, trackAnalyticsEvent } from '../analytics.js';
@@ -727,6 +727,17 @@ class PageDiagnostics extends HTMLElement {
                 <div class="diag-debug-sub">Despliega las rutas para elegir módulos y repasar los ya completados.</div>
               </div>
               <ion-toggle id="diag-quick-map" aria-label="Nueva vista de Práctica rápida" ${quickMapEnabled() ? 'checked' : ''}></ion-toggle>
+            </div>
+            <div class="diag-debug-toggle" style="margin-top: 10px;">
+              <div class="diag-debug-text">
+                <label for="diag-map-art" class="diag-debug-title">Ilustraciones de Sonidos esenciales</label>
+                <div class="diag-debug-sub">Solo en la nueva vista de Práctica rápida.</div>
+              </div>
+              <select id="diag-map-art" class="diag-select" style="max-width: 46%">
+                <option value="words" ${quickMapArt() === 'words' ? 'selected' : ''}>Palabras</option>
+                <option value="objects" ${quickMapArt() === 'objects' ? 'selected' : ''}>A · Objetos</option>
+                <option value="mascot" ${quickMapArt() === 'mascot' ? 'selected' : ''}>B · Mascota</option>
+              </select>
             </div>
             <div class="diag-debug-toggle" style="margin-top: 10px;">
               <div class="diag-debug-text">
@@ -5048,6 +5059,7 @@ class PageDiagnostics extends HTMLElement {
         event && event.detail ? event.detail.checked : systemBottomInsetDebugToggleEl.checked;
       updateSystemBottomInsetDebugUi(setSystemBottomInsetDebugEnabled(checked));
     });
+    this.querySelector('#diag-map-art')?.addEventListener('change', event => setQuickMapArt(event.target.value));
     this.querySelector('#diag-quick-map')?.addEventListener('ionChange', event => setQuickMapEnabled(event.detail.checked));
     this.querySelector('#diag-quick-extra')?.addEventListener('ionChange', event => setExtraEnabled(event.detail.checked));
     this.querySelector('#diag-daily-challenge-toggle')?.addEventListener('ionChange', (event) => {

@@ -6,6 +6,22 @@ export function setQuickMapEnabled(enabled) {
   if (typeof window !== 'undefined') window.dispatchEvent(new Event(QUICK_MAP_CHANGED));
 }
 
+const ART_KEY = 'appv5:quick-map-art';
+const artStyles = ['objects', 'mascot'];
+export function quickMapArt() {
+  const style = localStorage.getItem(ART_KEY);
+  return artStyles.includes(style) ? style : 'words';
+}
+export function setQuickMapArt(style) {
+  localStorage.setItem(ART_KEY, artStyles.includes(style) ? style : 'words');
+  window.dispatchEvent(new Event(QUICK_MAP_CHANGED));
+}
+export function moduleIllustration(routeId, moduleId, fallback) {
+  const style = quickMapArt();
+  if (style === 'words' || routeId !== 'route1' || !/^module-[1-4]$/.test(moduleId)) return fallback;
+  return `assets/quick-practice/modules/${style}-${moduleId}.webp`;
+}
+
 export function quickMapState(routes, progress, unlocked) {
   const entries = routes.map((route, i) => {
     let available = unlocked[i];

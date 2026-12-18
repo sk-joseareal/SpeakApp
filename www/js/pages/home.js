@@ -16,7 +16,7 @@ import {
 import { goToSpeak } from '../nav.js';
 import { getSpeakSessionAudioPayload } from '../data/speak-audio.js';
 import { getPictogramAsset } from '../data/pictogram-images.js?v=3bf8a42d3cff';
-import { QUICK_MAP_CHANGED, quickMapEnabled, quickMapState } from '../quick-map.js';
+import { QUICK_MAP_CHANGED, quickMapEnabled, quickMapState, moduleIllustration } from '../quick-map.js?v=2';
 import { QuickPracticeFlow } from '../quick-practice-flow.js?v=34';
 import {
   getAppCopyNarrationPayload,
@@ -2987,7 +2987,7 @@ class PageHome extends HTMLElement {
         const bars = tones.map(t => `<span class="quick-practice-module-indicator is-${t}"></span>`).join('');
         const score = tones.filter(t => t !== 'unstarted').length;
         return `<button ${attrs} data-module-index="${index}" ${accessible ? '' : 'disabled'}>
-          <img alt="" src="${escapeHtml(getPictogramAsset(word).src)}">
+          <img alt="" src="${escapeHtml(moduleIllustration(route.id, module.id, getPictogramAsset(word).src))}">
           <span>${escapeHtml(getModuleTitle(module))}
             <span class="quick-practice-module-indicators" role="img" aria-label="${score}/${tones.length} ${mapCopy('sesiones', 'sessions')}">${bars}</span>
           </span>

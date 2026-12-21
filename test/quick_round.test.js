@@ -72,7 +72,8 @@ for (const replay of [true, false]) test('optional rounds and last review, repla
   assert.doesNotMatch(screen.innerHTML, /data-qp7="more"/);
   setExtraEnabled(true);
   flow.selectSession(1);
-  assert.match(screen.innerHTML, /0 de 16 palabras practicadas/);
+  assert.equal(flow.extra.discovered, 0);
+  assert.doesNotMatch(screen.innerHTML, /palabras practicadas/);
   play(flow);
   assert.doesNotMatch(screen.innerHTML, /palabras practicadas|Toca para repasar/);
   assert.match(screen.innerHTML, /data-qp7="next".*Siguiente:.*name="arrow-forward".*data-qp7="more".*name="refresh".*Practicar 4 más/s);
@@ -85,11 +86,14 @@ for (const replay of [true, false]) test('optional rounds and last review, repla
   assert.equal(flow.extra.discovered, 8);
   assert.equal(flow.extra.state.stats[flow.words[flow.order[0]]].errors, 1);
   flow.selectSession(2);
-  assert.match(screen.innerHTML, /0 de 16 palabras practicadas/);
+  assert.equal(flow.extra.discovered, 0);
+  assert.doesNotMatch(screen.innerHTML, /palabras practicadas/);
   flow.selectSession(1);
-  assert.match(screen.innerHTML, /8 de 16 palabras practicadas/);
+  assert.equal(flow.extra.discovered, 8);
+  assert.doesNotMatch(screen.innerHTML, /palabras practicadas/);
   flow.answer(flow.order[0]);
-  assert.match(screen.innerHTML, /9 de 16 palabras practicadas/);
+  assert.equal(flow.extra.discovered, 9);
+  assert.doesNotMatch(screen.innerHTML, /palabras practicadas/);
   for (const index of [0,2,3]) {
     flow.nextSound();
     assert.equal(flow.sessionIndex, index);
@@ -116,9 +120,9 @@ for (const replay of [true, false]) test('optional rounds and last review, repla
   assert.doesNotMatch(screen.innerHTML, /Terminar por hoy/);
 });
 
-test('module picker is opt-in and uses completed sessions, not perfect scores, to unlock', () => {
+test('module picker defaults to enabled and uses completed sessions, not perfect scores, to unlock', () => {
   const { quickMapEnabled, setQuickMapEnabled, quickMapState } = setup();
-  assert.equal(quickMapEnabled(), false);
+  assert.equal(quickMapEnabled(), true);
   setQuickMapEnabled(true);
   assert.equal(quickMapEnabled(), true);
   const routes = ['a','b'].map(id => ({ id, modules: [0,4].map(i => ({ sessions: sessions.slice(i,i+4) })) }));

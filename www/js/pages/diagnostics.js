@@ -1,3 +1,4 @@
+import { mascotEnabled, setMascotEnabled } from '../mascot-pilot.js?v=3';
 import { ensureInitialHash } from '../nav.js';
 import {
   addNotification,
@@ -26,7 +27,7 @@ import {
   getTrainingDataLoadInfo
 } from '../data/training-data.js';
 import { ensureReferenceData, getLocalizedMapField, getReferenceCourses } from '../data/reference-data.js';
-import { quickMapEnabled, setQuickMapEnabled, quickMapArt, setQuickMapArt } from '../quick-map.js?v=3';
+import { quickMapEnabled, setQuickMapEnabled, quickMapArt, setQuickMapArt } from '../quick-map.js?v=4';
 import { extraEnabled, setExtraEnabled } from '../quick-round.js';
 import { isDailyChallengeEnabled, setDailyChallengeEnabled, resetDailyChallenge } from '../daily-challenge.js';
 import { getAnalyticsDiagnostics, refreshAnalyticsConsent, trackAnalyticsEvent } from '../analytics.js';
@@ -723,7 +724,7 @@ class PageDiagnostics extends HTMLElement {
             </div>
             <div class="diag-debug-toggle" style="margin-top: 10px;">
               <div class="diag-debug-text">
-                <div class="diag-debug-title">Nueva vista de Práctica rápida (piloto)</div>
+                <div class="diag-debug-title">Nueva vista de Práctica rápida</div>
                 <div class="diag-debug-sub">Despliega las rutas para elegir módulos y repasar los ya completados.</div>
               </div>
               <ion-toggle id="diag-quick-map" aria-label="Nueva vista de Práctica rápida" ${quickMapEnabled() ? 'checked' : ''}></ion-toggle>
@@ -745,6 +746,13 @@ class PageDiagnostics extends HTMLElement {
                 <div class="diag-debug-sub">Cuatro palabras al azar y rondas adicionales. El historial de palabras se guarda en este dispositivo. Se aplica al empezar la próxima partida.</div>
               </div>
               <ion-toggle id="diag-quick-extra" aria-label="Práctica rápida ampliada" ${extraEnabled() ? 'checked' : ''}></ion-toggle>
+            </div>
+            <div class="diag-debug-toggle" style="margin-top: 10px;">
+              <div class="diag-debug-text">
+                <div class="diag-debug-title">Mascota animada A1 (piloto)</div>
+                <div class="diag-debug-sub">Activa los gestos en las cabeceras y en Práctica rápida. Solo en este dispositivo.</div>
+              </div>
+              <ion-toggle id="diag-a1" aria-label="Mascota animada A1" ${mascotEnabled() ? 'checked' : ''}></ion-toggle>
             </div>
             <div class="diag-debug-toggle" style="margin-top: 10px;">
               <div class="diag-debug-text">
@@ -5062,6 +5070,7 @@ class PageDiagnostics extends HTMLElement {
     this.querySelector('#diag-map-art')?.addEventListener('change', event => setQuickMapArt(event.target.value));
     this.querySelector('#diag-quick-map')?.addEventListener('ionChange', event => setQuickMapEnabled(event.detail.checked));
     this.querySelector('#diag-quick-extra')?.addEventListener('ionChange', event => setExtraEnabled(event.detail.checked));
+    this.querySelector('#diag-a1')?.addEventListener('ionChange', e => setMascotEnabled(e.detail.checked));
     this.querySelector('#diag-daily-challenge-toggle')?.addEventListener('ionChange', (event) => {
       const checked = event && event.detail ? event.detail.checked : false;
       setDailyChallengeEnabled(checked);

@@ -16375,8 +16375,6 @@ page-speak.is-sheet-entering .speak-sheet {
 .qp7-review.qp7-expanded .qp7-grid { min-height: 200px; }
 .qp7-expanded .qp7-tile img { min-height: 0; }
 .qp7-expanded .qp7-tile strong { max-width: 100%; overflow-wrap: anywhere; }
-.qp7-status .qp7-feedback { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
-.qp7-feedback small { font-size: 12px; color: #53617b; font-variant-numeric: tabular-nums; }
 
 /* Quick Practice module picker */
 .qp-map-route [hidden] { display: none; }

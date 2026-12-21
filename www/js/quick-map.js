@@ -1,5 +1,5 @@
 const KEY = 'appv5:quick-map-enabled';
-export const quickMapEnabled = () => localStorage.getItem(KEY) === '1';
+export const quickMapEnabled = () => localStorage.getItem(KEY) !== '0';
 export const QUICK_MAP_CHANGED = 'app:quick-map-changed';
 export function setQuickMapEnabled(enabled) {
   localStorage.setItem(KEY, enabled ? '1' : '0');

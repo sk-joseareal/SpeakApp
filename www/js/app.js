@@ -8,14 +8,16 @@ import { setupInterstitialAds } from './interstitial-ads.js';
 import { trackAnalyticsEvent, trackAnalyticsScreen } from './analytics.js';
 import './push-navigation.js';
 import './pages/onboarding.js';
-import './pages/home.js?v=50';
+import './pages/home.js?v=51';
 import './pages/reference.js?v=16';
 import './pages/speak.js?v=3';
 import './pages/profile.js';
 import './pages/chat.js';
 import './pages/free-ride.js';
 import './pages/tabs.js?v=2';
-import './pages/diagnostics.js?v=7';
+import './pages/diagnostics.js?v=11';
+import { initMascotPilot } from './mascot-pilot.js?v=3';
+initMascotPilot();
 import './pages/login.js';
 import './pages/notifications.js';
 

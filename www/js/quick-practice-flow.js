@@ -439,7 +439,6 @@ export class QuickPracticeFlow {
       return `<button type="button" class="qp7-chip${tone ? ` ${tone}` : ''}${index === this.sessionIndex ? ' is-active' : ''}" data-qp7="session" data-index="${index}" aria-pressed="${index === this.sessionIndex}" style="--qp7-progress:${progress * 100}%">${escapeHtml(focus)}${completed ? ' ✓' : ''}</button>`;
     }).join('');
     const header = `<header class="qp7-header"><button type="button" data-qp7="exit" aria-label="${this.copy('Salir', 'Exit')}"><ion-icon name="close"></ion-icon></button><div class="qp7-header-center"><strong>${escapeHtml(name)}</strong><small class="qp7-session-label">${this.phase === 'intro' ? this.copy('Practica', 'Practise') : this.copy('Practicando', 'Practising')} <span>${escapeHtml(this.soundLabel())}</span></small><div class="qp7-chips">${chips}</div></div></header>`;
-    const practiceCount = this.extra ? `${this.extra.discovered} ${this.copy('de', 'of')} ${this.extra.pool.length} ${this.copy('palabras practicadas', 'words practised')}` : '';
     let body = '';
     if (this.phase === 'intro') {
       const continuing = this.modules.some(module =>
@@ -458,7 +457,7 @@ export class QuickPracticeFlow {
       const statusIcon = status === 'ready'
         ? '<span class="qp7-status-dots" aria-hidden="true"><i></i><i></i><i></i></span>'
         : `<ion-icon name="${status === 'correct' ? 'checkmark' : status === 'wrong' ? 'close' : 'volume-high'}" aria-hidden="true"></ion-icon>`;
-      body = `<main class="qp7-panel qp7-game"><div class="qp7-grid">${this.words.map((word, index) => this.tile(word, index)).join('')}</div><button class="qp7-listen${this.playing ? ' is-playing' : ''}" type="button" data-qp7="listen" aria-label="${this.copy('Oír otra vez', 'Listen again')}"${this.playing || this.activeMark?.correct ? ' disabled' : ''}><span class="qp7-listen-disc"><ion-icon name="volume-high" aria-hidden="true"></ion-icon></span><span>${this.copy('Escuchar', 'Listen')}</span></button><div class="qp7-status is-${status}" role="status" aria-live="polite"><span class="qp7-status-icon">${statusIcon}</span>${practiceCount ? `<div class="qp7-feedback"><strong>${escapeHtml(message)}</strong><small>${practiceCount}</small></div>` : `<strong>${escapeHtml(message)}</strong>`}</div></main>`;
+      body = `<main class="qp7-panel qp7-game"><div class="qp7-grid">${this.words.map((word, index) => this.tile(word, index)).join('')}</div><button class="qp7-listen${this.playing ? ' is-playing' : ''}" type="button" data-qp7="listen" aria-label="${this.copy('Oír otra vez', 'Listen again')}"${this.playing || this.activeMark?.correct ? ' disabled' : ''}><span class="qp7-listen-disc"><ion-icon name="volume-high" aria-hidden="true"></ion-icon></span><span>${this.copy('Escuchar', 'Listen')}</span></button><div class="qp7-status is-${status}" role="status" aria-live="polite"><span class="qp7-status-icon">${statusIcon}</span><strong>${escapeHtml(message)}</strong></div></main>`;
     } else if (this.phase === 'review') {
       const destination = this.getReviewDestination();
       const nextLabel = destination.type === 'session'

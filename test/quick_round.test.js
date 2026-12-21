@@ -13,17 +13,17 @@ function setup() {
     getSpeakSessionAudioPayload() {}, getLocalizedContentField() {},
     getPictogramAsset: () => ({}), console
   };
-  const code = ['data/quick-pools', 'data/quick-practice-audio', 'quick-round', 'quick-map', 'quick-practice-flow']
+  const code = ['data/quick-sounds', 'data/quick-pools', 'data/quick-practice-audio', 'quick-round', 'quick-map', 'quick-practice-flow']
     .map(name => fs.readFileSync(path.join(root, 'js', name+'.js'), 'utf8'))
     .join('\n').replace(/^import .*$/gm, '').replace(/^export /gm, '');
-  return vm.runInNewContext(code + '\n({QuickPracticeFlow, QuickRound, quickPools, quickCards, quickPracticeAudio, setExtraEnabled, quickMapState, quickMapEnabled, setQuickMapEnabled})', context);
+  return vm.runInNewContext(code + '\n({practiceWords, quickSoundPattern, QuickPracticeFlow, QuickRound, quickPools, quickCards, quickPracticeAudio, setExtraEnabled, quickMapState, quickMapEnabled, setQuickMapEnabled})', context);
 }
 
 test('every word has a packaged illustration and EN recording, and cycles before repeating', () => {
-  const { QuickRound, quickPools, quickCards, quickPracticeAudio } = setup();
+  const { practiceWords, QuickRound, quickPools, quickCards, quickPracticeAudio } = setup();
   const en = require('../www/data/speak-audio.json').locales.en;
   for (const session of sessions) {
-    const pool = quickPools[session.id];
+    const pool = practiceWords(session.id, quickPools[session.id]);
     const seen = new Set();
     let last = [];
     for (let i = 0; i < 6; i++) {
@@ -69,12 +69,14 @@ for (const replay of [true, false]) test('optional rounds and last review, repla
   flow.playWord = () => {};
   flow.startSession();
   assert.deepEqual(flow.words, sessions[0].speak.spelling.words);
-  assert.doesNotMatch(screen.innerHTML, /qp7-more/);
+  assert.doesNotMatch(screen.innerHTML, /data-qp7="more"/);
   setExtraEnabled(true);
   flow.selectSession(1);
   assert.match(screen.innerHTML, /0 de 16 palabras practicadas/);
   play(flow);
-  assert.match(screen.innerHTML, /4 de 16 palabras practicadas/);
+  assert.doesNotMatch(screen.innerHTML, /palabras practicadas|Toca para repasar/);
+  assert.match(screen.innerHTML, /data-qp7="next".*Siguiente:.*name="arrow-forward".*data-qp7="more".*name="refresh".*Practicar 4 más/s);
+  assert.match(screen.innerHTML, /class="qp7-sound"/);
   assert.match(screen.innerHTML, /Practicar 4 más/);
   assert.equal(flow.getReviewDestination().sessionIndex, 0);
   flow.onClick({ target: { closest: () => ({ dataset: { qp7: 'more' } }) } });
@@ -100,6 +102,7 @@ for (const replay of [true, false]) test('optional rounds and last review, repla
   play(flow);
   flow.nextSound();
   assert.equal(flow.phase, 'summary');
+  assert.match(screen.innerHTML, /Seguir.*Terminar por hoy/s);
   setExtraEnabled(false);
   flow.nextModule();
   assert.equal(flow.moduleIndex, 1);
@@ -109,6 +112,8 @@ for (const replay of [true, false]) test('optional rounds and last review, repla
     if (i<3) flow.nextSound();
   }
   assert.equal(flow.phase, 'summary');
+  assert.match(screen.innerHTML, /Volver a las rutas/);
+  assert.doesNotMatch(screen.innerHTML, /Terminar por hoy/);
 });
 
 test('module picker is opt-in and uses completed sessions, not perfect scores, to unlock', () => {
@@ -183,4 +188,31 @@ test('module illustrations default to words and both optional sets cover every r
   }
   assert.equal(files.size, 24);
   assert.equal(moduleIllustration('route3', 'module-13', 'word'), 'word');
+});
+
+test('review spellings cover all pools and the original words by session', () => {
+  const { practiceWords, quickPools, quickSoundPattern, QuickPracticeFlow } = setup();
+  const exceptions = [];
+  let count = 0;
+  for (const { id, speak } of sessions) {
+    const pool = practiceWords(id, quickPools[id]);
+    const original = Object.getOwnPropertyDescriptor(QuickPracticeFlow.prototype, 'originalWords').get.call({session:{id,speak}});
+    assert.equal(original.length, 4);
+    assert.ok(original.every(word => pool.includes(word)));
+    if (id === 'session-31') assert.ok(original.includes('HAT') && !pool.includes('HEART'));
+    if (id === 'session-45') assert.ok(original.includes('EGGS') && !pool.includes('EXPERT'));
+    for (const word of pool) {
+      const pattern = quickSoundPattern(id, word);
+      assert.equal(pattern?.toUpperCase(), word, id + ' ' + word);
+      if (!/[A-Z]/.test(pattern)) exceptions.push(id + ':' + word);
+      const html = QuickPracticeFlow.prototype.reviewWord.call({session:{id}},word);
+      assert.equal(html.replace(/<[^>]*>/g,''), word);
+      count++;
+    }
+  }
+  assert.equal(count, 744);
+  assert.deepEqual(exceptions, []);
+  for (const [n, spelling] of [[1,'PaPer'],[1,'haPPy'],[5,'hAppy'],[17,'PHone'],[16,'EAt'],[35,'speCIal'],[36,'waTCH'],[4,'Tooth'],[33,'tooTH'],[19,'biCycle']]) {
+    assert.equal(quickSoundPattern('session-'+n,spelling),spelling);
+  }
 });

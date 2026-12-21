@@ -1,3 +1,4 @@
+import { quickSoundPattern, practiceWords } from './data/quick-sounds.js?v=2';
 import { QuickRound, extraEnabled } from './quick-round.js';
 import { quickPools, quickCards } from './data/quick-pools.js';
 import { quickPracticeAudio } from './data/quick-practice-audio.js';
@@ -67,7 +68,7 @@ export class QuickPracticeFlow {
   get sessions() { return Array.isArray(this.module?.sessions) ? this.module.sessions : []; }
   get session() { return this.sessions[this.sessionIndex]; }
   get words() { return this.extra?.words ?? this.originalWords; }
-  get originalWords() { return Array.isArray(this.session?.speak?.spelling?.words) ? this.session.speak.spelling.words.slice(0, 4) : []; }
+  get originalWords() { return Array.isArray(this.session?.speak?.spelling?.words) ? practiceWords(this.session.id, this.session.speak.spelling.words.slice(0, 4)) : []; }
   copy(es, en) { return this.isSpanish ? es : en; }
   localized(item, field) { return getLocalizedContentField(item, field, this.locale) || ''; }
   progress(session = this.session) { return this.home.quickPracticeProgress[`${this.route.id}:${session?.id}`]; }
@@ -196,7 +197,7 @@ export class QuickPracticeFlow {
     this.clearTimer();
     this.stopAudio();
     if (from !== 'more') this.saveResumePoint();
-    const pool = extraEnabled() && quickPools[this.session?.id];
+    const pool = extraEnabled() && practiceWords(this.session?.id, quickPools[this.session?.id]);
     this.extra = pool && pool.length >= 8 && this.originalWords.every(word => pool.includes(word.toUpperCase()))
       ? new QuickRound(pool, this.home.getQuickPracticeAuth?.()?.id || '', this.session.id, this.home._quickPracticeResetAt || 0)
       : null;
@@ -373,8 +374,18 @@ export class QuickPracticeFlow {
     this.home.render();
   }
 
+  reviewWord(word) {
+    const pattern = quickSoundPattern(this.session.id, word);
+    if (!pattern) return escapeHtml(word);
+    return pattern.replace(/[A-Z]+|[a-z]+/g, (part, offset) => {
+      const text = escapeHtml(word.slice(offset, offset + part.length));
+      return part === part.toUpperCase() ? `<b class="qp7-sound">${text}</b>` : text;
+    });
+  }
+
   tile(word, index, review = false) {
-    const asset = this.extra ? quickCards[word] : getPictogramAsset(word);
+    const replaced = word !== this.session?.speak?.spelling?.words?.[index];
+    const asset = (this.extra || replaced) && quickCards[word] || getPictogramAsset(word);
     const spelling = this.session?.speak?.spelling || {};
     const translated = Array.isArray(spelling.words_es) ? spelling.words_es[index] : '';
     const meaning = String((this.isSpanish && (asset.meaning || translated)) || (this.isSpanish ? word : asset.meaning || translated) || word).trim();
@@ -388,7 +399,7 @@ export class QuickPracticeFlow {
     return `<button class="qp7-tile${review ? ' is-review-tile' : ''}${wrong ? ' is-wrong' : ''}${correct ? ' is-correct' : ''}${this.playing ? ' is-muted' : ''}" type="button" data-qp7="${review ? 'review-word' : 'answer'}" data-index="${index}" aria-label="${escapeHtml(label)}"${!review && (this.playing || this.activeMark?.correct || wrong) ? ' disabled' : ''}>
       ${selected || wrong ? `<span class="qp7-tile-mark" aria-hidden="true"><ion-icon name="${correct ? 'checkmark' : 'close'}"></ion-icon></span>` : ''}
       ${hasImage ? `<img src="${escapeHtml(asset.src)}" alt="" data-legacy-src="${escapeHtml(asset.legacySrc)}">` : `<span class="qp7-meaning">${escapeHtml(meaning)}</span>`}
-      ${review ? `<strong>${escapeHtml(word)}</strong><small>${escapeHtml(meaning)}</small><ion-icon class="qp7-review-speaker" name="volume-high" aria-hidden="true"></ion-icon>` : correct ? `<strong>${escapeHtml(word)}</strong>` : ''}
+      ${review ? `<strong>${this.reviewWord(word)}</strong><small>${escapeHtml(meaning)}</small><ion-icon class="qp7-review-speaker" name="volume-high" aria-hidden="true"></ion-icon>` : correct ? `<strong>${escapeHtml(word)}</strong>` : ''}
     </button>`;
   }
 
@@ -457,11 +468,22 @@ export class QuickPracticeFlow {
           : destination.type === 'module'
             ? `${this.copy('Siguiente módulo:', 'Next module:')} ${this.localized(this.modules[destination.moduleIndex], 'title')}`
             : this.copy('Volver a las rutas', 'Back to routes');
-      const more = this.extra ? `<div class="qp7-more">
-        <span>${practiceCount}</span>
-        <button type="button" data-qp7="more">${this.copy('Practicar 4 más', 'Practise 4 more')}</button>
-      </div>` : '';
-      body = `<main class="qp7-panel qp7-review${more ? ' qp7-expanded' : ''}"><div class="qp7-review-heading"><button type="button" class="qp7-review-audio" data-qp7="review-sound" aria-label="${escapeHtml(this.copy(`Escuchar ${this.soundLabel()}`, `Play ${this.soundLabel()}`))}"><ion-icon name="volume-high" aria-hidden="true"></ion-icon></button><h1>${escapeHtml(this.soundLabel())}</h1></div><p class="qp7-hint">${this.copy('Toca para repasar', 'Tap to review')}</p><div class="qp7-grid">${this.words.map((word, index) => this.tile(word, index, true)).join('')}</div>${more}<button type="button" class="qp7-primary" data-qp7="next"><span>${escapeHtml(nextLabel)}</span></button></main>`;
+      const more = this.extra ? `<button type="button" class="qp7-secondary" data-qp7="more">
+        <ion-icon name="refresh" aria-hidden="true"></ion-icon>
+        <span>${this.copy('Practicar 4 más', 'Practise 4 more')}</span>
+      </button>` : '';
+      body = `<main class="qp7-panel qp7-review${more ? ' qp7-expanded' : ''}">
+        <div class="qp7-review-heading">
+          <button type="button" class="qp7-review-audio" data-qp7="review-sound" aria-label="${escapeHtml(this.copy(`Escuchar ${this.soundLabel()}`, `Play ${this.soundLabel()}`))}"><ion-icon name="volume-high" aria-hidden="true"></ion-icon></button>
+          <h1>${escapeHtml(this.soundLabel())}</h1>
+        </div>
+        <div class="qp7-grid">${this.words.map((word, index) => this.tile(word, index, true)).join('')}</div>
+        <button type="button" class="qp7-primary" data-qp7="next">
+          <span>${escapeHtml(nextLabel)}</span>
+          <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+        </button>
+        ${more}
+      </main>`;
     } else {
       const total = this.sessions.reduce((sum, session) => sum + (Number(this.progress(session)?.firstTry) || 0), 0);
       const max = this.sessions.reduce((sum, session) => sum + Math.min(4, session?.speak?.spelling?.words?.length || 0), 0);
@@ -474,7 +496,7 @@ export class QuickPracticeFlow {
         const scoreTotal = Math.min(4, session?.speak?.spelling?.words?.length || 0);
         const perfect = scoreTotal > 0 && score >= scoreTotal;
         return `<div class="qp7-result${perfect ? ' is-good' : ' is-okay'}"><ion-icon name="${perfect ? 'checkmark-circle' : 'alert-circle'}"></ion-icon><span>${escapeHtml(this.soundLabel(session))}</span><strong>${score}/${scoreTotal}</strong></div>`;
-      }).join('')}</div>${hasNextModule ? `<p class="qp7-next-module">${this.copy('Siguiente módulo', 'Next module')}<strong>${escapeHtml(nextModuleName)}</strong></p>` : ''}<div class="qp7-actions"><button type="button" class="qp7-primary" data-qp7="next-module">${hasNextModule ? this.copy('Seguir', 'Continue') : this.copy('Volver a las rutas', 'Back to routes')}</button><button type="button" class="qp7-secondary" data-qp7="exit">${this.copy('Terminar por hoy', 'Finish for today')}</button></div></main>`;
+      }).join('')}</div>${hasNextModule ? `<p class="qp7-next-module">${this.copy('Siguiente módulo', 'Next module')}<strong>${escapeHtml(nextModuleName)}</strong></p>` : ''}<div class="qp7-actions"><button type="button" class="qp7-primary" data-qp7="next-module">${hasNextModule ? this.copy('Seguir', 'Continue') : this.copy('Volver a las rutas', 'Back to routes')}</button>${hasNextModule ? `<button type="button" class="qp7-secondary" data-qp7="exit">${this.copy('Terminar por hoy', 'Finish for today')}</button>` : ''}</div></main>`;
     }
     screen.classList.toggle('is-intro', this.phase === 'intro');
     screen.classList.toggle('is-game', this.phase === 'game');

@@ -11621,7 +11621,6 @@ page-home.qp7-active > ion-content.qp7-content { flex: 1 1 0; height: 0; min-hei
 .qp7-review-audio ion-icon { font-size: 20px; }
 .qp7-review-heading h1 { color: #20283d; font-size: clamp(22px, 3.4vh, 28px); font-weight: 900; }
 .qp7-review-score { align-self: center; padding: 5px 14px; border-radius: 20px; background: #fff0df; color: #a94e00; font-weight: 800; }
-.qp7-review .qp7-hint { color: #758099; font-size: 13px; }
 .qp7-review-speaker { position: absolute; top: 9px; right: 9px; color: #3267e9; }
 .qp7-review .qp7-tile img { height: min(156px, 72%); }
 .qp7-review .qp7-primary span { position: relative; }
@@ -16354,24 +16353,24 @@ page-speak.is-sheet-entering .speak-sheet {
 }
 /* ---- end Speak sessions: Lab-style gradient background ---- */
 
-.qp7-more {
+.qp7-review .qp7-tile strong { color: #101f52; font-weight: 800; }
+.qp7-review .qp7-sound {
+  color: inherit;
+  font-weight: inherit;
+  background: #bad6ff;
+  border-radius: .32em;
+  padding: .08em .25em;
+  margin-inline: 1px;
+}
+.qp7-review > button {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  color: #53617b;
-  font-size: 13px;
-  line-height: 1.25;
-}
-.qp7-more button {
+  justify-content: center;
+  gap: 8px;
   flex: none;
-  min-height: 44px;
-  padding: 6px 12px;
-  background: #e8efff;
-  color: #204ec4;
-  border-radius: 14px;
-  font-weight: 700;
+  box-sizing: border-box;
 }
+.qp7-review > button ion-icon { flex: none; font-size: 20px; }
 .qp7-review.qp7-expanded { gap: 6px; overflow-y: auto; }
 .qp7-review.qp7-expanded .qp7-grid { min-height: 200px; }
 .qp7-expanded .qp7-tile img { min-height: 0; }

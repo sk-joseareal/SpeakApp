@@ -17,7 +17,7 @@ import { goToSpeak } from '../nav.js';
 import { getSpeakSessionAudioPayload } from '../data/speak-audio.js';
 import { getPictogramAsset } from '../data/pictogram-images.js?v=3bf8a42d3cff';
 import { QUICK_MAP_CHANGED, quickMapEnabled, quickMapState, moduleIllustration } from '../quick-map.js?v=3';
-import { QuickPracticeFlow } from '../quick-practice-flow.js?v=34';
+import { QuickPracticeFlow } from '../quick-practice-flow.js?v=38';
 import {
   getAppCopyNarrationPayload,
   getHomeCopy,
